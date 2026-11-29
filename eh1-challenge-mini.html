@@ -989,6 +989,9 @@ body:not(.inst) .br-code .ln.sel .nt.tip{display:block}
 .br-code{font-size:clamp(9px,3cqw,16px)}
 .br-code .no{width:2.4em;padding-right:.6em;margin-right:.6em}
 
+/* answer boxes are dir="auto" (an email or a password reads left to right); empty, the Arabic placeholder still sits on the right (review 2026-11-29) */
+.qin input:placeholder-shown{direction:rtl;text-align:right}
+
 </style>
 <style id="cc-skin">
 :root{
@@ -1377,6 +1380,8 @@ body.cc-has-feed .q-task{display:none!important}
   body.side .cc-feed .cc-steps,body.side .cc-feed .cc-feed-nav{grid-column:1 / -1}
   body.side.cc-has-feed .qpanel,body.side.cc-has-feed .stage{grid-row:2}
 }
+/* 1020-1280: the long lab title wraps instead of pushing the mode switch off the screen (review 2026-11-29) */
+@media (min-width:1020px) and (max-width:1280px){.cc-title h1{white-space:normal;font-size:24px}}
 @media (max-width:1019px){
   /* narrow: only the current step shows; the arrows open earlier ones */
   .cc-feed{max-height:none}
@@ -2959,6 +2964,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   if (!window.__ccTermKeys) {
     window.__ccTermKeys = 1;
     document.addEventListener('mousedown', function (e) { var cs = e.target.closest && e.target.closest('#laptop .cs'); CC.termHot = !!cs; }, true);
+    document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('#laptop .cs')) CC.termHot = true; }, true);     /* the terminal got focus from the keyboard or on opening: Ctrl+C right after Enter still stops the tool (DESIGN 47) */
     document.addEventListener('keydown', function (e) {
       var L = CC.L, inp = L && L.input; if (!L || !inp || !L._ctrlC) return;
       var cs = inp.closest('.cs'), act = document.activeElement, here = (act && cs && cs.contains(act)) || (CC.termHot && cs && !cs.closest('.cc-min'));
@@ -4006,7 +4012,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
 
   /* compare Arabic answers loosely: digits, diacritics, alef forms, leading "ال" */
   function norm(s) {
-    return String(s == null ? '' : s).trim().toLowerCase()
+    return String(s == null ? '' : s).trim().replace(/^[«"“'(]+/, '').replace(/[»"”')]+$/, '').replace(/[.،؛]+$/, '').trim().toLowerCase()     /* an answer copied with its quote marks or a final full stop is still right (review 2026-11-29) */
       .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
       .replace(/[ً-ٰٟـ]/g, '')
       .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
@@ -4109,7 +4115,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     Q.items.forEach(function (it, i) {
       var row = el('div', 'qrow'); row.setAttribute('data-id', it.id);
       row.innerHTML = '<div class="qnum">' + (i + 1) + '</div><div class="qbody"><div class="qtxt"></div>' +
-        '<div class="qin"><input dir="rtl" autocomplete="off" spellcheck="false"><button class="btn gold qsend"></button><button class="qhintb">' + BULB + '<span></span></button></div>' +
+        '<div class="qin"><input dir="auto" autocomplete="off" spellcheck="false"><button class="btn gold qsend"></button><button class="qhintb">' + BULB + '<span></span></button></div>' +
         '<div class="qhint" hidden></div><div class="qfb"></div></div>';
       $('.qtxt', row).textContent = it.q;
       var inp = $('input', row), send = $('.qsend', row), hb = $('.qhintb', row), hint = $('.qhint', row), fb = $('.qfb', row);
@@ -4502,10 +4508,10 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     q2: 'ما اسم المستخدم لحساب تطبيق «ألعابي»؟', q2h: 'افتح تطبيق «**الملاحظات**» في الهاتف وابحث عن ملاحظة **حساب ألعابي**.',
     q3: 'ما كلمة السر لحساب تطبيق «ألعابي»؟', q3h: 'افتح تطبيق «**الملاحظات**» في الهاتف وابحث عن ملاحظة **حساب ألعابي**.',
     q4: 'ما اسم الفريق الذي انضم إليه صاحب الهاتف في تطبيق «ألعابي»؟', q4h: 'سجّل الدخول إلى تطبيق «**ألعابي**» باسم المستخدم وكلمة السر المكتوبين في **الملاحظات**، ثم انظر إلى صفحة **الحساب**.',
-    q5: 'كم ملفاً يوجد داخل المجلد projects/games؟', q5h: 'ادخل إلى المجلد projects ثم games باستخدام الأمر enter، ثم اعرض محتواه باستخدام الأمر display. انتبه أن لا تحسب المجلدات من ضمن العدد.',
-    q6: 'ما رقم القميص المكتوب في الملف club/team.txt؟', q6h: 'اقرأ الملف باستخدام الأمر read ومساره الكامل: read club/team.txt',
-    q7: 'ما اسم المتحف المكتوب في الملف Documents/trip/plan.txt؟', q7h: 'اقرأ الملف باستخدام الأمر read، أو ادخل إلى المجلدات واحداً تلو الآخر باستخدام الأمر enter.',
-    q8: 'المهمة: أنشئ ملفاً اسمه goals.txt داخل المجلد projects/robot', q8h: 'ادخل إلى المجلد projects ثم robot باستخدام الأمر enter، ثم استخدم الأمر create.',
+    q5: 'كم ملفاً يوجد داخل المجلد projects/games؟ (استخدم شاشة الأوامر فقط)', q5h: 'ادخل إلى المجلد projects ثم games باستخدام الأمر enter، ثم اعرض محتواه باستخدام الأمر display. انتبه أن لا تحسب المجلدات من ضمن العدد.',
+    q6: 'ما رقم القميص المكتوب في الملف club/team.txt؟ (استخدم شاشة الأوامر فقط)', q6h: 'اقرأ الملف باستخدام الأمر read ومساره الكامل: read club/team.txt',
+    q7: 'ما اسم المتحف المكتوب في الملف Documents/trip/plan.txt؟ (استخدم شاشة الأوامر فقط)', q7h: 'اقرأ الملف باستخدام الأمر read، أو ادخل إلى المجلدات واحداً تلو الآخر باستخدام الأمر enter.',
+    q8: 'المهمة: باستخدام شاشة الأوامر، أنشئ ملفاً اسمه goals.txt داخل المجلد projects/robot', q8h: 'ادخل إلى المجلد projects ثم robot باستخدام الأمر enter، ثم استخدم الأمر create.',
     /* the «ألعابي» app (all fictional) */
     ga_title: 'ألعابي', ga_sub: 'سجّل الدخول إلى حسابك', ga_user: 'اسم المستخدم', ga_pass: 'كلمة السر', ga_show: 'إظهار كلمة السر', ga_hide: 'إخفاء كلمة السر', ga_login: 'تسجيل الدخول',
     ga_bad: 'اسم المستخدم أو كلمة السر غير صحيحة', ga_empty: 'اكتب اسم المستخدم وكلمة السر', ga_hi: 'مرحباً صقر',
@@ -4523,14 +4529,14 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     r_start: 'عدد الاحتمالات: {total}',
     r_found: 'وجدتها! كلمة السر: {pw}',
     r_none: 'جرّب الحاسوب كل الاحتمالات ولم يجد كلمة السر. تحقّق من عدد الخانات ومما تتكون كلمة السر (أرقام أم أحرف).',
-    r_capnone: 'أوقفنا العملية لان عدد الاحتمالات كبيرة جدا ولم يجد الحاسوب كلمة السر، تأكد من عدد الخانات التي تتكون منها كلمة السر.',
+    r_capnone: 'أوقفنا العملية لأن عدد الاحتمالات كبير جداً ولم يجد الحاسوب كلمة السر، تأكد من عدد الخانات التي تتكون منها كلمة السر.',
     e_run: 'الحاسوب يجرّب كلمات السر على الهاتف واحدة تلو الأخرى.',
     m_unknown: 'أمر غير معروف. اكتب `help` لعرض قائمة الأوامر.',
     m_sym: 'الأمر فيه رموز أو حروف غير مدعومة في هذا التحدي. اكتب أسماء الملفات والمجلدات كما تظهر في `display`.',
     m_top: 'أنت الآن في `Desktop` وهو المجلد الرئيسي، ولا يوجد مجلد سابق للرجوع إليه.',
     m_nooptcmd: 'الأمر `{c}` لا يحتاج إلى خيارات، والخيار `{w}` غير مفهوم. الصيغة الصحيحة: `{ex}`',
     m_nf: 'لم يتم العثور على `{w}`. تأكد من الاسم، واعرض محتويات المجلد باستخدام الأمر `display`.',
-    m_g_nopw: 'الأمر غير مكتمل: بعد `guess` اكتب `password` ثم عدد خانات كلمة السر.',
+    m_g_nopw: 'الأمر غير مكتمل: لم تحدد ما تريد تخمينه. بعد `guess` اكتب `password` ثم عدد خانات كلمة السر.',
     m_g_typo: 'الكلمة `{w}` غير صحيحة. اكتبها هكذا: `{fix}`',
     m_g_what: 'الكلمة `{w}` غير صحيحة. بعد `guess` اكتب `password`.',
     m_g_nolen: 'الأمر غير مكتمل: لم تحدد عدد خانات كلمة السر. اكتب العدد بالأرقام بعد `password`.',
@@ -4550,7 +4556,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     cele_h: 'أثبتّ أنك هاكر!',
     cele_i: 'أهم ما قمت به:',
     cele_1: 'كتبت `guess password 5` لأن كلمة السر من **5 أرقام**. ثم طبّقت **منهجية الاختراق**: جمعت المعلومات، ووجدت **نقطة ضعف** (كلمة سر مكتوبة في الملاحظات)، واستغللتها لتدخل إلى حساب «ألعابي».',
-    cele_2: 'تنقّلت في **الملفات والمجلدات** بشاشة الأوامر عن طريق الأوامر: `display` و`enter` و`back` و`read`.',
+    cele_2: 'تنقّلت بين **الملفات والمجلدات** في **شاشة الأوامر** باستخدام الأوامر: `display` و`enter` و`back` و`read`.',
     cele_3: 'أنشأت **ملفاً جديداً** باستخدام الأمر `create`.',
     cele_b: 'متابعة',
     w1: 'من هنا تختار طريقتك في التعلم: «تعلم ذاتي» أو «تعلم بإشراف مدرب».', w2: 'هذا الهاتف، وهو مقفل بكلمة سر من 5 أرقام.',
@@ -4589,7 +4595,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
   function dynPw() { var n = 8000 + Math.floor(Math.random() * 3000); return ('0000' + n).slice(-5); }   /* instructor-led: a new password every start, same speed */
 
   function parseGuess(args) {
-    if (!args.length) return { err: CC.t('m_g_nopw') };
+    if (!args.length || /^\d+$/.test(args[0])) return { err: CC.t('m_g_nopw') };     /* `guess 5`: the word password is missing, not wrong */
     if (args[0] !== 'password') return { err: CC.lev(args[0], 'password') <= 2 ? CC.t('m_g_typo', { w: args[0], fix: 'password' }) : CC.t('m_g_what', { w: args[0] }) };
     if (args.length === 1) return { err: CC.t('m_g_nolen') };
     if (!/^\d+$/.test(args[1])) return { err: CC.t('m_g_nan', { w: args[1] }) };
@@ -4647,7 +4653,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
 
     CC.Q.init([
       { id: 'q1', q: CC.t('q1'), answers: [st.pw], hint: CC.t('q1h') },
-      { id: 'q2', q: CC.t('q2'), answers: [USER], hint: CC.t('q2h') },
+      { id: 'q2', q: CC.t('q2'), answers: [USER, '@' + USER], hint: CC.t('q2h') },
       { id: 'q3', q: CC.t('q3'), answers: [PASS], hint: CC.t('q3h') },
       { id: 'q4', q: CC.t('q4'), answers: [CC.t('ga_teamv'), 'فريق صقور الصحراء'], hint: CC.t('q4h') },
       { id: 'q5', q: iso(CC.t('q5')), answers: ['4', 'أربعة', 'اربعة', '4 ملفات', 'أربعة ملفات'], hint: iso(CC.t('q5h')), gate: false, hidden: true },
@@ -4847,7 +4853,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
   CC.start({
     target: 'phone',
     laptop: { dynPrompt: true, plainPrompt: true, promptSign: ':', noProgress: true, history: true, inline: true },
-    walk: [{ sel: '#modeToggle', key: 'w1' }, { sel: '#phone', key: 'w2' }, { sel: '#cmd', key: 'w3' }, { sel: '#helpBtn', key: 'w6' }],
+    walk: [],    /* no walkthrough in a challenge (review 2026-11-29) */
     ref: [],   /* no «شرح مختصر» in the challenge (Moaz 2026-11-14) */
     flow: flow
   });
@@ -5929,7 +5935,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي الأول: �
     var busy = false;
     function paint(h) {
       var t = h.textContent;
-      if (busy || (t.indexOf('[[') === -1 && t.indexOf('**') === -1)) return;
+      if (busy || (t.indexOf('[[') === -1 && t.indexOf('**') === -1 && t.indexOf('`') === -1)) return;
       busy = true; try { CC.rich(h, t); } finally { busy = false; }
     }
     new MutationObserver(function (ms) { ms.forEach(function (m) { var h = m.target.nodeType === 3 ? m.target.parentNode : m.target; if (h && h.classList && h.classList.contains('qhint')) paint(h); }); })
@@ -6007,7 +6013,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي الأول: �
     bot.innerHTML = '<span class="cc-qbot-arr"></span><span class="cc-qbot-av"><span class="cc-qbot-img"></span></span><span class="cc-qbot-say"></span>';
     var sayEl = bot.querySelector('.cc-qbot-say'), arrEl = bot.querySelector('.cc-qbot-arr'), timer = null;
     function react(pose, row, ms) {
-      if (!row) return;
+      if (!row || document.body.classList.contains('cc-plain')) return;     /* no «أحسنت» / «اقتربت!» / «فكّر معي» in a challenge (D1) */
       if (bot.parentNode !== wrapEl) wrapEl.appendChild(bot);
       bot.__row = row;
       var k = wrapEl.clientWidth / Math.max(1, wrapEl.getBoundingClientRect().width);      /* screen px -> page px (the page is zoomed) */

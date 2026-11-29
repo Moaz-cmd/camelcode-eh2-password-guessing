@@ -989,6 +989,9 @@ body:not(.inst) .br-code .ln.sel .nt.tip{display:block}
 .br-code{font-size:clamp(9px,3cqw,16px)}
 .br-code .no{width:2.4em;padding-right:.6em;margin-right:.6em}
 
+/* answer boxes are dir="auto" (an email or a password reads left to right); empty, the Arabic placeholder still sits on the right (review 2026-11-29) */
+.qin input:placeholder-shown{direction:rtl;text-align:right}
+
 </style>
 <style id="cc-skin">
 :root{
@@ -1377,6 +1380,8 @@ body.cc-has-feed .q-task{display:none!important}
   body.side .cc-feed .cc-steps,body.side .cc-feed .cc-feed-nav{grid-column:1 / -1}
   body.side.cc-has-feed .qpanel,body.side.cc-has-feed .stage{grid-row:2}
 }
+/* 1020-1280: the long lab title wraps instead of pushing the mode switch off the screen (review 2026-11-29) */
+@media (min-width:1020px) and (max-width:1280px){.cc-title h1{white-space:normal;font-size:24px}}
 @media (max-width:1019px){
   /* narrow: only the current step shows; the arrows open earlier ones */
   .cc-feed{max-height:none}
@@ -2959,6 +2964,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   if (!window.__ccTermKeys) {
     window.__ccTermKeys = 1;
     document.addEventListener('mousedown', function (e) { var cs = e.target.closest && e.target.closest('#laptop .cs'); CC.termHot = !!cs; }, true);
+    document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('#laptop .cs')) CC.termHot = true; }, true);     /* the terminal got focus from the keyboard or on opening: Ctrl+C right after Enter still stops the tool (DESIGN 47) */
     document.addEventListener('keydown', function (e) {
       var L = CC.L, inp = L && L.input; if (!L || !inp || !L._ctrlC) return;
       var cs = inp.closest('.cs'), act = document.activeElement, here = (act && cs && cs.contains(act)) || (CC.termHot && cs && !cs.closest('.cc-min'));
@@ -3532,7 +3538,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     function srcDoc(page) {
       var h = analyse(page).html, assets = S.assets || {}, z = zoomOf();
       h = h.replace(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>/g, function (m, fl) {
-        return '<style>' + fontCss() + 'html{overflow-y:auto}::-webkit-scrollbar{width:20px;height:20px}::-webkit-scrollbar-track{background:#f1f3f4}::-webkit-scrollbar-thumb{background:#b5bcc6;border-radius:10px;border:4px solid #f1f3f4}::-webkit-scrollbar-thumb:hover{background:#8f98a5}html{zoom:' + z + '}' + ((S.files && S.files[fl]) || S.css || '') + '.cc-hl{outline:4px solid #FCAD0F!important;outline-offset:3px;border-radius:4px;background-color:rgba(252,173,15,.16)!important}' +
+        return '<style>' + fontCss() + 'html{overflow-y:auto}::-webkit-scrollbar{width:20px;height:20px}::-webkit-scrollbar-track{background:#f1f3f4}::-webkit-scrollbar-thumb{background:#b5bcc6;border-radius:10px;border:4px solid #f1f3f4}::-webkit-scrollbar-thumb:hover{background:#8f98a5}html{zoom:' + z + '}' + ((S.files && S.files[fl]) || S.css || '') + '.cc-hl{outline:4px solid #FCAD0F!important;outline-offset:3px;border-radius:4px}.cc-hl:not(.on){background-color:rgba(252,173,15,.16)!important}' +
           '.cc-mark{position:relative;outline:3px solid #DC2626!important;outline-offset:8px;border-radius:6px;margin-top:2.6em!important}.cc-mark::after{content:attr(data-cc-label);position:absolute;z-index:9;top:-2.1em;left:50%;transform:translateX(-50%);background:#DC2626;color:#fff;font:700 .85rem/1.5 "Montserrat Arabic",Tajawal,system-ui,sans-serif;padding:3px 12px;border-radius:8px;white-space:nowrap;box-shadow:0 4px 12px -4px rgba(185,28,28,.6)}.cc-ring{outline:3px solid #FCAD0F!important;outline-offset:6px;box-shadow:0 0 0 10px rgba(252,173,15,.18),0 0 26px 6px rgba(252,173,15,.55)!important;animation:ccring 1.4s ease-in-out infinite}@keyframes ccring{50%{outline-offset:10px;box-shadow:0 0 0 14px rgba(252,173,15,.1),0 0 34px 10px rgba(252,173,15,.8)}}@media (prefers-reduced-motion:reduce){.cc-ring{animation:none}}.cc-glow{outline:2px solid rgba(252,173,15,.6)!important;outline-offset:3px;border-radius:99px;box-shadow:0 0 12px 3px rgba(252,173,15,.7)!important;animation:ccg 1.1s ease-in-out infinite}@keyframes ccg{50%{outline-color:#FCAD0F;outline-offset:4px;box-shadow:0 0 22px 8px rgba(252,173,15,.95)}}</style>';
       });
       h = h.replace(/(<img\b[^>]*?\ssrc=")([^"]+)(")/g, function (m, a, n, b) { return a + (assets[n] || n) + b; });
@@ -3849,7 +3855,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       codeEl.style.fontSize = '';
       var fs = parseFloat(getComputedStyle(codeEl).fontSize) || 14, W = codeEl.clientWidth, max = 0;
       [].forEach.call(codeEl.children, function (r) { if (r.scrollWidth > max) max = r.scrollWidth; });
-      if (max > W) codeEl.style.fontSize = Math.max(5, fs * W / max * 0.98) + 'px';
+      if (max > W) codeEl.style.fontSize = Math.max(10, fs * W / max * 0.98) + 'px';     /* never below 10px: a longer line scrolls sideways instead of turning the code into a grey smear (review 2026-11-29) */
     }
     function buildSource(path) {
       var pg = S.pages[path], an = analyse(pg); srcPath = path;
@@ -4242,7 +4248,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 
   /* compare Arabic answers loosely: digits, diacritics, alef forms, leading "ال" */
   function norm(s) {
-    return String(s == null ? '' : s).trim().toLowerCase()
+    return String(s == null ? '' : s).trim().replace(/^[«"“'(]+/, '').replace(/[»"”')]+$/, '').replace(/[.،؛]+$/, '').trim().toLowerCase()     /* an answer copied with its quote marks or a final full stop is still right (review 2026-11-29) */
       .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
       .replace(/[ً-ٰٟـ]/g, '')
       .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
@@ -4345,7 +4351,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     Q.items.forEach(function (it, i) {
       var row = el('div', 'qrow'); row.setAttribute('data-id', it.id);
       row.innerHTML = '<div class="qnum">' + (i + 1) + '</div><div class="qbody"><div class="qtxt"></div>' +
-        '<div class="qin"><input dir="rtl" autocomplete="off" spellcheck="false"><button class="btn gold qsend"></button><button class="qhintb">' + BULB + '<span></span></button></div>' +
+        '<div class="qin"><input dir="auto" autocomplete="off" spellcheck="false"><button class="btn gold qsend"></button><button class="qhintb">' + BULB + '<span></span></button></div>' +
         '<div class="qhint" hidden></div><div class="qfb"></div></div>';
       $('.qtxt', row).textContent = it.q;
       var inp = $('input', row), send = $('.qsend', row), hb = $('.qhintb', row), hint = $('.qhint', row), fb = $('.qfb', row);
@@ -4857,7 +4863,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       '<div class="aown"><small>صاحب الحساب</small><b id="owner">' + a.name + '</b></div></div>' +
       '<div class="af"><div><span class="fi in">' + I.down + '</span><span><small>الإيداعات في أكتوبر</small><b><bdi>' + money(inc) + '</bdi> ر.ق</b></span></div>' +
       '<div><span class="fi outx">' + I.up + '</span><span><small>المصروفات في أكتوبر</small><b><bdi>' + money(out) + '</bdi> ر.ق</b></span></div>' +
-      '<div><span class="fi nb">' + I.list + '</span><span><small>عدد العمليات</small><b>' + a.tx.length + ' عمليات</b></span></div></div></div>' +
+      '<div><span class="fi nb">' + I.list + '</span><span><small>عدد العمليات</small><b>' + a.tx.length + (a.tx.length <= 10 ? ' عمليات' : ' عملية') + '</b></span></div></div></div>' +
       trBox(n) +
       '<div class="pnl"><div class="pt"><h2>آخر العمليات</h2><span class="mut">أكتوبر 2026</span></div><table class="tb"><thead><tr><th>الوصف</th><th>المبلغ</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '</div><aside class="side">' +
@@ -5032,12 +5038,12 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     q2: 'كم الرصيد المتاح في الحساب رقم 1012؟', q2h: 'اكتب 1012 مكان رقم الحساب في عنوان الموقع ثم اضغط Enter، وانظر إلى «الرصيد المتاح» في أعلى الصفحة.',
     q3: 'كم حساباً وجدت أداة عدّاد بين 1000 و2000؟', q3h: 'انظر إلى السطر الأخير في نتيجة أداة عدّاد في شاشة الأوامر.',
     q_task_open: 'لم تُنجز بعد', q_task_ok: 'تمت المهمة',
-    q4: 'مهمة: حوّل 2000 ر.ق من أحد الحسابات التي وجدتها إلى حسابك (1001).', q4h: 'اكتب في عنوان الموقع رقم أحد الحسابات التي وجدتها، مثل `1002`، ثم اضغط Enter. في قسم «تحويل الأموال» في صفحة ذلك الحساب، اكتب رقم حسابك `1001` في «إلى رقم الحساب»، و`2000` في «المبلغ»، ثم اضغط «تحويل».',     /* a task (Moaz 2026-11-27): done when any transfer from another account reaches 1001 */
+    q4: 'مهمة: حوّل 2000 ر.ق من أحد الحسابات التي وجدتها إلى حسابك (1001).', q4h: 'اكتب في عنوان الموقع رقم أحد الحسابات التي وجدتها، مثل 1002، ثم اضغط Enter. في قسم «تحويل الأموال» في صفحة ذلك الحساب، اكتب رقم حسابك 1001 في «إلى رقم الحساب»، و2000 في «المبلغ»، ثم اضغط «تحويل».',     /* a task (Moaz 2026-11-27): done when any transfer from another account reaches 1001 */
     /* tokens explained under the command */
     tk_addad: 'اسم الأداة', tk_page: 'عنوان صفحة الحساب بدون الرقم الذي في آخره', tk_from: 'رقم البداية', tk_to: 'رقم النهاية', tk_clear: 'امسح الشاشة',
     /* task lines */
     t_login: 'سجّل الدخول إلى **حسابك** في **البنك الإلكتروني**: اكتب اسم المستخدم `' + BANK.login.user + '` وكلمة السر `' + BANK.login.pass + '`، ثم اضغط «**تسجيل الدخول**».',
-    t_explore: 'هذه صفحة **حسابك** التي تظهر **معلوماتك البنكية** مثل اسمك، و**الرصيد المتاح**، و**آخر العمليات**.',     /* Moaz 2026-11-27 */
+    t_explore: 'هذه صفحة **حسابك** التي تُظهر **معلوماتك البنكية** مثل اسمك، و**الرصيد المتاح**، و**آخر العمليات**.',     /* Moaz 2026-11-27 */
     t_look: 'لاحظ `id=1001` في **عنوان الموقع**: الرقم `1001` هو **الرقم الخاص بحسابك**، وبه يعرف الموقع **أي حساب** سيتم عرضه في الصفحة.',     /* Farhan's comment 2; wording Moaz 2026-11-27 */
     t_change: 'ماذا يحدث لو غيّرنا الرقم؟ اضغط على رقم الحساب `1001` في **عنوان الموقع**، ثم احذفه واكتب `1002`، واضغط `Enter`.',
     t_other: 'لاحظ: ظهرت **معلومات حساب شخص آخر**، باسمه ورصيده وعملياته! وهذا **خطأ**: أنت لم تسجّل الدخول بحسابه، ولا يحق لك رؤية حسابه، لكن الموقع عرضه لك لأنه **لم يتأكد أن الحساب يخصّك**. ولاحظ أن **صاحب الحساب** في بطاقة الرصيد تغيّر، بينما اسم صاحب تسجيل الدخول في أعلى الموقع ما زال **خالد**.',     /* Farhan's comments 8 and 9 */
@@ -5046,7 +5052,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     t_slow0: 'انتهت الدقيقة! لم تجد **أي حساب**. أرقام الحسابات **قد تكون بالآلاف**، وتجربتها **يدوياً** بطيئة، وكثير من الأرقام **لا يوجد لها حساب**. لذلك يستخدم الهاكر **أداة** تجرّب الأرقام **بسرعة**.',
     t_openterm: 'افتح **شاشة الأوامر** [[term]] في أسفل شاشة الحاسوب، لنشغّل **أداة عدّاد**.',     /* the same text is lab-settings mission.openTerminal */
     t_addad: 'شغّل **أداة عدّاد** في **شاشة الأوامر** [[term]] لتجرّب أرقام الحسابات من `1000` إلى `2000`، اكتب الأمر `' + EX + '`',
-    t_q: 'افتح **الحسابات** التي وجدتها **الأداة** في **الموقع**، ثم أجب عن **أسئلة التحدي**.',
+    t_q: 'افتح **الحسابات** التي وجدتها **الأداة** في **الموقع**، ثم أجب عن **أسئلة التحدي** على يسار الشاشة.',
     t_tr: 'ظهرت **مهمة جديدة** في الأسئلة: حوّل **2,000 ر.ق** من أحد الحسابات التي وجدتها إلى **حسابك**. افتح الحساب في المتصفح، ثم استخدم قسم «**تحويل الأموال**» في صفحته.',     /* Moaz 2026-11-27 */
     t_tr4: 'لاحظ: الموقع نقل **{amt} ر.ق** من حساب **{who}** إلى **حسابك**، لأنه **لم يتأكد** أن الحساب الذي خرج منه المال **يخصّك**. في الحقيقة هذا **يُعدّ سرقة** يعاقب عليها القانون، ونحن هنا في **بيئة تدريب** فقط.',
     t_done: 'أحسنت! أنهيت التدريب.',
@@ -5096,7 +5102,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     acc_h: 'الحساب والعنوان',
     acc: 'عندما تسجّل الدخول إلى موقع البنك، يعرض لك **معلومات حسابك**: اسمك ورصيدك وآخر عملياتك.\n\nلاحظ أن الموقع يكتب **رقم حسابك** في آخر عنوان الموقع، مثل `bank.example/account?id=1001`.',
     idor_h: 'ثغرة IDOR',
-    idor: 'الموقع يعرض الحساب حسب **الرقم المكتوب في عنوان الموقع**، فعندما غيّرت الرقم عرض لك حساباً آخر.\n\nتخيّل خزائن المدرسة: لكل طالب خزانة برقم. لو كان الحارس يفتح **أي خزانة** لأي طالب يذكر رقمها، دون أن يتأكد أنها **خزانته**، يستطيع أي طالب أن يرى أغراض غيره.\n\nهذا ما حدث في الموقع: **الموقع تأكد** أنك سجّلت الدخول، لكنه لم يتأكد أن الحساب رقم `1002` **يخصّك**. وهذا **خطأ**: لا يحق لك رؤية حساب غيرك. هذه الثغرة اسمها **IDOR**، أي أن الموقع يثق بالرقم المكتوب في العنوان ولا يتحقق من **صاحبه**.',
+    idor: 'الموقع يعرض الحساب حسب **الرقم المكتوب في عنوان الموقع**، فعندما غيّرت الرقم عرض لك حساباً آخر.\n\nتخيّل خزائن المدرسة: لكل طالب خزانة برقم. لو كان الحارس يفتح **أي خزانة** لأي طالب يذكر رقمها، دون أن يتأكد أنها **خزانته**، لاستطاع أي طالب أن يرى أغراض غيره.\n\nهذا ما حدث في الموقع: **الموقع تأكد** أنك سجّلت الدخول، لكنه لم يتأكد أن الحساب رقم `1002` **يخصّك**. وهذا **خطأ**: لا يحق لك رؤية حساب غيرك. هذه الثغرة اسمها **IDOR**، أي أن الموقع يثق بالرقم المكتوب في العنوان ولا يتحقق من **صاحبه**.',
     addad_h: 'أداة عدّاد',
     addad: 'سنستخدم أداة اسمها `addad` (عدّاد). تجرّب الأداة كل **أرقام الحسابات** بين رقمين، وتخبرنا أي الأرقام **لها حساب**.\n\nيتكوّن الأمر من أربعة أجزاء، لنشرحها واحداً واحداً.\n\n`addad`: هنا نكتب اسم الأداة.\n\n`' + PAGE + '`: ثم عنوان صفحة الحساب بدون الرقم الذي في آخره.\n\n`1000`: ثم رقم البداية.\n\n`2000`: ثم رقم النهاية.',
     found_h: 'الحسابات التي تم العثور عليها',
@@ -5107,9 +5113,9 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     /* congratulations card */
     cele_h: 'أحسنت! أجبت عن كل الأسئلة',
     cele_i: 'أهم ما تعلمته في هذا الدرس:',
-    cele_url: 'بعض المواقع تظهر **رقم الحساب** في **عنوان الموقع**، مثل `id=1001`، حيث أن **لكل حساب رقم**، وتغيير الرقم يظهر **معلومات حساب آخر**.',
+    cele_url: 'بعض المواقع تُظهر **رقم الحساب** في **عنوان الموقع**، مثل `id=1001`، لأن **لكل حساب رقماً**، وتغيير الرقم يُظهر **معلومات حساب آخر**.',
     cele_0: 'في **ثغرة IDOR** يثق الموقع **بالرقم المكتوب في عنوان الموقع**، ولا يتأكد أن الحساب **يخصّ** من سجّل الدخول.',
-    cele_1: 'قد يحتوي الموقع على **آلاف الحسابات**، وتجربة جميع الأرقام **يدوياً** تأخذ وقتاً وجهداً كبيراً، لذلك يستخدم الهاكر أداة مثل **عدّاد** تجرّب أرقاماً كثيرة، وتكتشف **أرقام الحسابات** في الموقع.',
+    cele_1: 'قد يحتوي الموقع على **آلاف الحسابات**، وتجربة جميع الأرقام **يدوياً** تأخذ وقتاً وجهداً كبيرين، لذلك يستخدم الهاكر أداة مثل **عدّاد** تجرّب أرقاماً كثيرة، وتكتشف **أرقام الحسابات** في الموقع.',
     cele_tr: 'بنفس الثغرة يمكن **تحويل أموال** من حساب شخص آخر، لأن الموقع لم يتأكد أن الحساب الذي يخرج منه المال **يخصّك**.',
     cele_2: '**الحماية الحقيقية** أن يتحقق الموقع في **كل صفحة** أن الحساب **يخصّ** من سجّل الدخول.',
     cele_b: 'متابعة',
@@ -5119,11 +5125,11 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     w4: 'هنا الأسئلة. أجب عنها بما تجده في صفحات الموقع وفي نتيجة الأداة.', w6: 'زر «؟» يساعدك في فهم مكونات الدرس وكيفية التفاعل معها.',
     /* instructor reference panel (condensed from the popups and the steps) */
     rs_h: 'السيناريو', rs: 'سجّلت الدخول إلى **حسابك** في موقع **البنك الإلكتروني**. تلاحظ **رقماً** مكتوباً في آخر **عنوان الموقع** (`id=1001`)، فتغيّره إلى رقم آخر، فيعرض لك الموقع **حساب شخص آخر**. فتكتشف أن الموقع يحتوي على **ثغرة IDOR**، ولأن البنك فيه **آلاف الحسابات**، تستخدم **أداة عدّاد** لتعرف بسرعة أرقام **الحسابات التي تم العثور عليها**، ثم تكتشف أن الثغرة نفسها تسمح **بتحويل أموال** من حساب شخص آخر.',
-    r0_h: 'الحساب والعنوان', r0: '- يعرض الموقع **معلومات حسابك** بعد تسجيل الدخول: الاسم والرصيد وآخر العمليات.\n- بعض المواقع تظهر **رقم الحساب** في آخر **عنوان الموقع**: `bank.example/account?id=1001`.\n   - `bank.example`: **اسم الموقع**.\n   - `account?id=`: **اسم الصفحة**.\n   - `1001`: **رقم الحساب**.\n- الموقع يقرأ هذا الرقم ليعرف **أي حساب** سيتم عرضه.',
+    r0_h: 'الحساب والعنوان', r0: '- يعرض الموقع **معلومات حسابك** بعد تسجيل الدخول: الاسم والرصيد وآخر العمليات.\n- بعض المواقع تُظهر **رقم الحساب** في آخر **عنوان الموقع**: `bank.example/account?id=1001`.\n   - `bank.example`: **اسم الموقع**.\n   - `account?id=`: **اسم الصفحة**.\n   - `1001`: **رقم الحساب**.\n- الموقع يقرأ هذا الرقم ليعرف **أي حساب** سيتم عرضه.',
     r1_h: 'ثغرة IDOR', r1: '- الموقع تأكد أنك **سجّلت الدخول**، لكنه لم يتأكد أن الحساب **يخصّك**.\n- تغيير `1001` إلى `1002` في عنوان الموقع يعرض **حساب شخص آخر** باسمه ورصيده وعملياته، بينما اسم صاحب تسجيل الدخول في أعلى الموقع ما زال **اسمك**.\n- المشكلة ليست شكل العنوان، بل أن الموقع **لا يتحقق من صاحب الحساب**.',
     r3_h: 'أداة عدّاد (`addad`)', r3: '- تجرّب **أداة عدّاد** كل أرقام الحسابات بين رقمين، وتخبرنا بأرقام **الحسابات التي تم العثور عليها**.\n- الاستخدام: `' + EX + '`\n   - `addad`: اسم الأداة.\n   - `' + PAGE + '`: عنوان صفحة الحساب بدون الرقم الذي في آخره.\n   - `1000`: رقم البداية.\n   - `2000`: رقم النهاية.',
     r4_h: 'تحويل الأموال', r4: '- في صفحة كل حساب قسم «**تحويل الأموال**» يحوّل المال **من الحساب المعروض** في الصفحة.\n- عندما فتحت حساب شخص آخر بتغيير الرقم في عنوان الموقع، استطعت أن تحوّل المال منه إلى حسابك، لأن الموقع **لم يتحقق** أن الحساب **يخصّك**.\n- في الحقيقة هذا **يُعدّ سرقة** يعاقب عليها القانون.',
-    r2_h: 'الحماية', r2: '- يجب على الموقع أن **يتحقق من صاحب الحساب**: في كل صفحة يتأكد الموقع أن الحساب **يخصّ** من سجّل الدخول، وإلا يُظهر «لا تملك صلاحية لعرض هذا الحساب».'
+    r2_h: 'الحماية', r2: '- يجب على الموقع أن **يتحقق من صاحب الحساب**: في كل صفحة يتأكد الموقع أن الحساب **يخصّ** من سجّل الدخول، وإلا أظهر «لا تملك صلاحية لعرض هذا الحساب».'
   });
 
   /* [LAB] ================= THE FILE SYSTEM ================= */
@@ -5150,8 +5156,8 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     var money = function (n) { var f = BANK.fmt(n); return [String(n), f, n + ' ر.ق', f + ' ر.ق', f + '.00']; };
     var norm = function (v) { return digits(v || '').replace(/\s+/g, ' ').trim(); };
     CC.Q.init([
-      { id: 'q1', q: iso(CC.t('q1')), answers: [BANK.q.owner1002, BANK.acc[1002].first], check: function (v) { var t = norm(v).replace(/[أإآ]/g, 'ا').toLowerCase(); return t === 'احمد يوسف' || t === 'احمد' || /^ahm[ae]d( y[ou]u?sse?f)?$/.test(t); }, hint: iso(CC.t('q1h')) },
-      { id: 'q2', q: iso(CC.t('q2')), answers: money(BANK.q.bal), check: function (v) { return CC.numMatch(v, BANK.q.bal); }, hint: iso(CC.t('q2h')) },
+      { id: 'q1', q: iso(CC.t('q1')), answers: [BANK.q.owner1002, BANK.acc[1002].first], check: function (v) { var t = norm(v).replace(/[أإآ]/g, 'ا').toLowerCase(); return t === 'احمد يوسف' || t === 'احمد' || /^ahm[ae]d( y[ou]{1,2}s{1,2}[eiu]f)?$/.test(t); }, hint: iso(CC.t('q1h')) },
+      { id: 'q2', q: iso(CC.t('q2')), answers: money(BANK.q.bal), check: function (v) { return CC.numMatch(v, BANK.q.bal) || CC.numMatch(v, BANK.acc[1012].bal); }, hint: iso(CC.t('q2h')) },
       { id: 'q3', q: iso(CC.t('q3')), answers: [String(FOUND)], check: function (v) { return CC.numMatch(v, FOUND) || digits(v).replace(/[^0-9]/g, '') === String(FOUND); }, hint: iso(CC.t('q3h')) },
       /* the transfer task (Moaz 2026-11-27): appears once question 3 is answered; finished by the lab when money from another account reaches 1001 */
       { id: 'q4', task: true, q: iso(CC.t('q4')), hint: iso(CC.t('q4h')), gate: false, hidden: true }
@@ -5248,7 +5254,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       if (host !== HOST) return aErr(CC.t('a_site', { w: pg.split(/[\/?]/)[0] }));
       if (lp === HOST || lp === HOST + '/') return aErr(CC.t('a_bare', { w: pg }));
       if (/^bank\.example\/account\?id=\d+$/.test(lp)) return aErr(CC.t('a_withnum'));
-      if (lp !== PAGE && /^bank\.example\/account/.test(lp)) return aErr(CC.t('a_noid', { w: pg }));
+      if (lp !== PAGE && /^bank\.example\/account(\?|\/|$)/.test(lp)) return aErr(CC.t('a_noid', { w: pg }));
       if (lp !== PAGE) return aErr(CC.t('a_page', { w: pg }));
       if (args.length === 1) return aErr(CC.t('a_nofrom'));
       if (args.slice(1).some(function (x) { return /^\d+-\d*$|^-\d+$/.test(digits(x)); })) return aErr(CC.t('a_dash'));
@@ -5433,6 +5439,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     if (!(await waitFor(function () { return !!stolenT(); }))) return;
     var stolen = stolenT();
     st.phase = 'tr4'; L.task(CC.t('t_tr4', { amt: BANK.fmt(stolen.amount), who: BANK.acc[stolen.from].name }));
+    if (!(await CC.stepWait(g))) return;
     await CC.say('tr'); if (!ok()) return;
     CC.Q.complete('q4');
     if (!['q1', 'q2'].every(function (k) { return CC.Q.done[k]; })) L.task(CC.t('t_q'));     /* questions 1 and 2 may still be open */
@@ -5451,7 +5458,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 
 </script>
 <script id="cc-addon">
-window.CC_MISSION = {"stages":[{"label":"تسجيل الدخول والحساب","keys":["t_login","t_explore","t_look"]},{"label":"تغيير الرقم","keys":["t_change","t_other","t_hand"]},{"label":"أداة عدّاد","keys":["t_slow","t_openterm","t_addad"]},{"label":"استكشاف الحسابات","keys":["t_q"]},{"label":"تحويل الأموال","keys":["t_tr","t_tr4"]}],"doneKey":"t_done","doneLabel":"أكملت جميع المهام","ordinals":[],"coach":[],"openBrowser":"افتح **المتصفح** [[web]] في أسفل شاشة الحاسوب، لتصل إلى **موقع البنك**.","openTerminal":"افتح **شاشة الأوامر** [[term]] في أسفل شاشة الحاسوب، لنشغّل **أداة عدّاد**.","openBrowserTip":"افتح المتصفح لتصل إلى موقع البنك"};
+window.CC_MISSION = {"stages":[{"label":"تسجيل الدخول والحساب","keys":["t_login","t_explore","t_look"]},{"label":"تغيير الرقم","keys":["t_change","t_other","t_hand"]},{"label":"أداة عدّاد","keys":["t_slow","t_slow0","t_openterm","t_addad"]},{"label":"استكشاف الحسابات","keys":["t_q"]},{"label":"تحويل الأموال","keys":["t_tr","t_tr4"]}],"doneKey":"t_done","doneLabel":"أكملت جميع المهام","ordinals":[],"coach":[],"openBrowser":"افتح **المتصفح** [[web]] في أسفل شاشة الحاسوب، لتصل إلى **موقع البنك**.","openTerminal":"افتح **شاشة الأوامر** [[term]] في أسفل شاشة الحاسوب، لنشغّل **أداة عدّاد**.","openBrowserTip":"افتح المتصفح لتصل إلى موقع البنك"};
 /* CamelCode brand add-on (goes with engine/skin-brand.css; inserted by tools/skin.js).
    1. The lab title moves into the top bar, so the page fits a 16:9 window.
    2. Instructions get their own column («خطوات المهمة») on the reading-start side, away from the questions: every
@@ -6525,7 +6532,7 @@ window.CC_MISSION = {"stages":[{"label":"تسجيل الدخول والحساب"
     var busy = false;
     function paint(h) {
       var t = h.textContent;
-      if (busy || (t.indexOf('[[') === -1 && t.indexOf('**') === -1)) return;
+      if (busy || (t.indexOf('[[') === -1 && t.indexOf('**') === -1 && t.indexOf('`') === -1)) return;
       busy = true; try { CC.rich(h, t); } finally { busy = false; }
     }
     new MutationObserver(function (ms) { ms.forEach(function (m) { var h = m.target.nodeType === 3 ? m.target.parentNode : m.target; if (h && h.classList && h.classList.contains('qhint')) paint(h); }); })
@@ -6603,7 +6610,7 @@ window.CC_MISSION = {"stages":[{"label":"تسجيل الدخول والحساب"
     bot.innerHTML = '<span class="cc-qbot-arr"></span><span class="cc-qbot-av"><span class="cc-qbot-img"></span></span><span class="cc-qbot-say"></span>';
     var sayEl = bot.querySelector('.cc-qbot-say'), arrEl = bot.querySelector('.cc-qbot-arr'), timer = null;
     function react(pose, row, ms) {
-      if (!row) return;
+      if (!row || document.body.classList.contains('cc-plain')) return;     /* no «أحسنت» / «اقتربت!» / «فكّر معي» in a challenge (D1) */
       if (bot.parentNode !== wrapEl) wrapEl.appendChild(bot);
       bot.__row = row;
       var k = wrapEl.clientWidth / Math.max(1, wrapEl.getBoundingClientRect().width);      /* screen px -> page px (the page is zoomed) */

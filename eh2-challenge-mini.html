@@ -989,6 +989,9 @@ body:not(.inst) .br-code .ln.sel .nt.tip{display:block}
 .br-code{font-size:clamp(9px,3cqw,16px)}
 .br-code .no{width:2.4em;padding-right:.6em;margin-right:.6em}
 
+/* answer boxes are dir="auto" (an email or a password reads left to right); empty, the Arabic placeholder still sits on the right (review 2026-11-29) */
+.qin input:placeholder-shown{direction:rtl;text-align:right}
+
 </style>
 <style id="cc-skin">
 :root{
@@ -1377,6 +1380,8 @@ body.cc-has-feed .q-task{display:none!important}
   body.side .cc-feed .cc-steps,body.side .cc-feed .cc-feed-nav{grid-column:1 / -1}
   body.side.cc-has-feed .qpanel,body.side.cc-has-feed .stage{grid-row:2}
 }
+/* 1020-1280: the long lab title wraps instead of pushing the mode switch off the screen (review 2026-11-29) */
+@media (min-width:1020px) and (max-width:1280px){.cc-title h1{white-space:normal;font-size:24px}}
 @media (max-width:1019px){
   /* narrow: only the current step shows; the arrows open earlier ones */
   .cc-feed{max-height:none}
@@ -2959,6 +2964,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   if (!window.__ccTermKeys) {
     window.__ccTermKeys = 1;
     document.addEventListener('mousedown', function (e) { var cs = e.target.closest && e.target.closest('#laptop .cs'); CC.termHot = !!cs; }, true);
+    document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('#laptop .cs')) CC.termHot = true; }, true);     /* the terminal got focus from the keyboard or on opening: Ctrl+C right after Enter still stops the tool (DESIGN 47) */
     document.addEventListener('keydown', function (e) {
       var L = CC.L, inp = L && L.input; if (!L || !inp || !L._ctrlC) return;
       var cs = inp.closest('.cs'), act = document.activeElement, here = (act && cs && cs.contains(act)) || (CC.termHot && cs && !cs.closest('.cc-min'));
@@ -3532,7 +3538,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     function srcDoc(page) {
       var h = analyse(page).html, assets = S.assets || {}, z = zoomOf();
       h = h.replace(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>/g, function (m, fl) {
-        return '<style>' + fontCss() + 'html{overflow-y:auto}::-webkit-scrollbar{width:20px;height:20px}::-webkit-scrollbar-track{background:#f1f3f4}::-webkit-scrollbar-thumb{background:#b5bcc6;border-radius:10px;border:4px solid #f1f3f4}::-webkit-scrollbar-thumb:hover{background:#8f98a5}html{zoom:' + z + '}' + ((S.files && S.files[fl]) || S.css || '') + '.cc-hl{outline:4px solid #FCAD0F!important;outline-offset:3px;border-radius:4px;background-color:rgba(252,173,15,.16)!important}' +
+        return '<style>' + fontCss() + 'html{overflow-y:auto}::-webkit-scrollbar{width:20px;height:20px}::-webkit-scrollbar-track{background:#f1f3f4}::-webkit-scrollbar-thumb{background:#b5bcc6;border-radius:10px;border:4px solid #f1f3f4}::-webkit-scrollbar-thumb:hover{background:#8f98a5}html{zoom:' + z + '}' + ((S.files && S.files[fl]) || S.css || '') + '.cc-hl{outline:4px solid #FCAD0F!important;outline-offset:3px;border-radius:4px}.cc-hl:not(.on){background-color:rgba(252,173,15,.16)!important}' +
           '.cc-mark{position:relative;outline:3px solid #DC2626!important;outline-offset:8px;border-radius:6px;margin-top:2.6em!important}.cc-mark::after{content:attr(data-cc-label);position:absolute;z-index:9;top:-2.1em;left:50%;transform:translateX(-50%);background:#DC2626;color:#fff;font:700 .85rem/1.5 "Montserrat Arabic",Tajawal,system-ui,sans-serif;padding:3px 12px;border-radius:8px;white-space:nowrap;box-shadow:0 4px 12px -4px rgba(185,28,28,.6)}.cc-ring{outline:3px solid #FCAD0F!important;outline-offset:6px;box-shadow:0 0 0 10px rgba(252,173,15,.18),0 0 26px 6px rgba(252,173,15,.55)!important;animation:ccring 1.4s ease-in-out infinite}@keyframes ccring{50%{outline-offset:10px;box-shadow:0 0 0 14px rgba(252,173,15,.1),0 0 34px 10px rgba(252,173,15,.8)}}@media (prefers-reduced-motion:reduce){.cc-ring{animation:none}}.cc-glow{outline:2px solid rgba(252,173,15,.6)!important;outline-offset:3px;border-radius:99px;box-shadow:0 0 12px 3px rgba(252,173,15,.7)!important;animation:ccg 1.1s ease-in-out infinite}@keyframes ccg{50%{outline-color:#FCAD0F;outline-offset:4px;box-shadow:0 0 22px 8px rgba(252,173,15,.95)}}</style>';
       });
       h = h.replace(/(<img\b[^>]*?\ssrc=")([^"]+)(")/g, function (m, a, n, b) { return a + (assets[n] || n) + b; });
@@ -3849,7 +3855,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       codeEl.style.fontSize = '';
       var fs = parseFloat(getComputedStyle(codeEl).fontSize) || 14, W = codeEl.clientWidth, max = 0;
       [].forEach.call(codeEl.children, function (r) { if (r.scrollWidth > max) max = r.scrollWidth; });
-      if (max > W) codeEl.style.fontSize = Math.max(5, fs * W / max * 0.98) + 'px';
+      if (max > W) codeEl.style.fontSize = Math.max(10, fs * W / max * 0.98) + 'px';     /* never below 10px: a longer line scrolls sideways instead of turning the code into a grey smear (review 2026-11-29) */
     }
     function buildSource(path) {
       var pg = S.pages[path], an = analyse(pg); srcPath = path;
@@ -4242,7 +4248,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 
   /* compare Arabic answers loosely: digits, diacritics, alef forms, leading "ال" */
   function norm(s) {
-    return String(s == null ? '' : s).trim().toLowerCase()
+    return String(s == null ? '' : s).trim().replace(/^[«"“'(]+/, '').replace(/[»"”')]+$/, '').replace(/[.،؛]+$/, '').trim().toLowerCase()     /* an answer copied with its quote marks or a final full stop is still right (review 2026-11-29) */
       .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
       .replace(/[ً-ٰٟـ]/g, '')
       .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
@@ -4345,7 +4351,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     Q.items.forEach(function (it, i) {
       var row = el('div', 'qrow'); row.setAttribute('data-id', it.id);
       row.innerHTML = '<div class="qnum">' + (i + 1) + '</div><div class="qbody"><div class="qtxt"></div>' +
-        '<div class="qin"><input dir="rtl" autocomplete="off" spellcheck="false"><button class="btn gold qsend"></button><button class="qhintb">' + BULB + '<span></span></button></div>' +
+        '<div class="qin"><input dir="auto" autocomplete="off" spellcheck="false"><button class="btn gold qsend"></button><button class="qhintb">' + BULB + '<span></span></button></div>' +
         '<div class="qhint" hidden></div><div class="qfb"></div></div>';
       $('.qtxt', row).textContent = it.q;
       var inp = $('input', row), send = $('.qsend', row), hb = $('.qhintb', row), hint = $('.qhint', row), fb = $('.qfb', row);
@@ -4896,7 +4902,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   }
   var FOOT = '<footer class="ft"><div class="w cols"><div class="c1"><h4>' + SHOP.name + '</h4><p>أحذية وكرات وأطقم ومعدات لكل لاعب، مع خدمة مميزة وأسعار ممتازة.</p></div>' +
     '<div><h4>الصفحات</h4><a href="/home">الرئيسية</a><a href="/products">المنتجات</a><a href="/about">من نحن</a><a href="/contact">تواصل</a><a href="/login">تسجيل الدخول</a></div>' +
-    '<div><h4>معلومات المتجر</h4><span>' + I.pin + ' ' + SHOP.address + '</span><span>' + I.clock + ' يومياً من 10 صباحاً إلى 10 مساءً</span><span>' + I.card + ' الدفع ببطاقة أو عند الاستلام</span></div></div>' +
+    '<div><h4>معلومات المتجر</h4><span>' + I.pin + ' ' + SHOP.address + '</span><span>' + I.clock + ' من السبت إلى الخميس من 10 صباحاً إلى 10 مساءً، والجمعة من 2 ظهراً إلى 10 مساءً</span><span>' + I.card + ' الدفع ببطاقة أو عند الاستلام</span></div></div>' +
     '</footer>';
   var STRIP = '<div class="strip">توصيل مجاني داخل الدوحة للطلبات فوق 200 ر.ق</div>';
   function page(active, body) { return STRIP + head(active) + '<main>' + body + '</main>' + FOOT; }
@@ -5020,7 +5026,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       '<button class="btn" type="submit">نشر العرض</button></form>{{error}}' + now + '</div>';
   }
   function panelHtml() {
-    return page('/login', '<section class="sec n"><div class="bar"><h2 style="margin:0">لوحة التحكم</h2></div><p class="lead">دخلت كحساب مدير التسويق.</p>' +
+    return page('/login', '<section class="sec n"><div class="bar"><h2 style="margin:0">لوحة التحكم</h2></div><p class="lead">لقد دخلت إلى حساب مدير التسويق.</p>' +
       '<div class="two">' + offersHtml() +
       '<div class="pnl"><h3>' + I.note + ' طلبات الفرق</h3>' +
         '<div class="msg"><b>نادي الناشئين في الخور:</b> نحتاج 20 طقماً عنابياً و20 كرة تدريب قبل بداية الدوري.</div>' +
@@ -5190,7 +5196,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     { site: 'سوق الإعلانات', bg: '#7c3aed', ico: IC.tagi, cite: 'ads.example › bikes › 55201', href: '//ads.example/bikes/55201', key: 'ad', date: '2 نوفمبر 2025',
       t: 'للبيع: دراجة هوائية بحالة ممتازة | المعلن يوسف العطار', p: 'دراجة هوائية مقاس 26، استعمال سنة واحدة، السعر 450 ر.ق. المعلن: يوسف العطار، الريان. للتواصل عبر الموقع فقط.' },
     { site: 'منصة التواصل الاجتماعي', bg: '#0891b2', ico: IC.chat, cite: 'social.example › ' + T.user, href: T.socialHref, key: 'social',
-      t: 'يوسف العطار ⚽ (@' + T.user + ')', p: '⚽ مدير التسويق في متجر CamelCode لمستلزمات كرة القدم | 🎂 ' + ltr(T.bday) + ' | 📍 الخور، قطر | 🧤 مدرب فريق الناشئين. 864 متابعاً · 2 منشور.',
+      t: 'يوسف العطار ⚽ (@' + T.user + ')', p: '⚽ مدير التسويق في متجر CamelCode لمستلزمات كرة القدم | 🎂 ' + ltr(T.bday) + ' | 📍 الخور، قطر | 🧤 مدرب فريق الناشئين. 864 متابعاً · منشوران.',
       extra: '<div class="imgs">' + ['cat', 'pitch'].map(function (k) { return thumb(PIC[k]); }).join('') + '</div>' },
     { site: 'عطور العطار', bg: '#92400e', ico: IC.drop, cite: 'oud.example › about', href: '//oud.example/about', key: 'oud',
       t: 'عطور العطار | محل يوسف العطار للعود والبخور منذ 1979', p: 'محل عائلي للعود والبخور ودهن العود في سوق واقف. صاحب المحل الحاج يوسف العطار (مواليد 1954) يستقبلكم يومياً بعد العصر.',
@@ -5307,7 +5313,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     '<section class="prof"><div class="row"><span class="big">' + FACE + '</span><div class="nm"><h1>يوسف العطار ⚽</h1><span class="un" dir="ltr">@' + T.user + '</span></div></div>' +
     '<div class="bio"><p>⚽ مدير التسويق في متجر CamelCode لمستلزمات كرة القدم</p><p>🎂 ' + ltr(T.bday) + '</p><p>📍 الخور، قطر</p><p>🧤 مدرب فريق الناشئين</p><p>🐱 زعتر</p></div>' +
     '<div class="meta"><span>' + IC.pin + 'الخور، قطر</span><span>' + IC.bag + 'CamelCode</span><span>' + IC.cal + 'انضم في مارس 2016</span></div>' +
-    '<div class="stats"><span><b>2</b> منشور</span><span><b>864</b> متابعاً</span><span><b>271</b> يتابع</span></div>' +
+    '<div class="stats"><span><b>2</b> منشوران</span><span><b>864</b> متابعاً</span><span><b>271</b> يتابع</span></div>' +
     '<div class="hls">' + HL.map(function (h) { return '<span class="hlc"><span class="hli">' + h[1] + '</span><small>' + h[0] + '</small></span>'; }).join('') + '</div>' +
     '<nav class="ptabs"><span class="on">' + IC.grid + 'المنشورات</span><span>' + IC.cam + 'الصور</span><span>' + IC.user + 'الإشارات</span></nav></section>' +
     post('9 سبتمبر 2025', 'قطّي زعتر (Zaatar) نايم على حذاء التدريب كالعادة 😺 #زعتر #قطط', PIC.cat, 187, 'omar_alnajjar', [comment('omar_alnajjar', 'زعتر صار نجم المتجر 😂', '#be123c', 4), comment(T.user, 'ما يرضى ينام إلا على الأحذية الجديدة 🐱', '#1B2F52', 3)]) +
@@ -5534,7 +5540,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     cs_title: 'شاشة الأوامر',
     /* questions panel */
     q_h: 'أسئلة التحدي', q_prog: '{n} من {t}', q_ph: 'اكتب إجابتك هنا', q_send: 'تحقق', q_hint: 'تلميح',
-    q_ok: 'إجابة رائعة! أحسنت', q_no: 'إجابة غير صحيحة، حاول مرة أخرى', q_empty: 'اكتب إجابتك أولاً، ثم اضغط «تحقق»',
+    q_ok: 'إجابة رائعة! أحسنت', q_no: 'إجابة غير صحيحة، حاول مرة أخرى.', q_empty: 'اكتب إجابتك أولاً، ثم اضغط «تحقق»',
     q1: 'ما اسم مدير التسويق في المتجر؟', q1h: 'افتح صفحة «**من نحن**» في موقع المتجر، وابحث في قسم «**فريقنا**».',
     q2: 'ما البريد الإلكتروني لمدير التسويق في العمل؟', q2h: 'ابحث في **صفحات موقع المتجر** عن **البريد الإلكتروني** لمدير التسويق.',
     q3: 'ما اسم الحيوان الأليف لمدير التسويق؟', q3h: 'ابحث عن **اسم** مدير التسويق **الكامل** في **محرك البحث**، و**تفقد منشوراته** على **مواقع التواصل الاجتماعي**.',
@@ -5559,7 +5565,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     pg_english: 'الرجاء كتابة المعلومة باللغة الإنجليزية.',     /* Moaz 2026-11-28, the same in every generator lab */
     pg_empty: 'لا يمكن ترك الإجابة فارغة. اكتب إجابتك ثم اضغط Enter.',
     pg_badyear: 'اكتب سنة الميلاد بأربعة أرقام، مثل 2001.',
-    pg_working: 'جاري توليد كلمات السر المحتملة...',
+    pg_working: 'جارٍ توليد كلمات السر المحتملة...',
     pg_done: '[✓] تم توليد {n} كلمة سر محتملة من معلومات الهدف.',
     pg_saved: '[✓] تم حفظ القائمة في الملف {f} على سطح المكتب',
     /* barq output */
@@ -5576,14 +5582,14 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     /* wrong commands: one specific message per mistake (the barq ones as in the EH1 final challenge: the general form, never the answer) */
     m_unknown: 'أمر غير معروف. اكتب `help` لعرض قائمة الأوامر.',
     m_pg_opt: 'الأداة لا تأخذ خيارات؛ اكتب `password generator` وحدها، وستسألك عن معلومات الهدف.',
-    m_b_opt: 'الخيار `{w}` غير موجود. أداة برق لا تحتاج إلى خيارات في هذا التدريب. الصيغة الصحيحة: `' + FORM + '`',
-    m_b_extra: 'الأمر فيه كلمات زائدة. أداة برق تأخذ ثلاثة أجزاء فقط: صفحة الدخول، ثم البريد الإلكتروني، ثم الملف. الصيغة الصحيحة: `' + FORM + '`',
+    m_b_opt: 'الخيار `{w}` غير موجود. أداة برق لا تحتاج إلى خيارات في هذا التحدي. الصيغة الصحيحة: `' + FORM + '`',
+    m_b_extra: 'الأمر فيه كلمات زائدة. بعد `barq` تأتي ثلاثة أجزاء فقط: صفحة الدخول، ثم البريد الإلكتروني، ثم الملف. الصيغة الصحيحة: `' + FORM + '`',
     m_b_swap: 'ترتيب الأمر غير صحيح: اكتب صفحة الدخول أولاً، ثم البريد الإلكتروني، ثم الملف. الصيغة الصحيحة: `' + FORM + '`',
     m_b_badpage: '`{w}` ليس عنوان صفحة؛ يجب أن تكتب عنوان الصفحة مباشرة بعد `barq`، هكذا: `website/login`.',
-    m_b_site: 'لم يتم العثور على الموقع `{w}`. الموقع المتاح في هذا التدريب هو `camelcode.shop`.',
+    m_b_site: 'لم يتم العثور على الموقع `{w}`. الموقع المتاح في هذا التحدي هو `camelcode.shop`.',
     m_b_page: 'لم يتم العثور على صفحة دخول في `{w}`. ابحث عن صفحة الدخول في قائمة الموقع.',
     m_b_noatmail: 'هذا ليس بريداً إلكترونياً صحيحاً؛ يجب أن يحتوي على `@`، مثل `example@gmail.com`.',
-    m_b_sym: 'الأمر فيه رموز غير مدعومة. اكتب اسم الملف كما يظهر في `display`.',
+    m_b_http: 'لا تكتب `https://` أو `http://` في الأمر: اكتب عنوان صفحة تسجيل الدخول كما يظهر في عنوان الموقع في المتصفح، يبدأ باسم الموقع.', m_b_sym: 'الأمر فيه رموز غير مدعومة. اكتب اسم الملف كما يظهر في `display`.',
     m_b_file: 'لم يتم العثور على `{w}`؛ يجب أن يكون اسم ملف كلمات سر. اعرض الملفات الموجودة باستخدام الأمر `display` لترى الاسم الصحيح.',
     bs_head: 'الأمر غير مكتمل: ',
     bs_alone: 'كتبت `barq` وحده، ولم تحدد {miss}.',
@@ -5680,11 +5686,11 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     function low(v) { return String(v || '').trim().toLowerCase(); }
     CC.Q.init([
       /* the first name alone is right too (Moaz 2026-11-28) */
-      { id: 'q1', q: CC.t('q1'), answers: [T.name, T.short, 'يوسف احمد العطار', 'يوسف', 'يوسف العطار', 'Yousef'], check: function (v) { var t = low(v).replace(/أ/g, 'ا').replace(/\s+/g, ' '); return ['يوسف', 'يوسف العطار', 'يوسف احمد العطار', 'yousef', 'yousef alattar'].indexOf(t) >= 0 || t === low(T.name).replace(/أ/g, 'ا') || t === low(T.short).replace(/أ/g, 'ا'); }, hint: CC.t('q1h') },
+      { id: 'q1', q: CC.t('q1'), answers: [T.name, T.short, 'يوسف احمد العطار', 'يوسف', 'يوسف العطار', 'Yousef'], check: function (v) { var t = low(v).replace(/أ/g, 'ا').replace(/\s+/g, ' '); return ['يوسف', 'يوسف العطار', 'يوسف احمد العطار', 'yousef', 'yousef alattar', 'yousef ahmed alattar'].indexOf(t.replace(/[-_]/g, ' ').replace(/\bal\s+/g, 'al').replace(/^(yusuf|youssef|yousif|yosef|yusef|yousuf)\b/, 'yousef')) >= 0 || t === low(T.name).replace(/أ/g, 'ا') || t === low(T.short).replace(/أ/g, 'ا'); }, hint: CC.t('q1h') },
       { id: 'q2', q: iso(CC.t('q2')), answers: [EMAIL], check: function (v) { return low(v).replace(/\s+/g, '') === EMAIL; }, hint: CC.t('q2h') },
-      { id: 'q3', q: CC.t('q3'), answers: ['زعتر', 'Zaatar'], check: function (v) { var t = low(v).replace(/^(القط|قطه|قطّه|القطة)\s+/, ''); return t === 'زعتر' || ALIAS[t] === 'zataar'; }, hint: CC.t('q3h') },
-      { id: 'q4', q: CC.t('q4'), answers: ['الخور', 'Al Khor'], check: function (v) { var t = low(v).replace(/[،,]?\s*قطر$/, '').replace(/[\s\-_]+/g, ''); return ['الخور', 'خور', 'alkhor', 'khor', 'alkhour', 'khour'].indexOf(t) >= 0; }, hint: CC.t('q4h') },
-      { id: 'q4b', q: CC.t('q4b'), answers: ['1992'], check: function (v) { return String(v).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).trim() === String(T.born); }, hint: CC.t('q4bh') },
+      { id: 'q3', q: CC.t('q3'), answers: ['زعتر', 'Zaatar'], check: function (v) { var t = low(v).replace(/^(القط|قطه|قطّه|القطة|قطّي|قطي)\s+/, '').replace(/^ال(?=زعتر)/, ''); return t === 'زعتر' || ALIAS[t] === 'zataar'; }, hint: CC.t('q3h') },
+      { id: 'q4', q: CC.t('q4'), answers: ['الخور', 'Al Khor'], check: function (v) { var t = low(v).replace(/[،,]?\s*(قطر|qatar)$/, '').replace(/[\s\-_]+/g, ''); return ['الخور', 'خور', 'alkhor', 'khor', 'alkhour', 'khour'].indexOf(t) >= 0; }, hint: CC.t('q4h') },
+      { id: 'q4b', q: CC.t('q4b'), answers: ['1992'], check: function (v) { return String(v).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/\s*م$/, '').trim() === String(T.born); }, hint: CC.t('q4bh') },
       { id: 'q5', q: CC.t('q5'), answers: [SHOP.realPassword], hint: iso(CC.t('q5h')), gate: false, hidden: true },
       { id: 'q6', task: true, q: iso(CC.t('q6')), hint: iso(CC.t('q6h')), gate: false, hidden: true }
     ]);
@@ -5734,6 +5740,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     async function genAnswer(line) {
       var lab = PROMPTS[st.gen.step];
       if (!line) { L.err(CC.t('pg_empty')); return; }
+      line = String(line).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });     /* Arabic digits are digits, not «not English» */
       if (/[^\x00-\x7F]/.test(line)) { L.err(CC.t('pg_english')); return; }   /* anything but English letters, digits and signs: the same question again (Moaz 2026-11-25) */
       if (lab === 'pg_l_year' && !/^[0-9٠-٩]{4}$/.test(line)) { L.err(CC.t('pg_badyear')); return; }
       L.err(''); st.gen.answers.push(line); st.gen.step++;
@@ -5843,12 +5850,13 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       if (c === 'barq') {
         for (i = 0; i < args.length; i++) if (args[i].charAt(0) === '-' && args[i].length > 1) return { err: bErr(CC.t('m_b_opt', { w: args[i] })) };
         if (args.length > 3) return { err: bErr(CC.t('m_b_extra')) };
-        for (i = 0; i < args.length; i++) if (/^https?:/i.test(args[i]) || args[i].indexOf('://') >= 0) return { err: bErr(CC.t('m_b_sym')) };
+        for (i = 0; i < args.length; i++) if (/^https?:/i.test(args[i]) || args[i].indexOf('://') >= 0) return { err: bErr(CC.t('m_b_http')) };
         if (args.length < 3) return { err: bErr(barqShort(args)) };
-        var pg = args[0].replace(/\/+$/, ''), em = args[1].toLowerCase(), fl = args[2];
+        var pg = args[0].replace(/\/+$/, '').toLowerCase(), em = args[1].toLowerCase(), fl = args[2];
         if (!isPage(pg)) { if (args.some(isPage)) return { err: bErr(CC.t('m_b_swap')) }; return { err: bErr(CC.t('m_b_badpage', { w: pg })) }; }
         if (pg.split('/')[0] !== HOST) return { err: bErr(CC.t('m_b_site', { w: pg.split('/')[0] })) };
         if (pg !== LOGIN) return { err: bErr(CC.t('m_b_page', { w: pg })) };
+        if (!isMail(em) && isMail(fl)) return { err: bErr(CC.t('m_b_swap')) };
         if (!isMail(em)) return { err: bErr(CC.t('m_b_noatmail')) };
         if (/[^\w.\-\/]/.test(fl)) return { err: bErr(CC.t('m_b_sym')) };
         if (!fileAt(fl)) return { err: bErr(CC.t('m_b_file', { w: fl })) };
@@ -5902,7 +5910,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   CC.start({
     target: 'browser',
     laptop: { dynPrompt: true, plainPrompt: true, noProgress: true, history: true, inline: true },
-    walk: [{ sel: '#modeToggle', key: 'w1' }, { sel: '#br', key: 'w2' }, { sel: '#cmd', key: 'w3' }, { sel: '#helpBtn', key: 'w6' }],
+    walk: [],    /* no walkthrough in a challenge (review 2026-11-29) */
     ref: [],   /* no «شرح مختصر» in a challenge */
     flow: flow
   });
@@ -6984,7 +6992,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"هدفك اليوم","keys
     var busy = false;
     function paint(h) {
       var t = h.textContent;
-      if (busy || (t.indexOf('[[') === -1 && t.indexOf('**') === -1)) return;
+      if (busy || (t.indexOf('[[') === -1 && t.indexOf('**') === -1 && t.indexOf('`') === -1)) return;
       busy = true; try { CC.rich(h, t); } finally { busy = false; }
     }
     new MutationObserver(function (ms) { ms.forEach(function (m) { var h = m.target.nodeType === 3 ? m.target.parentNode : m.target; if (h && h.classList && h.classList.contains('qhint')) paint(h); }); })
@@ -7062,7 +7070,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"هدفك اليوم","keys
     bot.innerHTML = '<span class="cc-qbot-arr"></span><span class="cc-qbot-av"><span class="cc-qbot-img"></span></span><span class="cc-qbot-say"></span>';
     var sayEl = bot.querySelector('.cc-qbot-say'), arrEl = bot.querySelector('.cc-qbot-arr'), timer = null;
     function react(pose, row, ms) {
-      if (!row) return;
+      if (!row || document.body.classList.contains('cc-plain')) return;     /* no «أحسنت» / «اقتربت!» / «فكّر معي» in a challenge (D1) */
       if (bot.parentNode !== wrapEl) wrapEl.appendChild(bot);
       bot.__row = row;
       var k = wrapEl.clientWidth / Math.max(1, wrapEl.getBoundingClientRect().width);      /* screen px -> page px (the page is zoomed) */

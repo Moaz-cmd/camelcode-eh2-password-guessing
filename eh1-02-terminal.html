@@ -989,6 +989,9 @@ body:not(.inst) .br-code .ln.sel .nt.tip{display:block}
 .br-code{font-size:clamp(9px,3cqw,16px)}
 .br-code .no{width:2.4em;padding-right:.6em;margin-right:.6em}
 
+/* answer boxes are dir="auto" (an email or a password reads left to right); empty, the Arabic placeholder still sits on the right (review 2026-11-29) */
+.qin input:placeholder-shown{direction:rtl;text-align:right}
+
 </style>
 <style id="cc-skin">
 :root{
@@ -1377,6 +1380,8 @@ body.cc-has-feed .q-task{display:none!important}
   body.side .cc-feed .cc-steps,body.side .cc-feed .cc-feed-nav{grid-column:1 / -1}
   body.side.cc-has-feed .qpanel,body.side.cc-has-feed .stage{grid-row:2}
 }
+/* 1020-1280: the long lab title wraps instead of pushing the mode switch off the screen (review 2026-11-29) */
+@media (min-width:1020px) and (max-width:1280px){.cc-title h1{white-space:normal;font-size:24px}}
 @media (max-width:1019px){
   /* narrow: only the current step shows; the arrows open earlier ones */
   .cc-feed{max-height:none}
@@ -2959,6 +2964,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   if (!window.__ccTermKeys) {
     window.__ccTermKeys = 1;
     document.addEventListener('mousedown', function (e) { var cs = e.target.closest && e.target.closest('#laptop .cs'); CC.termHot = !!cs; }, true);
+    document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('#laptop .cs')) CC.termHot = true; }, true);     /* the terminal got focus from the keyboard or on opening: Ctrl+C right after Enter still stops the tool (DESIGN 47) */
     document.addEventListener('keydown', function (e) {
       var L = CC.L, inp = L && L.input; if (!L || !inp || !L._ctrlC) return;
       var cs = inp.closest('.cs'), act = document.activeElement, here = (act && cs && cs.contains(act)) || (CC.termHot && cs && !cs.closest('.cc-min'));
@@ -3548,7 +3554,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
 
   /* compare Arabic answers loosely: digits, diacritics, alef forms, leading "ال" */
   function norm(s) {
-    return String(s == null ? '' : s).trim().toLowerCase()
+    return String(s == null ? '' : s).trim().replace(/^[«"“'(]+/, '').replace(/[»"”')]+$/, '').replace(/[.،؛]+$/, '').trim().toLowerCase()     /* an answer copied with its quote marks or a final full stop is still right (review 2026-11-29) */
       .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
       .replace(/[ً-ٰٟـ]/g, '')
       .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
@@ -3651,7 +3657,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     Q.items.forEach(function (it, i) {
       var row = el('div', 'qrow'); row.setAttribute('data-id', it.id);
       row.innerHTML = '<div class="qnum">' + (i + 1) + '</div><div class="qbody"><div class="qtxt"></div>' +
-        '<div class="qin"><input dir="rtl" autocomplete="off" spellcheck="false"><button class="btn gold qsend"></button><button class="qhintb">' + BULB + '<span></span></button></div>' +
+        '<div class="qin"><input dir="auto" autocomplete="off" spellcheck="false"><button class="btn gold qsend"></button><button class="qhintb">' + BULB + '<span></span></button></div>' +
         '<div class="qhint" hidden></div><div class="qfb"></div></div>';
       $('.qtxt', row).textContent = it.q;
       var inp = $('input', row), send = $('.qsend', row), hb = $('.qhintb', row), hint = $('.qhint', row), fb = $('.qfb', row);
@@ -4048,9 +4054,9 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     e_s6: 'لاحظ أن المجلد الحالي عاد من `Desktop/Documents` إلى `Desktop`.',
     t_s1: 'لنتعرّف الآن على شاشة الأوامر وكيفية عملها: في بداية سطر شاشة الأوامر ترى `Desktop`، وهو **المجلد الحالي**. أول أمر نتعلّمه يعرض محتويات المجلد الحالي (في حالتنا `Desktop`): اكتب الأمر `display` ثم اضغط `Enter`.',
     t_s2: 'للانتقال من المجلد الحالي إلى مجلد آخر اكتب الأمر `enter`. فمثلاً للانتقال إلى المجلد `Documents` اكتب الأمر `enter Documents`.',
-    t_s2b: 'لاحظ أن المجلد الحالي تحوّل من `Desktop` إلى `Desktop/Documents`، أي أنك أصبحت **داخل** المجلد Documents. اكتب `display` لتعرض محتوياته.',
+    t_s2b: 'لاحظ أن المجلد الحالي تحوّل من `Desktop` إلى `Desktop/Documents`، أي أنك أصبحت **داخل** المجلد `Documents`. اكتب `display` لتعرض محتوياته.',
     t_s3: 'الأمر `read` **يقرأ محتوى الملف** الذي تختاره. فمثلاً لقراءة الملف `report.txt` اكتب الأمر `read report.txt`.',
-    t_s4: 'للخروج من المجلد الحالي و**العودة إلى المجلد السابق** اكتب الأمر `back`',
+    t_s4: 'للخروج من المجلد الحالي و**العودة إلى المجلد السابق** اكتب الأمر `back`.',
     t_s6: 'لإنشاء ملف والكتابة فيه استخدم الأمر `open`. فمثلاً اكتب `open project.txt` واكتب فيه **فكرة مشروع** تعمل عليه الآن. بعد أن تنتهي احفظ الملف بـ `Ctrl+S` ثم اخرج من برنامج الكتابة بـ `Ctrl+X`.',
     c7j_h: 'استخدم ما تعلمته', c7j: 'الآن استخدم الأمر `read` الذي تعلمته سابقاً لقراءة الملف الذي كتبته للتو.\n\nاكتب `read` ثم اسم الملف.',
     e_left2: 'أحسنت! بقي **ملفان**.', e_left1: 'رائع! بقي **ملف واحد**.',
@@ -4065,7 +4071,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     m_job_empty: 'الملف فارغ. اكتب فيه فكرة مشروع تعمل عليه الآن، ثم احفظ بـ `Ctrl+S`.',
     t_s7: 'يمكنك أيضاً استعمال الأمر `open` **لتعديل محتوى ملف** موجود. مثلاً اكتب الأمر `open notes.txt` وعدّل محتوى الملف، ثم اضغط `Ctrl+S` و`Ctrl+X`.',
     m_notes_same: 'لم يتغيّر محتوى الملف. عدّل شيئاً في notes.txt، ثم احفظ بـ `Ctrl+S`.',
-    t_browse: 'والآن بعد أن تعرّفت على الأوامر الأساسية في شاشة الأوامر وكيف تعمل، **تحدَّ نفسك** وأجب عن **أسئلة التحدي** على يسار الشاشة. إذا نسيت الأوامر اكتب الأمر `help` في شاشة الأوامر.',
+    t_browse: 'والآن بعد أن تعرّفت على الأوامر الأساسية في شاشة الأوامر وكيف تعمل، **تحدَّ نفسك** وأجب عن **أسئلة التحدي** على يسار الشاشة. لتتذكّر الأوامر اكتب الأمر `help` في شاشة الأوامر.',
     t_done: 'أحسنت! أنهيت التدريب.',
     e_idle: 'اكتب الأمر بصيغته الصحيحة، ثم اضغط Enter ليتم تنفيذه.',
     e_off: 'التحكم يتم الآن من شاشة الأوامر، وأي ملف تنشئه أو تعدّله يظهر في واجهة المستخدم.',
@@ -4102,7 +4108,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     m_dispfile: '`{w}` ملف وليس مجلداً، والأمر `display` يعرض محتويات المجلدات فقط. لقراءته استخدم `read {w}`.',
     m_isdir_show: '`{w}` مجلد وليس ملفاً، ولا يمكن قراءته باستخدام الأمر `read`. للدخول إليه استخدم `enter {w}`، ولعرض محتواه استخدم `display {w}`.',
     m_isdir_open: '`{w}` مجلد وليس ملفاً، ولا يمكن فتحه في برنامج الكتابة. للدخول إليه استخدم `enter {w}`.',
-    m_bin: '`{w}` ملف {kind} وليس نصاً، ولا يمكن عرضه أو تعديله بهذا الأمر.',
+    m_bin: '`{w}` ملف {kind} وليس نصاً، ولا يمكن قراءته باستخدام الأمر `read`. لمشاهدته اضغط عليه في سطح المكتب.',
     k_image: 'صورة', k_sound: 'صوت',
     m_nofolder: 'لا يمكن إنشاء الملف لأن المجلد `{w}` غير موجود. اختر مجلداً موجوداً واعرضه باستخدام الأمر `display`.',
     /* lesson popups (typed letter by letter, self-paced only) */
@@ -4150,7 +4156,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     rg_h: 'واجهة المستخدم (UI)', rg: '- **الطريقة الأبسط والأسهل** للتحكم بالنظام.\n- تعتمد على الضغط على الأيقونات واستخدام **الفأرة** للتنقل بين الملفات والمجلدات.',
     rs_h: 'شاشة الأوامر (Terminal)', rs: '- **شاشة الأوامر** هي **أسرع طريقة** لتنفيذ الأوامر على النظام.\n- تمنحك **تحكماً أكبر** في النظام من **واجهة المستخدم**.\n- تعمل معظم **أدوات الاختراق** عن طريق شاشة الأوامر.\n- لذلك تعلّم كيفية استعمالها أساسي لأي هاكر.',
     r0_h: 'الملف والمجلد', r0: '- أنظمة الحاسوب تتكون من **مجلدات وملفات**.\n- الملف مثل **ورقة** تحمل المعلومات.\n- المجلد مثل **درج** نحفظ فيه الأوراق.\n- الغرض من المجلدات هو **التنظيم**: نضع الملفات المتشابهة معاً.',
-    r1_h: 'السيناريو', r1: 'أنت الآن تتعلّم أهم أداة يستخدمها الهاكر: **شاشة الأوامر**.\nستتحكم بالحاسوب أولاً بالفأرة في **واجهة المستخدم**، ثم بأوامر مباشرة تكتبها في شاشة الأوامر لترى الفرق، ثم ستتعلّم **أربعة أوامر أساسية** في شاشة الأوامر.',
+    r1_h: 'السيناريو', r1: 'أنت الآن تتعلّم أهم أداة يستخدمها الهاكر: **شاشة الأوامر**.\nستتحكم بالحاسوب أولاً بالفأرة في **واجهة المستخدم**، ثم بأوامر مباشرة تكتبها في شاشة الأوامر لترى الفرق، ثم ستتعلّم **الأوامر الأساسية** في شاشة الأوامر.',
     r2_h: 'المجلد الحالي', r2: 'قبل كل أمر يظهر اسم **المجلد الحالي**، ويتغير المسار كلما انتقلت إلى مجلد آخر. **المجلد الرئيسي** هو `Desktop`.',
     r3_h: 'الأمر `display`', r3: '- الأمر `display` **يعرض محتويات مجلد معين**.\n- `display` يعرض محتويات **المجلد الحالي**.\n- مثلاً: `display Documents` يعرض محتويات المجلد Documents.\n- المجلدات تظهر بلون مختلف (الأزرق) عن الملفات.',
     r4_h: 'الأمر `enter`', r4: '- الأمر `enter` **ينقلك إلى مجلد آخر**.\n- مثلاً: `enter Documents` ينقلك إلى المجلد Documents.\n- الحاسوب يجد فرقاً بين **الأحرف الكبيرة والصغيرة**، فالاسم `Documents` يختلف عن `documents`.',
@@ -4213,7 +4219,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     CC.free = false;
 
     CC.Q.init([
-      { id: 'q1', q: iso(CC.t('q1')), answers: ['3', 'ثلاثة', '3 ملفات'], hint: iso(CC.t('q1h')) },
+      { id: 'q1', q: iso(CC.t('q1')), answers: ['3', 'ثلاثة', '3 ملفات'], check: function (v) { return CC.numMatch(String(v).replace(/ملفات|ملف|files?/gi, '').trim(), 3) || /^(ثلاث|ثلاثة)$/.test(String(v).replace(/ملفات|ملف/g, '').trim()); }, hint: iso(CC.t('q1h')) },
       { id: 'q2', q: iso(CC.t('q2')), answers: ['falcon24'], hint: iso(CC.t('q2h')) },
       { id: 'q3', task: true, q: iso(CC.t('q3')), hint: iso(CC.t('q3h')) }
     ]);
@@ -4225,6 +4231,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
       CC.sleep(900, g).then(function (k) {
         if (!k) { st.finishing = false; return; }
         CC.cancelAll(); g = CC.gen; CC.guide.hide();       /* drop whatever the lab was doing */
+        CC.free = true; [].forEach.call(L.el.querySelectorAll('.cc-hl'), function (e) { e.classList.remove('cc-hl'); });     /* no glow left from the step that was cut short */
         if (CC.Editor) CC.Editor.close();
         st.busy = false; st.armed = true; st.phase = 'done';     /* the terminal stays usable after the end, as in EH1 lab 1 (Moaz 2026-11-12) */
         L.el.classList.remove('off', 'glow');
@@ -5623,7 +5630,7 @@ window.CC_MISSION = {"stages":[{"label":"واجهة المستخدم","keys":["t
     var busy = false;
     function paint(h) {
       var t = h.textContent;
-      if (busy || (t.indexOf('[[') === -1 && t.indexOf('**') === -1)) return;
+      if (busy || (t.indexOf('[[') === -1 && t.indexOf('**') === -1 && t.indexOf('`') === -1)) return;
       busy = true; try { CC.rich(h, t); } finally { busy = false; }
     }
     new MutationObserver(function (ms) { ms.forEach(function (m) { var h = m.target.nodeType === 3 ? m.target.parentNode : m.target; if (h && h.classList && h.classList.contains('qhint')) paint(h); }); })
@@ -5701,7 +5708,7 @@ window.CC_MISSION = {"stages":[{"label":"واجهة المستخدم","keys":["t
     bot.innerHTML = '<span class="cc-qbot-arr"></span><span class="cc-qbot-av"><span class="cc-qbot-img"></span></span><span class="cc-qbot-say"></span>';
     var sayEl = bot.querySelector('.cc-qbot-say'), arrEl = bot.querySelector('.cc-qbot-arr'), timer = null;
     function react(pose, row, ms) {
-      if (!row) return;
+      if (!row || document.body.classList.contains('cc-plain')) return;     /* no «أحسنت» / «اقتربت!» / «فكّر معي» in a challenge (D1) */
       if (bot.parentNode !== wrapEl) wrapEl.appendChild(bot);
       bot.__row = row;
       var k = wrapEl.clientWidth / Math.max(1, wrapEl.getBoundingClientRect().width);      /* screen px -> page px (the page is zoomed) */
@@ -6747,7 +6754,7 @@ body.cc-one-dev .laptop.cc-os.fx-term-full .lscreen .cs{left:1.4cqw!important}
           var name = need.slice(at === '/' ? 1 : at.length + 1).split('/')[0], cmd = 'enter ' + name;
           show('أنت الآن في المجلد `' + label(at) + '`، وهذه الخطوة تحتاج أن تكون **داخل** المجلد `' + name + '`.\n' + (name === 'Documents' ? CC.t('t_s2') : 'اكتب الأمر `' + cmd + '`.'), cmd);
         } else {
-          show('أنت الآن في المجلد `' + label(at) + '`، وهذه الخطوة تحتاج المجلد `' + label(need) + '`.\n' + CC.t('t_s4') + '.', 'back');
+          show('أنت الآن في المجلد `' + label(at) + '`، وهذه الخطوة تحتاج المجلد `' + label(need) + '`.\n' + CC.t('t_s4'), 'back');
         }
       }
       return;

@@ -989,6 +989,9 @@ body:not(.inst) .br-code .ln.sel .nt.tip{display:block}
 .br-code{font-size:clamp(9px,3cqw,16px)}
 .br-code .no{width:2.4em;padding-right:.6em;margin-right:.6em}
 
+/* answer boxes are dir="auto" (an email or a password reads left to right); empty, the Arabic placeholder still sits on the right (review 2026-11-29) */
+.qin input:placeholder-shown{direction:rtl;text-align:right}
+
 </style>
 <style id="cc-skin">
 :root{
@@ -1377,6 +1380,8 @@ body.cc-has-feed .q-task{display:none!important}
   body.side .cc-feed .cc-steps,body.side .cc-feed .cc-feed-nav{grid-column:1 / -1}
   body.side.cc-has-feed .qpanel,body.side.cc-has-feed .stage{grid-row:2}
 }
+/* 1020-1280: the long lab title wraps instead of pushing the mode switch off the screen (review 2026-11-29) */
+@media (min-width:1020px) and (max-width:1280px){.cc-title h1{white-space:normal;font-size:24px}}
 @media (max-width:1019px){
   /* narrow: only the current step shows; the arrows open earlier ones */
   .cc-feed{max-height:none}
@@ -2959,6 +2964,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   if (!window.__ccTermKeys) {
     window.__ccTermKeys = 1;
     document.addEventListener('mousedown', function (e) { var cs = e.target.closest && e.target.closest('#laptop .cs'); CC.termHot = !!cs; }, true);
+    document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('#laptop .cs')) CC.termHot = true; }, true);     /* the terminal got focus from the keyboard or on opening: Ctrl+C right after Enter still stops the tool (DESIGN 47) */
     document.addEventListener('keydown', function (e) {
       var L = CC.L, inp = L && L.input; if (!L || !inp || !L._ctrlC) return;
       var cs = inp.closest('.cs'), act = document.activeElement, here = (act && cs && cs.contains(act)) || (CC.termHot && cs && !cs.closest('.cc-min'));
@@ -3532,7 +3538,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     function srcDoc(page) {
       var h = analyse(page).html, assets = S.assets || {}, z = zoomOf();
       h = h.replace(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>/g, function (m, fl) {
-        return '<style>' + fontCss() + 'html{overflow-y:auto}::-webkit-scrollbar{width:20px;height:20px}::-webkit-scrollbar-track{background:#f1f3f4}::-webkit-scrollbar-thumb{background:#b5bcc6;border-radius:10px;border:4px solid #f1f3f4}::-webkit-scrollbar-thumb:hover{background:#8f98a5}html{zoom:' + z + '}' + ((S.files && S.files[fl]) || S.css || '') + '.cc-hl{outline:4px solid #FCAD0F!important;outline-offset:3px;border-radius:4px;background-color:rgba(252,173,15,.16)!important}' +
+        return '<style>' + fontCss() + 'html{overflow-y:auto}::-webkit-scrollbar{width:20px;height:20px}::-webkit-scrollbar-track{background:#f1f3f4}::-webkit-scrollbar-thumb{background:#b5bcc6;border-radius:10px;border:4px solid #f1f3f4}::-webkit-scrollbar-thumb:hover{background:#8f98a5}html{zoom:' + z + '}' + ((S.files && S.files[fl]) || S.css || '') + '.cc-hl{outline:4px solid #FCAD0F!important;outline-offset:3px;border-radius:4px}.cc-hl:not(.on){background-color:rgba(252,173,15,.16)!important}' +
           '.cc-mark{position:relative;outline:3px solid #DC2626!important;outline-offset:8px;border-radius:6px;margin-top:2.6em!important}.cc-mark::after{content:attr(data-cc-label);position:absolute;z-index:9;top:-2.1em;left:50%;transform:translateX(-50%);background:#DC2626;color:#fff;font:700 .85rem/1.5 "Montserrat Arabic",Tajawal,system-ui,sans-serif;padding:3px 12px;border-radius:8px;white-space:nowrap;box-shadow:0 4px 12px -4px rgba(185,28,28,.6)}.cc-ring{outline:3px solid #FCAD0F!important;outline-offset:6px;box-shadow:0 0 0 10px rgba(252,173,15,.18),0 0 26px 6px rgba(252,173,15,.55)!important;animation:ccring 1.4s ease-in-out infinite}@keyframes ccring{50%{outline-offset:10px;box-shadow:0 0 0 14px rgba(252,173,15,.1),0 0 34px 10px rgba(252,173,15,.8)}}@media (prefers-reduced-motion:reduce){.cc-ring{animation:none}}.cc-glow{outline:2px solid rgba(252,173,15,.6)!important;outline-offset:3px;border-radius:99px;box-shadow:0 0 12px 3px rgba(252,173,15,.7)!important;animation:ccg 1.1s ease-in-out infinite}@keyframes ccg{50%{outline-color:#FCAD0F;outline-offset:4px;box-shadow:0 0 22px 8px rgba(252,173,15,.95)}}</style>';
       });
       h = h.replace(/(<img\b[^>]*?\ssrc=")([^"]+)(")/g, function (m, a, n, b) { return a + (assets[n] || n) + b; });
@@ -3849,7 +3855,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       codeEl.style.fontSize = '';
       var fs = parseFloat(getComputedStyle(codeEl).fontSize) || 14, W = codeEl.clientWidth, max = 0;
       [].forEach.call(codeEl.children, function (r) { if (r.scrollWidth > max) max = r.scrollWidth; });
-      if (max > W) codeEl.style.fontSize = Math.max(5, fs * W / max * 0.98) + 'px';
+      if (max > W) codeEl.style.fontSize = Math.max(10, fs * W / max * 0.98) + 'px';     /* never below 10px: a longer line scrolls sideways instead of turning the code into a grey smear (review 2026-11-29) */
     }
     function buildSource(path) {
       var pg = S.pages[path], an = analyse(pg); srcPath = path;
@@ -4242,7 +4248,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 
   /* compare Arabic answers loosely: digits, diacritics, alef forms, leading "ال" */
   function norm(s) {
-    return String(s == null ? '' : s).trim().toLowerCase()
+    return String(s == null ? '' : s).trim().replace(/^[«"“'(]+/, '').replace(/[»"”')]+$/, '').replace(/[.،؛]+$/, '').trim().toLowerCase()     /* an answer copied with its quote marks or a final full stop is still right (review 2026-11-29) */
       .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
       .replace(/[ً-ٰٟـ]/g, '')
       .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
@@ -4345,7 +4351,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     Q.items.forEach(function (it, i) {
       var row = el('div', 'qrow'); row.setAttribute('data-id', it.id);
       row.innerHTML = '<div class="qnum">' + (i + 1) + '</div><div class="qbody"><div class="qtxt"></div>' +
-        '<div class="qin"><input dir="rtl" autocomplete="off" spellcheck="false"><button class="btn gold qsend"></button><button class="qhintb">' + BULB + '<span></span></button></div>' +
+        '<div class="qin"><input dir="auto" autocomplete="off" spellcheck="false"><button class="btn gold qsend"></button><button class="qhintb">' + BULB + '<span></span></button></div>' +
         '<div class="qhint" hidden></div><div class="qfb"></div></div>';
       $('.qtxt', row).textContent = it.q;
       var inp = $('input', row), send = $('.qsend', row), hb = $('.qhintb', row), hint = $('.qhint', row), fb = $('.qfb', row);
@@ -4869,7 +4875,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       ind(2, '</ul>'), ind(1, '</div>'), ind(1, '<div>'), ind(2, '<div class="stats">'),
       ind(3, '<div class="stat"><small>فوز</small><b>' + p[2] + '</b></div>'), ind(3, '<div class="stat"><small>تعادل</small><b>' + p[3] + '</b></div>'), ind(3, '<div class="stat"><small>خسارة</small><b>' + p[4] + '</b></div>'), ind(3, '<div class="stat"><small>النقاط</small><b>' + pts(p) + '</b></div>'),
       ind(2, '</div>'), ind(2, '<div class="card">'), ind(3, '<h2 style="font-size:1.1rem;margin-bottom:10px">أفضل مباراة</h2>'), ind(3, '<div class="bw">')])
-      .concat(boardLines(n % 7).map(function (l) { return ind(4, l); }), [ind(4, '<p>فاز بهذه المباراة في الجولة ' + (3 + n % 8) + ' باستخدام ' + p[6] + '.</p>'), ind(3, '</div>'), ind(2, '</div>'), ind(1, '</div>'), '</section>']);
+      .concat(boardLines(n % 7).map(function (l) { return ind(4, l); }), [ind(4, '<p>' + (p[2] > 0 ? 'فاز' : 'تعادل') + ' في هذه المباراة في الجولة ' + (3 + n % 8) + ' باستخدام ' + p[6] + '.</p>'), ind(3, '</div>'), ind(2, '</div>'), ind(1, '</div>'), '</section>']);
     return { title: p[0] + ' | ' + C.name, src: srcPage(p[0], mine ? C.pPath(C.me) : '', body) };
   }
   Object.keys(C.players).forEach(function (n) { pages[C.pPath(n)] = playerPage(Number(n)); });
@@ -5057,7 +5063,7 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
   var profile = profilePage({ short: R.short, user: R.user, city: '<bdi dir="ltr">Alshamal, Qatar</bdi>', joined: 'انضم في يناير 2015', followers: '1,208', following: 342,
     bio: ['♟️ مشرف بطولة الشطرنج الإلكترونية', '📍 <bdi dir="ltr">Alshamal, Qatar</bdi>', '🎾 لاعب تنس وشطرنج'], about: 'حساب شخصي. منشورات عن الشطرنج والصقور.',
     posts: [
-      post('20 نوفمبر 2026', 'جهّزنا لوحات المباريات لنهائي #بطولة_الشطرنج الإلكترونية ♟️ النتيجة أعلنها بنفسي بعد المباراة.', BOARD, 96, [comment('badr.rashed', 'بالتوفيق للطرفين 👏', '#7c3aed')]),
+      post('20 نوفمبر 2026', 'جهّزنا لوحات المباريات لنهائي #بطولة_الشطرنج_الإلكترونية ♟️ النتيجة أعلنها بنفسي بعد المباراة.', BOARD, 96, [comment('badr.rashed', 'بالتوفيق للطرفين 👏', '#7c3aed')]),
       post('2 أكتوبر 2025', 'صقري شاهين (Shaheen) في أول طلعة هذا الموسم 🦅 #شاهين #صقور', FALCON, 214, [comment('sultan.m', 'ما شاء الله، شاهين صار أسرع من قبل 👌', '#0f766e'), comment(R.user, 'تدريب كل يوم الصبح 😄', '#3a2416')]),
       post('15 مارس 2024', 'اليوم أكملت 35 سنة 🎂 الحمد لله على نعمة العمر والعافية، وشكراً لكل من هنّأني.', '', 187, [comment('hamad.k', 'كل عام وأنت بخير يا أبو شاهين 🎉', '#b45309'), comment('jassim.y', 'عساك من عواده 🎂', '#1d4ed8')])
     ] });
@@ -5228,7 +5234,7 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
     q1: 'كم حساباً وجدت أداة عدّاد بين 3000 و4000؟', q1h: 'شغّل **أداة عدّاد** على عنوان **صفحة المشارك** من الرقم `3000` إلى الرقم `4000`، واقرأ آخر سطر في النتيجة.',
     q2: 'ما رقم حساب مشرف البطولة؟', q2h: 'افتح **الحسابات** التي وجدتها أداة عدّاد في **المتصفح**، وابحث عن **حساب مشرف البطولة**.',
     q4: 'ما البريد الإلكتروني لمشرف البطولة؟', q4h: 'تجده في **صفحة مشرف البطولة** في موقع البطولة.',
-    q3: 'ما عنوان الصفحة المخفية لتسجيل الدخول التي وجدتها في الكود البرمجي لصفحة مشرف البطولة؟', q3h: 'ابحث في **الكود البرمجي لصفحة المشرف** عن **تعليق مخفي** لا يظهر في الصفحة.',
+    q3: 'ما عنوان الصفحة المخفية لتسجيل الدخول التي وجدتها في الكود البرمجي لصفحة مشرف البطولة؟', q3h: 'ابحث في **الكود البرمجي لصفحة مشرف البطولة** عن **تعليق مخفي** لا يظهر في الصفحة.',
     q5: 'ما اسم صقر مشرف البطولة؟', q5h: 'ابحث عن **اسم مشرف البطولة** في **الإنترنت**، وافتح **حسابه في منصة التواصل الاجتماعي**، وابحث في **منشوراته**.',
     q6: 'ما هي سنة ميلاد مشرف البطولة؟', q6h: 'ابحث عن منشور **عيد ميلاده**: كم عمره، وفي أي **سنة** كتب المنشور؟ قم بطرح **عمره** من **سنة النشر** لإيجاد **سنة ميلاده**.',
     q7: 'ما كلمة السر لحساب مشرف البطولة؟', q7h: 'استخدم **أداة برق** على **صفحة التحكم بالموقع** مع **بريده** و**القائمة** التي صنعها **مولّد كلمات السر**. إذا لم تجد الأداة كلمة السر، تأكد من المعلومات التي أدخلتها في المولّد.',
@@ -5248,7 +5254,7 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
     pg_english: 'الرجاء كتابة المعلومة باللغة الإنجليزية.',     /* Moaz 2026-11-28, the same in every generator lab */
     pg_empty: 'لا يمكن ترك الإجابة فارغة. اكتب إجابتك ثم اضغط Enter.',
     pg_badyear: 'اكتب سنة الميلاد بأربعة أرقام، مثل 2001.',
-    pg_working: 'جاري توليد كلمات السر المحتملة...',
+    pg_working: 'جارٍ توليد كلمات السر المحتملة...',
     pg_done: '[✓] تم توليد {n} كلمة سر محتملة من معلومات الهدف.',
     pg_saved: '[✓] تم حفظ القائمة في الملف {f} على سطح المكتب',
     /* addad output (Farhan's comment 5: «التي تم العثور عليها») */
@@ -5284,6 +5290,7 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
     a_bare: '`{w}` اسم موقع فقط: اكتب عنوان صفحة المشارك كما يظهر في المتصفح، بدون رقم الحساب في آخره (العنوان ينتهي بـ `=`).',
     a_withnum: 'اكتب عنوان الصفحة بدون رقم الحساب في آخره: يجب أن ينتهي العنوان بـ `=`، والأرقام تكتبها بعده.',
     a_page: 'لم يتم العثور على صفحة مشارك في `{w}`. اكتب عنوان صفحة المشارك كما يظهر في المتصفح.',
+    a_noeq: 'العنوان ينقصه علامة `=` في آخره: اكتب عنوان صفحة المشارك كما يظهر في المتصفح حتى علامة `=`، بدون الرقم.',
     a_noid: 'العنوان `{w}` ينقصه الجزء `?id=`: اكتب عنوان صفحة المشارك كما يظهر في المتصفح حتى علامة `=`، بدون الرقم.',
     a_notaddr: '`{w}` ليس عنوان صفحة: اكتب عنوان صفحة المشارك كما يظهر في المتصفح.',
     a_dash: 'اكتب رقم البداية ثم رقم النهاية وبينهما مسافة، وليس شرطة (`-`).',
@@ -5316,7 +5323,7 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
     cele_h: 'أثبتّ أنك هاكر!',
     cele_i: 'أهم ما قمت به:',
     cele_1: 'غيّرت **رقم الحساب** في عنوان الصفحة واستخدمت **أداة عدّاد**، فرأيت **حسابات مشاركين آخرين** لأن الموقع لا يتأكد أن الحساب يخصّك.',
-    cele_2: 'قرأت **الكود البرمجي لصفحة المشرف** فوجدت **صفحة مخفية**، ثم **بحثت في الإنترنت** عن اسمه وجمعت **معلوماته الشخصية** من حسابه في منصة التواصل الاجتماعي.',
+    cele_2: 'قرأت **الكود البرمجي لصفحة مشرف البطولة** فوجدت **صفحة مخفية**، ثم **بحثت في الإنترنت** عن اسمه وجمعت **معلوماته الشخصية** من حسابه في منصة التواصل الاجتماعي.',
     cele_3: 'صنعت قائمة بـ**مولّد كلمات السر**، ووجدت **كلمة السر** بـ**أداة برق**، ودخلت إلى **صفحة التحكم بالموقع** وجعلت نفسك **بطل البطولة**.',
     cele_b: 'متابعة'
   });
@@ -5388,9 +5395,9 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
       { id: 'q2', q: CC.t('q2'), answers: [String(C.ref)], check: function (v) { return digits(v).replace(/[^0-9]/g, '') === String(C.ref); }, hint: CC.t('q2h') },
       { id: 'q4', q: CC.t('q4'), answers: [C.refEmail], check: function (v) { return low(v).replace(/\s+/g, '') === C.refEmail; }, hint: CC.t('q4h') },
       { id: 'q3', q: CC.t('q3'), answers: [CONTROL], check: function (v) { var t = low(v).replace(/\s+/g, '').replace(/^https?:\/\//, '').replace(/\/+$/, ''); return t === CONTROL || t === '/control' || t === 'control'; }, hint: CC.t('q3h') },
-      { id: 'q5', q: CC.t('q5'), answers: [T.pet, T.petEn], check: function (v) { var t = noAl(String(v).trim().replace(/^(صقره|الصقر|صقر)\s+/, '')); return t === 'شاهين' || token(v) === 'shaheen'; }, hint: CC.t('q5h') },
+      { id: 'q5', q: CC.t('q5'), answers: [T.pet, T.petEn], check: function (v) { var t = noAl(String(v).replace(/[.!؟?،,()«»"']/g, ' ').trim().replace(/^(صقره|الصقر|صقر)\s+/, '').split(/\s+/)[0]); return t === 'شاهين' || token(v) === 'shaheen'; }, hint: CC.t('q5h') },
       { id: 'q6', q: CC.t('q6'), answers: [String(T.born)], check: function (v) { return digits(v).replace(/[^0-9]/g, '') === String(T.born); }, hint: CC.t('q6h') },
-      { id: 'q7', q: CC.t('q7'), answers: [C.refPass], check: function (v) { return String(v).trim() === C.refPass; }, hint: CC.t('q7h'), gate: false, hidden: true },
+      { id: 'q7', q: CC.t('q7'), answers: [], check: function (v) { return String(v).trim() === C.refPass; }, hint: CC.t('q7h'), gate: false, hidden: true },
       { id: 'q8', task: true, q: CC.t('q8'), hint: CC.t('q8h'), gate: false, hidden: true }
     ]);
 
@@ -5470,7 +5477,8 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
       if (host !== HOST) return aErr(CC.t('a_site', { w: pg.split(/[\/?]/)[0] }));
       if (lp === HOST || lp === HOST + '/') return aErr(CC.t('a_bare', { w: pg }));
       if (/^chess\.example\/player\?id=\d+$/.test(lp)) return aErr(CC.t('a_withnum'));
-      if (lp !== PAGE && /^chess\.example\/player/.test(lp)) return aErr(CC.t('a_noid', { w: pg }));
+      if (lp === HOST + '/player?id') return aErr(CC.t('a_noeq'));
+      if (lp !== PAGE && /^chess\.example\/player(\?|\/|$)/.test(lp)) return aErr(CC.t('a_noid', { w: pg }));
       if (lp !== PAGE) return aErr(CC.t('a_page', { w: pg }));
       if (args.length === 1) return aErr(CC.t('a_nofrom'));
       if (args.slice(1).some(function (x) { return /^\d+-\d*$|^-\d+$/.test(digits(x)); })) return aErr(CC.t('a_dash'));
@@ -6746,7 +6754,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
     var busy = false;
     function paint(h) {
       var t = h.textContent;
-      if (busy || (t.indexOf('[[') === -1 && t.indexOf('**') === -1)) return;
+      if (busy || (t.indexOf('[[') === -1 && t.indexOf('**') === -1 && t.indexOf('`') === -1)) return;
       busy = true; try { CC.rich(h, t); } finally { busy = false; }
     }
     new MutationObserver(function (ms) { ms.forEach(function (m) { var h = m.target.nodeType === 3 ? m.target.parentNode : m.target; if (h && h.classList && h.classList.contains('qhint')) paint(h); }); })
@@ -6824,7 +6832,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
     bot.innerHTML = '<span class="cc-qbot-arr"></span><span class="cc-qbot-av"><span class="cc-qbot-img"></span></span><span class="cc-qbot-say"></span>';
     var sayEl = bot.querySelector('.cc-qbot-say'), arrEl = bot.querySelector('.cc-qbot-arr'), timer = null;
     function react(pose, row, ms) {
-      if (!row) return;
+      if (!row || document.body.classList.contains('cc-plain')) return;     /* no «أحسنت» / «اقتربت!» / «فكّر معي» in a challenge (D1) */
       if (bot.parentNode !== wrapEl) wrapEl.appendChild(bot);
       bot.__row = row;
       var k = wrapEl.clientWidth / Math.max(1, wrapEl.getBoundingClientRect().width);      /* screen px -> page px (the page is zoomed) */
