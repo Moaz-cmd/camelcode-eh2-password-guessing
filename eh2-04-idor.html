@@ -2647,6 +2647,22 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     root.addEventListener('click', function () { root.classList.remove('glow'); });
     if (opts.noProgress) $('.cs-prog', root).remove();
     L.input = inp;
+    /* right-click anywhere on the terminal offers the browser's own «لصق» (Paste), like a real terminal (Moaz 2026-11-30). A browser shows
+       Paste only on a box you can type in, so at the right-click the typing box moves under the pointer for that one click (invisible),
+       takes the focus, and goes back to its place at once; the paste then lands in the typing box. Selected text keeps its own menu (copy). */
+    root.addEventListener('mousedown', function (e) {
+      if (e.button !== 2 || inp.disabled || e.target === inp || String(window.getSelection())) return;
+      if (!e.target.closest || !e.target.closest('.cs-in, .cs-log, .cs-task, .cs-err, .cs-chips, .cs-expl, .cs-body, .cs')) return;
+      var was = inp.style.cssText, moved = true;
+      var lx = e.clientX - 20, ty = e.clientY - 12, at = function () { inp.style.cssText = was + ';position:fixed;left:' + lx + 'px;top:' + ty + 'px;right:auto;bottom:auto;margin:0;transform:none;width:40px;height:24px;opacity:0;z-index:2147483647'; };
+      at();
+      var r = inp.getBoundingClientRect(), k = r.width / 40 || 1;      /* the laptop may be scaled (a CSS transform): correct the place so the box is really under the pointer */
+      lx += (e.clientX - (r.left + r.width / 2)) / k; ty += (e.clientY - (r.top + r.height / 2)) / k; at();
+      inp.focus({ preventScroll: true });
+      var back = function () { if (moved) { moved = false; inp.style.cssText = was; } };
+      window.addEventListener('contextmenu', function () { setTimeout(back, 0); }, { capture: true, once: true });
+      setTimeout(back, 1500);     /* safety: never left out of place */
+    }, true);
     /* opts.inline: the prompt sits at the bottom of the log, right after the last output, like a real terminal */
     var inRow = null;
     if (opts.inline) {
@@ -7048,6 +7064,8 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 .cc-cur .cc-txt .fx-copy:active{transform:translateY(1px)}
 .cc-cur .cc-txt .fx-copy.ok{background:#2E9E5B;border-color:#2E9E5B;color:#fff}
 .cc-cur.typing .cc-txt .fx-copy{display:none}
+/* Moaz 2026-11-30: the command chip and its copy button are one box: never split over two lines; the box moves to the next line whole */
+.cc-txt .fx-cmd{display:inline-block;max-width:100%}
 /* the cue on a dock icon (bounce, gold ring, box above it): used to send the student to the browser first */
 .cc-dock .cc-app.fx-cue{position:relative;animation:fx-cue 1s ease-in-out infinite;z-index:5}
 .cc-dock .cc-app.fx-cue::after{content:"";position:absolute;inset:-5px;border:3px solid #FCAD0F;border-radius:16px;animation:fx-cuering 1.2s ease-out infinite}
@@ -7381,11 +7399,15 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
     document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) { } ta.remove();
   }
   function norm(s) { return String(s || '').replace(/[⁦-⁩‎‏]/g, '').replace(/\s+/g, ' ').trim(); }
+  /* Moaz 2026-11-30: the command and its «نسخ الأمر» button never split across two lines: they sit in one box that moves to the next line
+     as a whole when it does not fit, and stays on the same line when it does */
+  function put(c, b) { var w = c.parentNode; if (!w.classList.contains('fx-cmd')) { w = document.createElement('span'); w.className = 'fx-cmd'; c.parentNode.insertBefore(w, c); w.appendChild(c); } w.appendChild(b); }
+  function drop(b) { var w = b.parentNode; b.remove(); if (w && w.classList && w.classList.contains('fx-cmd') && !w.querySelector('.fx-copy')) { while (w.firstChild) w.parentNode.insertBefore(w.firstChild, w); w.remove(); } }
   function next() { var L = window.CC && CC.L; return L ? norm(L.ghostTarget !== undefined ? L.ghostTarget : window.__ccNext) : ''; }
   setInterval(function () {
     var want = next();
     /* a button whose command is no longer the next one goes away */
-    [].forEach.call(document.querySelectorAll('.fx-copy:not([data-val])'), function (b) { if (!want || b.getAttribute('data-cmd') !== want) b.remove(); });
+    [].forEach.call(document.querySelectorAll('.fx-copy:not([data-val])'), function (b) { if (!want || b.getAttribute('data-cmd') !== want) drop(b); });
     var cur = document.querySelector('.cc-cur'); if (!want || !cur || cur.classList.contains('typing')) return;
     [].forEach.call(cur.querySelectorAll('.cc-txt code, .cc-txt .tok'), function (c) {
       var t = c.textContent.trim(); if (norm(t) !== want) return;   /* any tool the lab names as its next command (addad, password generator, a future tool: Farhan's IDOR comment 11), not a fixed list */
@@ -7398,7 +7420,7 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
         setTimeout(function () { b.classList.remove('ok'); b.innerHTML = IC + '<span>نسخ الأمر</span>'; }, 1500);
         var i = document.querySelector('#laptop #cmd'); if (i && !i.disabled) i.focus();     /* ready to paste */
       });
-      c.parentNode.insertBefore(b, c.nextSibling);
+      put(c, b);
     });
   }, 300);
 
@@ -7408,7 +7430,7 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
   setInterval(function () {
     var list = (window.CC && CC.copyVals) || [], want = {};
     list.forEach(function (x) { want[norm(x.v)] = x.label || 'نسخ'; });
-    [].forEach.call(document.querySelectorAll('.fx-copy[data-val]'), function (b) { if (!want[b.getAttribute('data-val')] || !b.closest('.cc-cur')) b.remove(); });
+    [].forEach.call(document.querySelectorAll('.fx-copy[data-val]'), function (b) { if (!want[b.getAttribute('data-val')] || !b.closest('.cc-cur')) drop(b); });
     var cur = document.querySelector('.cc-cur'); if (!list.length || !cur || cur.classList.contains('typing')) return;
     [].forEach.call(cur.querySelectorAll('.cc-txt code, .cc-txt .tok'), function (c) {
       var t = norm(c.textContent), lab = want[t]; if (!lab) return;
@@ -7420,7 +7442,7 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
         b.classList.add('ok'); b.innerHTML = OK + '<span>تم النسخ</span>';
         setTimeout(function () { b.classList.remove('ok'); b.innerHTML = IC + '<span></span>'; b.lastChild.textContent = lab; }, 1500);
       });
-      c.parentNode.insertBefore(b, c.nextSibling);
+      put(c, b);
     });
   }, 300);
 })();
