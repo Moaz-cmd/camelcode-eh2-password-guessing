@@ -3900,9 +3900,12 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     /* move the pointer onto an element, press, and run what the click does */
     async function clickOn(elm, my, act) {
       if (!elm || my !== followId) return false;
-      var sr = screen.getBoundingClientRect(), r = elm.getBoundingClientRect();
-      var x = (r.left + r.width / 2 - sr.left) / sr.width * 100, y = (r.top + r.height / 2 - sr.top) / sr.height * 100;
       if (ptr.hidden) { ptr.style.transition = 'none'; ptr.style.left = '88%'; ptr.style.top = '96%'; ptr.hidden = false; void ptr.offsetWidth; }
+      var sr = screen.getBoundingClientRect(), r = elm.getBoundingClientRect();
+      /* the arrow's TIP (not the pointer box) must land on the middle of the target: the tip is at 4/24 and 2.5/24 of the arrow picture, and the box has a negative margin (Moaz 2026-12-09: «back» missed the small up button) */
+      var k = screen.clientWidth / Math.max(1, sr.width), pcs = getComputedStyle(ptr);
+      var tipX = (parseFloat(pcs.marginLeft) || 0) + ptr.offsetWidth * 4 / 24, tipY = (parseFloat(pcs.marginTop) || 0) + ptr.offsetHeight * 2.5 / 24;
+      var x = ((r.left + r.width / 2 - sr.left) * k - tipX) / screen.clientWidth * 100, y = ((r.top + r.height / 2 - sr.top) * k - tipY) / screen.clientHeight * 100;
       ptr.style.transition = 'left ' + (.7 * SPEED) + 's ease-in-out, top ' + (.7 * SPEED) + 's ease-in-out';
       ptr.style.left = x + '%'; ptr.style.top = y + '%';
       await wait(800); if (my !== followId) return false;
@@ -3917,7 +3920,8 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
       view.hidden = true; viewMax = false; viewMin = false; winMin = false; winMax = false; render();
       if (!isPrefix(loc, dir)) {
         if (loc !== top && parentOf(loc) === dir) {         /* one step back: the "up" arrow of the window */
-          return clickOn($('.win-up', win), my, function () { goUp(); });
+          /* back to the Desktop itself: the window closes and the Desktop screen shows, not a window called Desktop (Moaz 2026-12-09) */
+          return clickOn($('.win-up', win), my, function () { if (dir === top) { P.__deskWin = false; loc = top; winMax = false; winMin = false; view.hidden = true; render(); } else goUp(); });
         }
         if (!await clickOn($('.win-x', win), my, function () { P.__deskWin = false; loc = top; render(); })) return false;
       }
@@ -4527,9 +4531,9 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     q_ok: 'إجابة رائعة! أحسنت', q_no: 'إجابة غير صحيحة، حاول مرة أخرى', q_empty: 'اكتب إجابتك أولاً، ثم اضغط «تحقق»',
     q_task_open: 'لم تُنجز بعد', q_task_ok: 'تمت المهمة',
     q1: 'ما كلمة السر التي تفتح الهاتف؟', q1h: 'كلمة السر من 5 أرقام. اكتب `help` في **شاشة الأوامر** لتتذكر أمر التخمين.',
-    q2: 'ما اسم المستخدم لحساب تطبيق «ألعابي»؟', q2h: 'افتح تطبيق «**الملاحظات**» في الهاتف وابحث عن ملاحظة **حساب ألعابي**.',
-    q3: 'ما كلمة السر لحساب تطبيق «ألعابي»؟', q3h: 'افتح تطبيق «**الملاحظات**» في الهاتف وابحث عن ملاحظة **حساب ألعابي**.',
-    q4: 'ما اسم الفريق الذي انضم إليه صاحب الهاتف في تطبيق «ألعابي»؟', q4h: 'سجّل الدخول إلى تطبيق «**ألعابي**» باسم المستخدم وكلمة السر المكتوبين في **الملاحظات**، ثم انظر إلى صفحة **الحساب**.',
+    q2: 'ما اسم المستخدم لحساب تطبيق «ألعابي»؟', q2h: 'افتح تطبيق «الملاحظات» في الهاتف وابحث عن ملاحظة **حساب ألعابي**.',
+    q3: 'ما كلمة السر لحساب تطبيق «ألعابي»؟', q3h: 'افتح تطبيق «الملاحظات» في الهاتف وابحث عن ملاحظة **حساب ألعابي**.',
+    q4: 'ما اسم الفريق الذي انضم إليه صاحب الهاتف في تطبيق «ألعابي»؟', q4h: 'سجّل الدخول إلى تطبيق «ألعابي» باسم المستخدم وكلمة السر المكتوبين في **الملاحظات**، ثم انظر إلى صفحة **الحساب**.',
     q5: 'كم ملفاً يوجد داخل المجلد projects/games؟ (استخدم شاشة الأوامر فقط)', q5h: 'ادخل إلى المجلد projects ثم games باستخدام الأمر enter، ثم اعرض محتواه باستخدام الأمر display. انتبه أن لا تحسب المجلدات من ضمن العدد.',
     q6: 'ما رقم القميص المكتوب في الملف club/team.txt؟ (استخدم شاشة الأوامر فقط)', q6h: 'اقرأ الملف باستخدام الأمر read ومساره الكامل: read club/team.txt',
     q7: 'ما اسم المتحف المكتوب في الملف Documents/trip/plan.txt؟ (استخدم شاشة الأوامر فقط)', q7h: 'اقرأ الملف باستخدام الأمر read، أو ادخل إلى المجلدات واحداً تلو الآخر باستخدام الأمر enter.',
@@ -4542,8 +4546,8 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     gui_lock: 'أجب عن السؤال باستخدام شاشة الأوامر فقط',
     gui_no_write: 'للكتابة داخل الملف في هذا التحدي استخدم شاشة الأوامر.',
     /* the two instructions */
-    t_p1: '**التحدي الأول:** لديك **هاتف مقفل** بكلمة سر من **5 أرقام**. اخترقه عن طريق إيجاد **كلمة السر الصحيحة** ثم أجب عن **أسئلة التحدي** على يسار الشاشة. لعرض قائمة **الأوامر المتاحة** اكتب الأمر `help`.',
-    t_p2: '**التحدي الثاني:** عليك أن تستكشف **ملفات ومجلدات الحاسوب** وتجيب عن **الأسئلة الجديدة** عن طريق استخدام **شاشة الأوامر فقط**. لعرض قائمة **الأوامر المتاحة** اكتب الأمر `help`.',
+    t_p1: '**التحدي الأول:** لديك هاتف مقفل بكلمة سر من 5 أرقام. اخترقه عن طريق إيجاد **كلمة السر الصحيحة** ثم أجب عن أسئلة التحدي على يسار الشاشة. لعرض قائمة **الأوامر المتاحة** اكتب الأمر `help`.',
+    t_p2: '**التحدي الثاني:** عليك أن تستكشف ملفات ومجلدات الحاسوب وتجيب عن الأسئلة الجديدة عن طريق استخدام **شاشة الأوامر فقط**. لعرض قائمة **الأوامر المتاحة** اكتب الأمر `help`.',
     t_done: 'أحسنت! أنهيت التحدي المصغّر.',
     /* the guess tool */
     tk_guess: 'خمّن', tk_password: 'كلمة السر', tk_len: 'عدد خانات كلمة السر', tk_clear: 'امسح الشاشة',
@@ -4576,9 +4580,9 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     hb_clear: 'يمسح ما كُتب على شاشة الأوامر',
     cele_h: 'أثبتّ أنك هاكر!',
     cele_i: 'أهم ما قمت به:',
-    cele_1: 'كتبت `guess password 5` لأن كلمة السر من **5 أرقام**. ثم طبّقت **منهجية الاختراق**: جمعت المعلومات، ووجدت **نقطة ضعف** (كلمة سر مكتوبة في الملاحظات)، واستغللتها لتدخل إلى حساب «ألعابي».',
-    cele_2: 'تنقّلت بين **الملفات والمجلدات** في **شاشة الأوامر** باستخدام الأوامر: `display` و`enter` و`back` و`read`.',
-    cele_3: 'أنشأت **ملفاً جديداً** باستخدام الأمر `create`.',
+    cele_1: 'كتبت `guess password 5` لأن كلمة السر من 5 أرقام. ثم طبّقت **منهجية الاختراق**: جمعت المعلومات، ووجدت **نقطة ضعف** (كلمة سر مكتوبة في الملاحظات)، واستغللتها لتدخل إلى حساب «ألعابي».',
+    cele_2: 'تنقّلت بين الملفات والمجلدات في **شاشة الأوامر** باستخدام الأوامر: `display` و`enter` و`back` و`read`.',
+    cele_3: 'أنشأت ملفاً جديداً باستخدام الأمر `create`.',
     cele_b: 'متابعة',
     w1: 'من هنا تختار طريقتك في التعلم: «تعلم ذاتي» أو «تعلم بإشراف مدرب».', w2: 'هذا الهاتف، وهو مقفل بكلمة سر من 5 أرقام.',
     w3: 'هنا تكتب الأمر في شاشة الأوامر ثم تضغط Enter. اكتب help لعرض قائمة الأوامر.', w6: 'زر «؟» يعرّفك على أجزاء الدرس.'
@@ -5149,8 +5153,9 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي الأول: �
     txt = txt || '';
     if (!txt || txt === lastTxt) return;
     lastTxt = txt; dropBubble();                    /* a new step: an old comment must not linger */
-    /* the browser is minimised: its icon glows for a website step and not for a terminal step, decided again at every new step (Farhan's IDOR comment 10) */
-    try { var lw = lapEl(), wi = lw && lw.classList.contains('cc-web-shut') ? webIc(lw) : null; if (wi && !PLAIN) wi.classList.toggle('cue', txt.indexOf(TERM) === -1); } catch (e) { }
+    /* the browser is minimised: its icon glows for a website step and not for a terminal step, decided again at every new step (Farhan's IDOR comment 10).
+       But never before the lab's openBrowserAt step (Farhan 2026-12-04): a lab that opens the terminal first (the password generator) must not light the browser during its terminal/generator steps. */
+    try { var lw = lapEl(), wi = lw && lw.classList.contains('cc-web-shut') ? webIc(lw) : null; if (wi && !PLAIN) wi.classList.toggle('cue', txt.indexOf(TERM) === -1 && (!M || !M.openBrowserAt || OS.webDue)); } catch (e) { }
     /* the step that was current moves down into the list of earlier steps */
     if (steps.length) {
       var pi = steps.length - 1, li = document.createElement('li');
@@ -6521,7 +6526,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 
 /* Moaz 2026-11-20, every lab: a question's hint is justified, so its lines end evenly on both sides (the big bold keywords made a ragged edge),
    and «pretty» wrapping avoids a lonely last word. The last line stays on the right. */
-.qhint{text-align:start;text-wrap:pretty} /* a hint with a command in it (the unbreakable `guess password 4` chip) is not justified: the chip dropped to its own line and stretched the line above it into wide gaps (Moaz 2026-12-08, every lab) */ .qhint:has(.tok,code){text-align:start} /* the terminal's scroll bar is dark and thin like the rest of the screen, not the white page one (Moaz 2026-12-08, every lab) */ .cs-log{scrollbar-width:thin;scrollbar-color:#2c4670 #050a14} .cs-log::-webkit-scrollbar{width:8px}.cs-log::-webkit-scrollbar-track{background:#050a14}.cs-log::-webkit-scrollbar-thumb{background:#2c4670;border-radius:4px} /* the prompt («Desktop:») shares the typing line's top padding and line height, so its letters sit on the same baseline as the typed command and its faint hint, whatever height the hint box has (Moaz 2026-12-08, every lab) */ .cs .cs-in:has(>.inwrap)>.prompt{align-self:flex-start;padding-top:4px;line-height:calc(var(--t) * 1.45)} /* the page appears all at once: hidden while its parts take their places, then one soft fade-in (the script adds cc-shown when nothing moves any more; if it never does, the page shows by itself after 3 s) (Moaz 2026-12-08, every lab) */ @keyframes ccbootin{from{opacity:0}to{opacity:1}} @keyframes ccbootfail{to{opacity:1}} body:not(.cc-shown){opacity:0;animation:ccbootfail .2s linear 3s forwards} body.cc-shown{animation:ccbootin .3s ease-out}body:not(.cc-shown) .gd-ring,body:not(.cc-shown) .gd-ptr,body:not(.cc-shown) .gd-rip,body:not(.cc-shown) .gd-lab{opacity:0!important} /* the instruction card, the robot and the top bar are on screen at once and the card starts writing; the lab (devices, questions drawer, footer line) fades in about a second later, when it has stopped moving (Moaz 2026-12-08) */ /* the devices take their 26px lift at once on load: no slide while the page appears (Moaz 2026-12-08, every lab) */ body:not(.cc-live) #stage .dev{transition:none!important} /* a lab with the laptop beside a phone has a smaller laptop and dock: the «ابدأ هنا» label above an app icon is drawn smaller there, so it is not bigger than the icon it points at (Moaz 2026-12-08, every lab) */ body:not(.cc-one-dev):not(.cc-web) .laptop.cc-os .cc-app.cue .cc-tip{zoom:.78}
+.qhint{text-align:start;text-wrap:pretty} /* a hint with a command in it (the unbreakable `guess password 4` chip) is not justified: the chip dropped to its own line and stretched the line above it into wide gaps (Moaz 2026-12-08, every lab) */ .qhint:has(.tok,code){text-align:start} /* the terminal's scroll bar is dark and thin like the rest of the screen, not the white page one (Moaz 2026-12-08, every lab) */ .cs-log{scrollbar-width:thin;scrollbar-color:#2c4670 #050a14} .cs-log::-webkit-scrollbar{width:8px}.cs-log::-webkit-scrollbar-track{background:#050a14}.cs-log::-webkit-scrollbar-thumb{background:#2c4670;border-radius:4px} /* the prompt («Desktop:») shares the typing line's top padding and line height, so its letters sit on the same baseline as the typed command and its faint hint, whatever height the hint box has (Moaz 2026-12-08, every lab) */ .cs .cs-in:has(>.inwrap)>.prompt{align-self:flex-start;padding-top:4px;line-height:calc(var(--t) * 1.45)} /* the page appears all at once: hidden while its parts take their places, then one soft fade-in (the script adds cc-shown when nothing moves any more; if it never does, the page shows by itself after 3 s) (Moaz 2026-12-08, every lab) */ @keyframes ccbootin{from{opacity:0}to{opacity:1}} @keyframes ccbootfail{to{opacity:1}} body:not(.cc-shown){opacity:0;animation:ccbootfail .2s linear 3s forwards} body.cc-shown{animation:ccbootin .3s ease-out} /* the instruction card, the robot and the top bar are on screen at once and the card starts writing; the lab (devices, questions drawer, footer line) fades in about a second later, when it has stopped moving (Moaz 2026-12-08) */ /* the devices take their 26px lift at once on load: no slide while the page appears (Moaz 2026-12-08, every lab) */ body:not(.cc-live) #stage .dev{transition:none!important} /* a lab with the laptop beside a phone has a smaller laptop and dock: the «ابدأ هنا» label above an app icon is drawn smaller there, so it is not bigger than the icon it points at (Moaz 2026-12-08, every lab) */ body:not(.cc-one-dev):not(.cc-web) .laptop.cc-os .cc-app.cue .cc-tip{zoom:.78}
 
 /* Moaz 2026-11-20, every lab: an error message in the terminal always has the terminal's own font and font size
    (it used to switch to the Arabic UI font, and the code chips inside it were smaller). */
@@ -6567,12 +6572,12 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 @media (prefers-reduced-motion:reduce){.cs-tab.run span::before{animation:none}}
 </style>
 <script id="cc-touches-js">
-/* Farhan's shared add-on for every lab (see os.css): hovering an open app's icon in the dock shows that app's
-   window; moving the mouse away returns to the app that was in front. Nothing in the lab changes: the window
-   is only lifted while the mouse is on the icon. A click still opens the app for real, as before. */
+/* Farhan's shared add-on for every lab (see os.css). Hover-peek was removed 2026-12-04: an app's window comes to the
+   front only when its dock icon is CLICKED, never on hover — so the screen never changes under a passing cursor. */
 (function () {
   'use strict';
-  if (window.__farhanOS) return; window.__farhanOS = 1; return;   /* no hover preview: an app's window comes to the front only when its dock icon is CLICKED (Farhan 2026-12-04, asked again by Moaz 2026-12-08 for every lab) */
+  if (window.__farhanOS) return; window.__farhanOS = 1;
+  return;   /* Farhan 2026-12-04: app windows no longer peek on hover — an app comes to the front only on a real click (realistic desktop). */
   var cur = null, btn = null;
   function winOf(b) {
     var l = document.getElementById('laptop'), id = b.getAttribute('data-app'); if (!l || !id) return null;
@@ -6777,6 +6782,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
   'use strict';
   if (window.__farhanCopy) return; window.__farhanCopy = 1;
   var CMDS = { guess: 1, display: 1, enter: 1, read: 1, back: 1, create: 1, open: 1, barq: 1, kashif: 1, sinnara: 1, clear: 1, help: 1, password: 1 };   /* sinnara: EH2 lab 5; password: «password generator», EH2 lab 3 (2026-11-24) */
+  var CMDLABEL = 'نسخ الأمر لشاشة الأوامر';   /* Farhan 2026-12-04: the same words as the fxui.js button in every lab: it drops the command into the command screen */
   var IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
   var OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
   function copy(txt) {
@@ -6799,12 +6805,12 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
     [].forEach.call(cur.querySelectorAll('.cc-txt code, .cc-txt .tok'), function (c) {
       var t = c.textContent.trim(); if (norm(t) !== want) return;   /* any tool the lab names as its next command (addad, password generator, a future tool: Farhan's IDOR comment 11), not a fixed list */
       if (c.nextElementSibling && c.nextElementSibling.classList.contains('fx-copy')) return;
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'fx-copy'; b.setAttribute('data-cmd', norm(t)); b.innerHTML = IC + '<span>نسخ الأمر</span>';
-      b.setAttribute('aria-label', 'انسخ الأمر ' + t); b.title = 'انسخ الأمر';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'fx-copy'; b.setAttribute('data-cmd', norm(t)); b.innerHTML = IC + '<span>' + CMDLABEL + '</span>';
+      b.setAttribute('aria-label', CMDLABEL + ' ' + t); b.title = CMDLABEL;
       b.addEventListener('click', function (e) {
         e.stopPropagation(); e.preventDefault(); copy(t);
         b.classList.add('ok'); b.innerHTML = OK + '<span>تم النسخ</span>';
-        setTimeout(function () { b.classList.remove('ok'); b.innerHTML = IC + '<span>نسخ الأمر</span>'; }, 1500);
+        setTimeout(function () { b.classList.remove('ok'); b.innerHTML = IC + '<span>' + CMDLABEL + '</span>'; }, 1500);
         var i = document.querySelector('#laptop #cmd'); if (i && !i.disabled) i.focus();     /* ready to paste */
       });
       put(c, b);
@@ -6843,7 +6849,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
     [].forEach.call(document.querySelectorAll('.fx-copy[data-val]'), function (b) { if (!want[b.getAttribute('data-val')] || !b.closest('.cc-cur')) drop(b); });
     var cur = document.querySelector('.cc-cur'); if (!list.length || !cur) return;
     [].forEach.call(cur.querySelectorAll('.cc-txt code, .cc-txt .tok'), function (c) {
-      var t = norm(c.textContent), lab = want[t]; if (!lab) return;
+      var t = norm(c.textContent), lab = want[t]; if (!lab) return; if (lab === 'نسخ الأمر') lab = CMDLABEL;   /* same spelled-out label as the command copy */
       if (c.nextElementSibling && c.nextElementSibling.classList.contains('fx-copy')) return;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'fx-copy'; b.setAttribute('data-val', t); b.innerHTML = IC + '<span></span>';
       b.lastChild.textContent = lab; b.title = lab; b.setAttribute('aria-label', lab + ' ' + t);

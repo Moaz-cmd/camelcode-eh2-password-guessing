@@ -5282,27 +5282,27 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     /* tokens explained under the command */
     tk_fk: 'اسم الأداة', tk_url: 'عنوان صفحة تسجيل الدخول', tk_clear: 'امسح الشاشة',
     /* task lines */
-    t_look: 'هذه صفحة **تسجيل الدخول** في **البنك الإلكتروني**. لاحظ عنوانها في الأعلى: `' + LOGIN + '`. سنصنع **نسخة مزيفة** منها تشبهها تماماً للحصول على **معلومات حساب بنك صالح**.',     /* Moaz 2026-11-24 */
-    t_sinnara: 'شغّل **أداة صنّارة** في [[term]] **شاشة الأوامر** لتصنع نسخة مزيفة من صفحة تسجيل الدخول: اكتب الأمر `' + EX + '`.',
-    t_link: 'صنعت الأداة **رابط الصفحة المزيفة** `' + FAKE_URL + '`. لاحظ أنه **يشبه** عنوان البنك، لكن **اسم الموقع مختلف**. تستطيع الضغط على **الرابط** في شاشة الأوامر، ثم اختيار «فتح الرابط في المتصفح» لترى **الصفحة المزيفة**. الأداة الآن **تنتظر** أن يفتح صالح الرابط.',
-    t_mail: 'افتح تطبيق [[mail]] **البريد** في أسفل شاشة الحاسوب، لنكتب **رسالة تصيد احتيالي** إلى **صالح**.',     /* Moaz 2026-11-24 */
+    t_look: 'هذه صفحة تسجيل الدخول في البنك الإلكتروني. لاحظ عنوانها في الأعلى: `' + LOGIN + '`. سنصنع **نسخة مزيفة** منها تشبهها تماماً للحصول على معلومات حساب بنك صالح.',     /* Moaz 2026-11-24 */
+    t_sinnara: 'شغّل **أداة صنّارة** في [[term]] شاشة الأوامر لتصنع نسخة مزيفة من صفحة تسجيل الدخول: اكتب الأمر `' + EX + '`.',
+    t_link: 'صنعت الأداة **رابط الصفحة المزيفة** `' + FAKE_URL + '`. لاحظ أنه يشبه عنوان البنك، لكن اسم الموقع مختلف. تستطيع الضغط على الرابط في شاشة الأوامر، ثم اختيار «فتح الرابط في المتصفح» لترى الصفحة المزيفة. الأداة الآن تنتظر أن يفتح صالح الرابط.',
+    t_mail: 'افتح تطبيق [[mail]] **البريد** في أسفل شاشة الحاسوب، لنكتب **رسالة تصيد احتيالي** إلى صالح.',     /* Moaz 2026-11-24 */
     t_to: 'اضغط على خانة **إلى**، واكتب البريد الإلكتروني لصالح: `' + SALEH + '`.',
-    t_subj: 'اكتب **عنوان الإيميل** في خانة **الموضوع**، مثل: «' + H_SUBJ + '».',     /* Moaz 2026-11-24 */
-    t_body: 'اكتب **نص الرسالة** في المساحة الكبيرة تحت **الموضوع**، وتظاهر أنك **البنك**، وأخبر صالح أن **حسابه تعرّض للاختراق** وأن عليه **تغيير كلمة السر فوراً**.',     /* Moaz 2026-11-24 */
-    t_ins: 'أضف **الرابط** الذي صنعته أداة صنّارة في **سطر مستقل** تحت النص: اضغط زر **إدراج رابط** أسفل الرسالة، ثم اضغط «نسخ الرابط» بجانب `' + FAKE_URL + '` والصقه في خانة **الرابط** (Ctrl+V)، ثم اضغط **إدراج**.',     /* Farhan's comment 7 (Moaz 2026-11-28) */
-    t_send: 'اقرأ رسالتك مرة أخرى وتأكد من **صياغتها**، ثم اضغط زر **إرسال**.',     /* Moaz 2026-11-24 */
-    t_watch: 'انظر إلى **هاتف صالح** بجانب حاسوبك: وصلته رسالتك! شاهد ماذا يفعل، وانظر إلى **شاشة الأوامر** في نفس الوقت.',
-    t_caught: 'لاحظ: ظهرت **معلومات حساب البنك** الخاص بصالح في نتيجة **أداة صنّارة** بعد أن كتبها في **الصفحة المزيفة**، وحفظت الأداة معلومات الحساب في الملف `account.txt` على **سطح المكتب**. أما صالح فظهرت له رسالة **خطأ تقني** لخداعه، فلم ينتبه لشيء!',     /* Moaz 2026-11-24 */
-    t_ans1: 'الآن أجب عن **الأسئلة** التي ظهرت على **يسار الشاشة**.',     /* Moaz 2026-11-24 */
-    t_login: 'عد إلى [[web]] **المتصفح**، وسجّل الدخول إلى **حساب صالح** في **البنك الإلكتروني** باسم المستخدم `' + BANK.user + '` و**كلمة السر** التي ظهرت في **شاشة الأوامر** أو في الملف `account.txt` (اقرأه بالأمر `read account.txt`).',     /* Moaz 2026-11-24 */
-    t_transfer: 'أنت الآن داخل **حساب صالح**! اضغط على صفحة **التحويل** في أعلى الموقع، واختر حساب **' + BEN.name + '**، واكتب المبلغ `' + BANK.amount + '`، ثم اضغط **تحويل**.',     /* Moaz 2026-11-24 */
-    t_q: 'أحسنت! الآن أجب عن **أسئلة التحدي** على يسار الشاشة.',     /* Moaz 2026-11-24 */
+    t_subj: 'اكتب عنوان الإيميل في خانة **الموضوع**، مثل: «' + H_SUBJ + '».',     /* Moaz 2026-11-24 */
+    t_body: 'اكتب **نص الرسالة** في المساحة الكبيرة تحت الموضوع، وتظاهر أنك البنك، وأخبر صالح أن حسابه تعرّض للاختراق وأن عليه تغيير كلمة السر فوراً.',     /* Moaz 2026-11-24 */
+    t_ins: 'أضف الرابط الذي صنعته أداة صنّارة في سطر مستقل تحت النص: اضغط زر **إدراج رابط** أسفل الرسالة، ثم اضغط «نسخ الرابط» بجانب `' + FAKE_URL + '` والصقه في خانة الرابط (Ctrl+V)، ثم اضغط إدراج.',     /* Farhan's comment 7 (Moaz 2026-11-28) */
+    t_send: 'اقرأ رسالتك مرة أخرى وتأكد من صياغتها، ثم اضغط زر **إرسال**.',     /* Moaz 2026-11-24 */
+    t_watch: 'انظر إلى **هاتف صالح** بجانب حاسوبك: وصلته رسالتك! شاهد ماذا يفعل، وانظر إلى شاشة الأوامر في نفس الوقت.',
+    t_caught: 'لاحظ: ظهرت معلومات حساب البنك الخاص بصالح في نتيجة أداة صنّارة بعد أن كتبها في الصفحة المزيفة، وحفظت الأداة معلومات الحساب في الملف `account.txt` على سطح المكتب. أما صالح فظهرت له رسالة خطأ تقني لخداعه، فلم ينتبه لشيء!',     /* Moaz 2026-11-24 */
+    t_ans1: 'الآن أجب عن الأسئلة التي ظهرت على يسار الشاشة.',     /* Moaz 2026-11-24 */
+    t_login: 'عد إلى [[web]] **المتصفح**، وسجّل الدخول إلى حساب صالح في البنك الإلكتروني باسم المستخدم `' + BANK.user + '` وكلمة السر التي ظهرت في شاشة الأوامر أو في الملف `account.txt` (اقرأه بالأمر `read account.txt`).',     /* Moaz 2026-11-24 */
+    t_transfer: 'أنت الآن داخل حساب صالح! اضغط على صفحة **التحويل** في أعلى الموقع، واختر حساب ' + BEN.name + '، واكتب المبلغ `' + BANK.amount + '`، ثم اضغط **تحويل**.',     /* Moaz 2026-11-24 */
+    t_q: 'أحسنت! الآن أجب عن أسئلة التحدي على يسار الشاشة.',     /* Moaz 2026-11-24 */
     t_done: 'أحسنت! أنهيت التدريب.',
     e_wait: 'أداة صنّارة تنتظر أن يفتح صالح الرابط...',
     /* Ctrl+C on sinnara (Moaz 2026-11-28): the fake page stops working; the student runs the tool again (and sends the email again if it was sent) */
     m_f_stopped: 'أوقفت أداة صنّارة بالضغط على Ctrl+C، فتوقفت الصفحة المزيفة عن العمل. شغّلها من جديد: `' + EX + '`',
-    t_rerun: 'أوقفت **أداة صنّارة** قبل أن يكتب صالح معلوماته، فتوقف **الرابط المزيف** عن العمل. شغّلها من جديد في **شاشة الأوامر**: `' + EX + '`',
-    t_resend: 'الأداة تعمل من جديد. افتح تطبيق [[mail]] **البريد**، واضغط زر **إرسال** لترسل الرسالة إلى **صالح** مرة أخرى.',
+    t_rerun: 'أوقفت **أداة صنّارة** قبل أن يكتب صالح معلوماته، فتوقف الرابط المزيف عن العمل. شغّلها من جديد في شاشة الأوامر: `' + EX + '`',
+    t_resend: 'الأداة تعمل من جديد. افتح تطبيق [[mail]] **البريد**، واضغط زر **إرسال** لترسل الرسالة إلى صالح مرة أخرى.',
     /* sinnara's output, in Arabic; the values stay as they are (Farhan's comments 9 and 10, Moaz 2026-11-28) */
     o_copy: '[-] نسخ الصفحة:', o_link: '[-] الرابط:', o_wait: '[-] بانتظار أن يفتح الضحية الرابط...',
     o_open: '[-] فتح الضحية الرابط!', o_wait2: '[-] بانتظار معلومات تسجيل الدخول...', o_found: '[-] وصلت معلومات تسجيل الدخول!',
@@ -5322,38 +5322,38 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     m_f_none: 'الأمر غير مكتمل: لم تحدد عنوان صفحة تسجيل الدخول. الصيغة الصحيحة: `' + EX + '`',
     m_f_extra: 'الأمر فيه كلمات زائدة. أداة صنّارة تأخذ جزءاً واحداً فقط: عنوان صفحة تسجيل الدخول. الصيغة الصحيحة: `' + EX + '`',
     m_f_opt: 'الخيار `{w}` غير موجود. أداة صنّارة لا تحتاج إلى خيارات في هذا التدريب. الصيغة الصحيحة: `' + EX + '`',
-    m_f_nopage: 'اكتب عنوان **صفحة تسجيل الدخول** كاملاً، مع `/login` بعد اسم الموقع. الصيغة الصحيحة: `' + EX + '`',
+    m_f_nopage: 'اكتب عنوان صفحة تسجيل الدخول كاملاً، مع `/login` بعد اسم الموقع. الصيغة الصحيحة: `' + EX + '`',
     m_f_page: 'الصفحة `{w}` ليست صفحة تسجيل الدخول. صفحة تسجيل الدخول هي `' + LOGIN + '`. الصيغة الصحيحة: `' + EX + '`',
     m_f_site: 'لم يتم العثور على الموقع `{w}`. موقع البنك في هذا التدريب هو `' + BANK.host + '`. الصيغة الصحيحة: `' + EX + '`',
     m_f_done: 'انتهت التجربة: حفظت أداة صنّارة معلومات حساب صالح في الملف `account.txt` على سطح المكتب. اقرأه باستخدام الأمر `read account.txt`',
     /* lesson popups (typed letter by letter, self-paced only) */
     intro_h: 'التصيد الاحتيالي (Phishing)',
-    intro: 'في هذا التدريب ستتعلم كيف يصنع الهاكر **صفحة تسجيل دخول مزيفة** تشبه صفحة موقع حقيقي، ثم يرسل رابطها في **رسالة بريد إلكتروني** يتظاهر فيها أنه **البنك**، ليكتب الضحية فيها **اسم المستخدم** و**كلمة السر**.\n\nطلب **فريق الأمن** في أكاديمية كاملكود أن نختبر هل ينتبه **صالح**، مدير **متجر كاملكود**، للرسائل المزيفة، و**صالح وافق** على التجربة. لا نختبر أي شخص **بدون إذنه**.',
+    intro: 'في هذا التدريب ستتعلم كيف يصنع الهاكر **صفحة تسجيل دخول مزيفة** تشبه صفحة موقع حقيقي، ثم يرسل رابطها في رسالة بريد إلكتروني يتظاهر فيها أنه البنك، ليكتب الضحية فيها اسم المستخدم وكلمة السر.\n\nطلب فريق الأمن في أكاديمية كاملكود أن نختبر هل ينتبه صالح، مدير متجر كاملكود، للرسائل المزيفة، وصالح وافق على التجربة. لا نختبر أي شخص بدون إذنه.',
     sinnara_h: 'أداة صنّارة',
-    sinnara: 'سنستخدم أداة اسمها `sinnara` (صنّارة). تأخذ الأداة **عنوان صفحة تسجيل الدخول**، فتصنع منها **نسخة مزيفة** تشبهها تماماً، وتعطينا **رابطاً** يفتح هذه النسخة من أي جهاز.\n\nيتكوّن الأمر من جزأين:\n\n`sinnara`: اسم الأداة.\n\n`' + LOGIN + '`: عنوان صفحة تسجيل الدخول التي نريد نسخها.',
+    sinnara: 'سنستخدم أداة اسمها `sinnara` (صنّارة). تأخذ الأداة عنوان صفحة تسجيل الدخول، فتصنع منها **نسخة مزيفة** تشبهها تماماً، وتعطينا رابطاً يفتح هذه النسخة من أي جهاز.\n\nيتكوّن الأمر من جزأين:\n\n`sinnara`: اسم الأداة.\n\n`' + LOGIN + '`: عنوان صفحة تسجيل الدخول التي نريد نسخها.',
     mail_h: 'الرسالة المزيفة',
-    mail: 'الآن نكتب رسالة إلى صالح، ونتظاهر فيها أننا **البنك**.\n\nالرسالة المزيفة تحاول أن تجعل الضحية **يخاف** و**يستعجل**، فيضغط على الرابط **دون أن يفكر**: «حسابك تعرّض للاختراق»، «غيّر كلمة السر **فوراً**».\n\nلاحظ خانة **من**: الاسم «البنك الإلكتروني»، لكن العنوان `' + FROM_A + '` بريد من **موقع آخر** فيه **أرقام**، وليس من موقع البنك `' + BANK.host + '`.',
+    mail: 'الآن نكتب رسالة إلى صالح، ونتظاهر فيها أننا البنك.\n\nالرسالة المزيفة تحاول أن تجعل الضحية يخاف ويستعجل، فيضغط على الرابط دون أن يفكر: «حسابك تعرّض للاختراق»، «غيّر كلمة السر فوراً».\n\nلاحظ خانة **من**: الاسم «البنك الإلكتروني»، لكن العنوان `' + FROM_A + '` بريد من موقع آخر فيه أرقام، وليس من موقع البنك `' + BANK.host + '`.',
     caught_h: 'وصلت المعلومات',
-    caught: 'كتب صالح **اسم المستخدم** و**كلمة السر** في الصفحة المزيفة، فوصلت إليك مباشرة. ثم ظهرت له رسالة **خطأ تقني** لخداعه، فظن أن الموقع معطّل فقط.\n\nالآن تستطيع أن تدخل إلى **حسابه الحقيقي** في البنك بهذه المعلومات.',
+    caught: 'كتب صالح اسم المستخدم وكلمة السر في الصفحة المزيفة، فوصلت إليك مباشرة. ثم ظهرت له رسالة خطأ تقني لخداعه، فظن أن الموقع معطّل فقط.\n\nالآن تستطيع أن تدخل إلى حسابه الحقيقي في البنك بهذه المعلومات.',
     replay: 'إعادة التدريب',
     /* congratulations card */
     cele_h: 'أحسنت! أجبت عن كل الأسئلة',
     cele_i: 'أهم ما تعلمته في هذا الدرس:',
-    cele_0: 'يصنع الهاكر **صفحة تسجيل دخول مزيفة** تشبه الحقيقية تماماً، ورابطها **يشبه** عنوان الموقع الحقيقي لكن **اسم الموقع مختلف**.',
-    cele_1: 'يرسل الهاكر الرابط في **رسالة** يتظاهر فيها أنه **البنك**، ويجعل الضحية **يخاف ويستعجل**. ما يكتبه الضحية في الصفحة المزيفة يصل إلى **الهاكر**.',
-    cele_2: 'بكلمة سر واحدة مسروقة يدخل الهاكر إلى **الحساب الحقيقي** ويحوّل **الأموال**. لذلك لا نضغط على الروابط في الرسائل، بل نفتح **موقع البنك بأنفسنا**.',
+    cele_0: 'يصنع الهاكر **صفحة تسجيل دخول مزيفة** تشبه الحقيقية تماماً، ورابطها يشبه عنوان الموقع الحقيقي لكن اسم الموقع مختلف.',
+    cele_1: 'يرسل الهاكر الرابط في رسالة يتظاهر فيها أنه البنك، ويجعل الضحية يخاف ويستعجل. ما يكتبه الضحية في الصفحة المزيفة يصل إلى الهاكر.',
+    cele_2: 'بكلمة سر واحدة مسروقة يدخل الهاكر إلى الحساب الحقيقي ويحوّل الأموال. لذلك لا نضغط على الروابط في الرسائل، بل نفتح موقع البنك بأنفسنا.',
     cele_b: 'متابعة',
     /* first-run walkthrough: interface only */
     w1: 'هنا تبدّل بين «تعلم ذاتي» و«تعلم بإشراف مدرب».', w2: 'هذا حاسوب الهاكر (حاسوبك): فيه المتصفح وشاشة الأوامر والبريد.',
     w3: 'هنا الأسئلة. أجب عنها بما تجده في شاشة الأوامر وفي موقع البنك.', w6: 'زر «؟» يساعدك في فهم مكونات الدرس وكيفية التفاعل معها.',
     /* instructor reference panel (condensed from the popups and the steps) */
     /* «شرح مختصر»: Moaz's text (2026-11-24) */
-    rs_h: 'السيناريو', rs: 'طلب **فريق الأمن** في كاملكود هذا الاختبار، ووافق صالح عليه. تريد الوصول إلى **حساب بنك مدير متجر كاملكود**، فتصنع **نسخة مزيفة** من صفحة تسجيل الدخول في **البنك الإلكتروني** بأداة **صنّارة**، وترسل رابطها إلى **صالح** في **رسالة** تتظاهر فيها أنك البنك. يكتب صالح **اسم المستخدم** و**كلمة السر** في الصفحة المزيفة، فتصل إليك، فتدخل إلى حسابه وتحوّل **أموالاً** منه.',
-    r0_h: 'التصيد الاحتيالي', r0: '- **التصيد الاحتيالي** خدعة يرسل فيها الهاكر **رسالة مزيفة** يتظاهر فيها أنه **جهة موثوقة**، مثل البنك أو المتجر أو صديق، ليجعل الضحية يكتب **معلوماته السرية** بنفسه، مثل اسم المستخدم وكلمة السر.\n- سُمّي **تصيداً** لأن الهاكر يرمي **طُعماً** (الرسالة والرابط) وينتظر أن يقع فيه الضحية، مثل الصيّاد.\n- يعتمد على مشاعر تجعل الضحية يتصرف **بسرعة دون تفكير**: **الخوف** («تم اختراق حسابك»)، أو **المفاجأة** («ربحت جائزة»)، أو **الاستعجال** («خلال ساعة واحدة»).',     /* Moaz 2026-11-24: rephrased */
-    r1_h: 'أداة صنّارة (`sinnara`)', r1: '- تصنع **نسخة مزيفة** من صفحة تسجيل الدخول، و**رابطاً** للوصول إلى هذه الصفحة، ثم **تنتظر** وتعرض ما يكتبه الضحية في **شاشة الأوامر**.\n- الاستخدام: `' + EX + '`\n   - `sinnara`: اسم الأداة.\n   - `' + LOGIN + '`: عنوان صفحة تسجيل الدخول.\n- الرابط: `' + FAKE_URL + '` **يشبه** عنوان البنك، لكن **اسم الموقع** مختلف قليلاً عن اسم الموقع الأصلي.',
-    r2_h: 'الرسالة المزيفة', r2: '- النص **يخيف** الضحية ويستخدم **الاستعجال** بعبارات مثل: «تم اختراق حسابك، غيّر كلمة السر فوراً».',
-    r3_h: 'ماذا حدث عند صالح', r3: '- فتح الرسالة وضغط على **الرابط**، فوصل إلى **الصفحة المزيفة**.\n- كتب **اسم المستخدم** و**كلمة السر**، فظهرت في **شاشة الأوامر** فوراً وحُفظت في `account.txt` على **سطح المكتب**.\n- ظهرت له رسالة **خطأ تقني** للتمويه، فلم ينتبه.',
-    r5_h: 'الحماية', r5: '- انظر إلى **عنوان المرسل**: البنك يرسل من **موقعه الأصلي**، وليس من عنوان آخر.\n- انظر إلى **عنوان الموقع** قبل أن تكتب كلمة السر: `' + BANK.host + '` وليس عنواناً يشبهه.\n- وجود `https://` في أول الرابط **لا يعني** أن الموقع آمن: الصفحات المزيفة تبدأ به أيضاً. المهم هو **اسم الموقع**.\n- **البنك لا يطلب كلمة السر** عبر البريد الإلكتروني أبداً.\n- لا تضغط على الروابط في الرسائل العاجلة: **افتح موقع البنك بنفسك**.\n- فعّل **التحقق بخطوتين**: حتى لو عرف الهاكر كلمة السر، يحتاج إلى **رمز** يصل إلى هاتفك.\n- رسالة تستخدم **الخوف** و**الاستعجال** علامة على أنها قد تكون **رسالة تصيد احتيالي**.'
+    rs_h: 'السيناريو', rs: 'طلب فريق الأمن في كاملكود هذا الاختبار، ووافق صالح عليه. تريد الوصول إلى حساب بنك مدير متجر كاملكود، فتصنع **نسخة مزيفة** من صفحة تسجيل الدخول في البنك الإلكتروني بأداة صنّارة، وترسل رابطها إلى صالح في رسالة تتظاهر فيها أنك البنك. يكتب صالح اسم المستخدم وكلمة السر في الصفحة المزيفة، فتصل إليك، فتدخل إلى حسابه وتحوّل أموالاً منه.',
+    r0_h: 'التصيد الاحتيالي', r0: '- **التصيد الاحتيالي** خدعة يرسل فيها الهاكر رسالة مزيفة يتظاهر فيها أنه جهة موثوقة، مثل البنك أو المتجر أو صديق، ليجعل الضحية يكتب معلوماته السرية بنفسه، مثل اسم المستخدم وكلمة السر.\n- سُمّي تصيداً لأن الهاكر يرمي طُعماً (الرسالة والرابط) وينتظر أن يقع فيه الضحية، مثل الصيّاد.\n- يعتمد على مشاعر تجعل الضحية يتصرف بسرعة دون تفكير: الخوف («تم اختراق حسابك»)، أو المفاجأة («ربحت جائزة»)، أو الاستعجال («خلال ساعة واحدة»).',     /* Moaz 2026-11-24: rephrased */
+    r1_h: 'أداة صنّارة (`sinnara`)', r1: '- تصنع **نسخة مزيفة** من صفحة تسجيل الدخول، ورابطاً للوصول إلى هذه الصفحة، ثم تنتظر وتعرض ما يكتبه الضحية في شاشة الأوامر.\n- الاستخدام: `' + EX + '`\n   - `sinnara`: اسم الأداة.\n   - `' + LOGIN + '`: عنوان صفحة تسجيل الدخول.\n- الرابط: `' + FAKE_URL + '` يشبه عنوان البنك، لكن اسم الموقع مختلف قليلاً عن اسم الموقع الأصلي.',
+    r2_h: 'الرسالة المزيفة', r2: '- النص يخيف الضحية ويستخدم **الاستعجال** بعبارات مثل: «تم اختراق حسابك، غيّر كلمة السر فوراً».',
+    r3_h: 'ماذا حدث عند صالح', r3: '- فتح الرسالة وضغط على الرابط، فوصل إلى الصفحة المزيفة.\n- كتب اسم المستخدم وكلمة السر، فظهرت في شاشة الأوامر فوراً وحُفظت في `account.txt` على سطح المكتب.\n- ظهرت له رسالة خطأ تقني للتمويه، فلم ينتبه.',
+    r5_h: 'الحماية', r5: '- انظر إلى **عنوان المرسل**: البنك يرسل من موقعه الأصلي، وليس من عنوان آخر.\n- انظر إلى عنوان الموقع قبل أن تكتب كلمة السر: `' + BANK.host + '` وليس عنواناً يشبهه.\n- وجود `https://` في أول الرابط لا يعني أن الموقع آمن: الصفحات المزيفة تبدأ به أيضاً. المهم هو **اسم الموقع**.\n- البنك لا يطلب كلمة السر عبر البريد الإلكتروني أبداً.\n- لا تضغط على الروابط في الرسائل العاجلة: افتح موقع البنك بنفسك.\n- فعّل **التحقق بخطوتين**: حتى لو عرف الهاكر كلمة السر، يحتاج إلى رمز يصل إلى هاتفك.\n- رسالة تستخدم الخوف والاستعجال علامة على أنها قد تكون رسالة تصيد احتيالي.'
   });
 
   /* [LAB] ================= THE FILE SYSTEM ================= */
@@ -6140,8 +6140,9 @@ window.CC_MISSION = {"stages":[{"label":"الصفحة المزيفة","keys":["t
     txt = txt || '';
     if (!txt || txt === lastTxt) return;
     lastTxt = txt; dropBubble();                    /* a new step: an old comment must not linger */
-    /* the browser is minimised: its icon glows for a website step and not for a terminal step, decided again at every new step (Farhan's IDOR comment 10) */
-    try { var lw = lapEl(), wi = lw && lw.classList.contains('cc-web-shut') ? webIc(lw) : null; if (wi && !PLAIN) wi.classList.toggle('cue', txt.indexOf(TERM) === -1); } catch (e) { }
+    /* the browser is minimised: its icon glows for a website step and not for a terminal step, decided again at every new step (Farhan's IDOR comment 10).
+       But never before the lab's openBrowserAt step (Farhan 2026-12-04): a lab that opens the terminal first (the password generator) must not light the browser during its terminal/generator steps. */
+    try { var lw = lapEl(), wi = lw && lw.classList.contains('cc-web-shut') ? webIc(lw) : null; if (wi && !PLAIN) wi.classList.toggle('cue', txt.indexOf(TERM) === -1 && (!M || !M.openBrowserAt || OS.webDue)); } catch (e) { }
     /* the step that was current moves down into the list of earlier steps */
     if (steps.length) {
       var pi = steps.length - 1, li = document.createElement('li');
@@ -7511,7 +7512,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 
 /* Moaz 2026-11-20, every lab: a question's hint is justified, so its lines end evenly on both sides (the big bold keywords made a ragged edge),
    and «pretty» wrapping avoids a lonely last word. The last line stays on the right. */
-.qhint{text-align:start;text-wrap:pretty} /* a hint with a command in it (the unbreakable `guess password 4` chip) is not justified: the chip dropped to its own line and stretched the line above it into wide gaps (Moaz 2026-12-08, every lab) */ .qhint:has(.tok,code){text-align:start} /* the terminal's scroll bar is dark and thin like the rest of the screen, not the white page one (Moaz 2026-12-08, every lab) */ .cs-log{scrollbar-width:thin;scrollbar-color:#2c4670 #050a14} .cs-log::-webkit-scrollbar{width:8px}.cs-log::-webkit-scrollbar-track{background:#050a14}.cs-log::-webkit-scrollbar-thumb{background:#2c4670;border-radius:4px} /* the prompt («Desktop:») shares the typing line's top padding and line height, so its letters sit on the same baseline as the typed command and its faint hint, whatever height the hint box has (Moaz 2026-12-08, every lab) */ .cs .cs-in:has(>.inwrap)>.prompt{align-self:flex-start;padding-top:4px;line-height:calc(var(--t) * 1.45)} /* the page appears all at once: hidden while its parts take their places, then one soft fade-in (the script adds cc-shown when nothing moves any more; if it never does, the page shows by itself after 3 s) (Moaz 2026-12-08, every lab) */ @keyframes ccbootin{from{opacity:0}to{opacity:1}} @keyframes ccbootfail{to{opacity:1}} body:not(.cc-shown){opacity:0;animation:ccbootfail .2s linear 3s forwards} body.cc-shown{animation:ccbootin .3s ease-out}body:not(.cc-shown) .gd-ring,body:not(.cc-shown) .gd-ptr,body:not(.cc-shown) .gd-rip,body:not(.cc-shown) .gd-lab{opacity:0!important} /* the instruction card, the robot and the top bar are on screen at once and the card starts writing; the lab (devices, questions drawer, footer line) fades in about a second later, when it has stopped moving (Moaz 2026-12-08) */ /* the devices take their 26px lift at once on load: no slide while the page appears (Moaz 2026-12-08, every lab) */ body:not(.cc-live) #stage .dev{transition:none!important} /* a lab with the laptop beside a phone has a smaller laptop and dock: the «ابدأ هنا» label above an app icon is drawn smaller there, so it is not bigger than the icon it points at (Moaz 2026-12-08, every lab) */ body:not(.cc-one-dev):not(.cc-web) .laptop.cc-os .cc-app.cue .cc-tip{zoom:.78}
+.qhint{text-align:start;text-wrap:pretty} /* a hint with a command in it (the unbreakable `guess password 4` chip) is not justified: the chip dropped to its own line and stretched the line above it into wide gaps (Moaz 2026-12-08, every lab) */ .qhint:has(.tok,code){text-align:start} /* the terminal's scroll bar is dark and thin like the rest of the screen, not the white page one (Moaz 2026-12-08, every lab) */ .cs-log{scrollbar-width:thin;scrollbar-color:#2c4670 #050a14} .cs-log::-webkit-scrollbar{width:8px}.cs-log::-webkit-scrollbar-track{background:#050a14}.cs-log::-webkit-scrollbar-thumb{background:#2c4670;border-radius:4px} /* the prompt («Desktop:») shares the typing line's top padding and line height, so its letters sit on the same baseline as the typed command and its faint hint, whatever height the hint box has (Moaz 2026-12-08, every lab) */ .cs .cs-in:has(>.inwrap)>.prompt{align-self:flex-start;padding-top:4px;line-height:calc(var(--t) * 1.45)} /* the page appears all at once: hidden while its parts take their places, then one soft fade-in (the script adds cc-shown when nothing moves any more; if it never does, the page shows by itself after 3 s) (Moaz 2026-12-08, every lab) */ @keyframes ccbootin{from{opacity:0}to{opacity:1}} @keyframes ccbootfail{to{opacity:1}} body:not(.cc-shown){opacity:0;animation:ccbootfail .2s linear 3s forwards} body.cc-shown{animation:ccbootin .3s ease-out} /* the instruction card, the robot and the top bar are on screen at once and the card starts writing; the lab (devices, questions drawer, footer line) fades in about a second later, when it has stopped moving (Moaz 2026-12-08) */ /* the devices take their 26px lift at once on load: no slide while the page appears (Moaz 2026-12-08, every lab) */ body:not(.cc-live) #stage .dev{transition:none!important} /* a lab with the laptop beside a phone has a smaller laptop and dock: the «ابدأ هنا» label above an app icon is drawn smaller there, so it is not bigger than the icon it points at (Moaz 2026-12-08, every lab) */ body:not(.cc-one-dev):not(.cc-web) .laptop.cc-os .cc-app.cue .cc-tip{zoom:.78}
 
 /* Moaz 2026-11-20, every lab: an error message in the terminal always has the terminal's own font and font size
    (it used to switch to the Arabic UI font, and the code chips inside it were smaller). */
@@ -7764,12 +7765,12 @@ body.cc-vic-in .ph-app-i{animation:phpop .45s cubic-bezier(.2,.9,.3,1.3) forward
 @media (prefers-reduced-motion:reduce){.vph,.ph-win,.ph-note,.ph-kb,.ph-home{transition:none}.ph-app-i{opacity:1;transform:none;animation:none!important}.ph-tap.on{animation:none;opacity:.8}}
 </style>
 <script id="cc-touches-js">
-/* Farhan's shared add-on for every lab (see os.css): hovering an open app's icon in the dock shows that app's
-   window; moving the mouse away returns to the app that was in front. Nothing in the lab changes: the window
-   is only lifted while the mouse is on the icon. A click still opens the app for real, as before. */
+/* Farhan's shared add-on for every lab (see os.css). Hover-peek was removed 2026-12-04: an app's window comes to the
+   front only when its dock icon is CLICKED, never on hover — so the screen never changes under a passing cursor. */
 (function () {
   'use strict';
-  if (window.__farhanOS) return; window.__farhanOS = 1; return;   /* no hover preview: an app's window comes to the front only when its dock icon is CLICKED (Farhan 2026-12-04, asked again by Moaz 2026-12-08 for every lab) */
+  if (window.__farhanOS) return; window.__farhanOS = 1;
+  return;   /* Farhan 2026-12-04: app windows no longer peek on hover — an app comes to the front only on a real click (realistic desktop). */
   var cur = null, btn = null;
   function winOf(b) {
     var l = document.getElementById('laptop'), id = b.getAttribute('data-app'); if (!l || !id) return null;
@@ -7974,6 +7975,7 @@ body.cc-vic-in .ph-app-i{animation:phpop .45s cubic-bezier(.2,.9,.3,1.3) forward
   'use strict';
   if (window.__farhanCopy) return; window.__farhanCopy = 1;
   var CMDS = { guess: 1, display: 1, enter: 1, read: 1, back: 1, create: 1, open: 1, barq: 1, kashif: 1, sinnara: 1, clear: 1, help: 1, password: 1 };   /* sinnara: EH2 lab 5; password: «password generator», EH2 lab 3 (2026-11-24) */
+  var CMDLABEL = 'نسخ الأمر لشاشة الأوامر';   /* Farhan 2026-12-04: the same words as the fxui.js button in every lab: it drops the command into the command screen */
   var IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
   var OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
   function copy(txt) {
@@ -7996,12 +7998,12 @@ body.cc-vic-in .ph-app-i{animation:phpop .45s cubic-bezier(.2,.9,.3,1.3) forward
     [].forEach.call(cur.querySelectorAll('.cc-txt code, .cc-txt .tok'), function (c) {
       var t = c.textContent.trim(); if (norm(t) !== want) return;   /* any tool the lab names as its next command (addad, password generator, a future tool: Farhan's IDOR comment 11), not a fixed list */
       if (c.nextElementSibling && c.nextElementSibling.classList.contains('fx-copy')) return;
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'fx-copy'; b.setAttribute('data-cmd', norm(t)); b.innerHTML = IC + '<span>نسخ الأمر</span>';
-      b.setAttribute('aria-label', 'انسخ الأمر ' + t); b.title = 'انسخ الأمر';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'fx-copy'; b.setAttribute('data-cmd', norm(t)); b.innerHTML = IC + '<span>' + CMDLABEL + '</span>';
+      b.setAttribute('aria-label', CMDLABEL + ' ' + t); b.title = CMDLABEL;
       b.addEventListener('click', function (e) {
         e.stopPropagation(); e.preventDefault(); copy(t);
         b.classList.add('ok'); b.innerHTML = OK + '<span>تم النسخ</span>';
-        setTimeout(function () { b.classList.remove('ok'); b.innerHTML = IC + '<span>نسخ الأمر</span>'; }, 1500);
+        setTimeout(function () { b.classList.remove('ok'); b.innerHTML = IC + '<span>' + CMDLABEL + '</span>'; }, 1500);
         var i = document.querySelector('#laptop #cmd'); if (i && !i.disabled) i.focus();     /* ready to paste */
       });
       put(c, b);
@@ -8040,7 +8042,7 @@ body.cc-vic-in .ph-app-i{animation:phpop .45s cubic-bezier(.2,.9,.3,1.3) forward
     [].forEach.call(document.querySelectorAll('.fx-copy[data-val]'), function (b) { if (!want[b.getAttribute('data-val')] || !b.closest('.cc-cur')) drop(b); });
     var cur = document.querySelector('.cc-cur'); if (!list.length || !cur) return;
     [].forEach.call(cur.querySelectorAll('.cc-txt code, .cc-txt .tok'), function (c) {
-      var t = norm(c.textContent), lab = want[t]; if (!lab) return;
+      var t = norm(c.textContent), lab = want[t]; if (!lab) return; if (lab === 'نسخ الأمر') lab = CMDLABEL;   /* same spelled-out label as the command copy */
       if (c.nextElementSibling && c.nextElementSibling.classList.contains('fx-copy')) return;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'fx-copy'; b.setAttribute('data-val', t); b.innerHTML = IC + '<span></span>';
       b.lastChild.textContent = lab; b.title = lab; b.setAttribute('aria-label', lab + ' ' + t);
