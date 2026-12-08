@@ -2576,7 +2576,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
      desktop can hold the browser app (Moaz 2026-11-13). brand-addon.js turns the empty screen into the CamelCode desktop. */
   CC.laptopShell = function () {
     var root = el('div', 'laptop'); root.id = 'laptop';
-    var tg = CC.S.ar.tag_hacker;     /* a planner lab may have no «جهاز الهاكر» string: then no label (never the raw key) */
+    var tg = CC.S.ar.tag_hacker;     /* a planner lab may have no «حاسوب الهاكر» string: then no label (never the raw key) */
     root.innerHTML = (tg ? '<span class="tag hacker">' + tg + '</span>' : '') + '<div class="lid"><span class="cam"></span><div class="lscreen"></div></div><div class="hinge"></div><div class="deck"><div class="deck-in">' + keyboardHtml() + '<div class="tp"></div></div><span class="lport"></span></div><div class="lbase"><span class="lnotch"></span></div>';
     return root;
   };
@@ -4672,6 +4672,8 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     if (!hide) { var shutBr = document.querySelector('#laptop.cc-web-shut .cc-brw'); if (shutBr) { var sb = shutBr.getBoundingClientRect(), tr = e.getBoundingClientRect(), cx = tr.left + tr.width / 2, cy = tr.top + tr.height / 2; if (cx >= sb.left && cx <= sb.right && cy >= sb.top && cy <= sb.bottom) hide = true; } }
     /* a target inside the questions panel while the panel is closed (Moaz 2026-11-13): everything that belongs to the panel goes with it */
     if (!hide && document.body.classList.contains('cc-has-feed') && !document.body.classList.contains('cc-q-open') && e.closest && e.closest('#qpanel')) hide = true;
+    /* a target scrolled out of sight inside a box (the typing line pushed below a long command's output): its ring would float over whatever is under the box, like the keyboard (Moaz 2026-12-08, every lab) */
+    if (!hide) { var tq0 = e.getBoundingClientRect(); for (var pe = e.parentElement; pe && pe !== document.body; pe = pe.parentElement) { var ps0 = getComputedStyle(pe); if (/auto|scroll|hidden|clip/.test(ps0.overflowY + ps0.overflowX)) { var pq0 = pe.getBoundingClientRect(); if (tq0.bottom <= pq0.top + 1 || tq0.top >= pq0.bottom - 1 || tq0.right <= pq0.left + 1 || tq0.left >= pq0.right - 1) { hide = true; break; } } } }
     if (hide) { gEls.ring.style.display = 'none'; gEls.ptr.style.display = 'none'; gEls.rip.style.display = 'none'; gEls.lab.style.display = 'none'; gT0 = 0; return; }
     /* the page is shown zoomed (html zoom, CC.Z): rectangles come back zoomed, fixed boxes are laid out unzoomed, so divide */
     var Z = CC.Z || 1, q = e.getBoundingClientRect(), r = { left: q.left / Z, top: q.top / Z, width: q.width / Z, height: q.height / Z }, pad = 6;
@@ -5549,7 +5551,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   /* [LAB] ================= STRING TABLE (ar filled, en empty for later) ================= */
   Object.assign(CC.S.ar, {
     title: 'أساسيات التهكير المستوى الثاني: التحدي المصغّر (Mini Challenge)',
-    tag_hacker: 'الحاسوب (جهاز الهاكر)', tag_site: 'المتصفح',
+    tag_hacker: 'حاسوب الهاكر', tag_site: 'المتصفح',
     mode_self: 'تعلم ذاتي', mode_inst: 'تعلم بإشراف مدرب', ref_btn: 'شرح مختصر', ref_title: 'شرح مختصر',
     ethics: 'نتدرّب في بيئة معزولة. لا تجرّب هذه الهجمات على أشخاص أو أجهزة حقيقية، فهذا نشاط غير قانوني.',
     continue: 'متابعة', skip: 'تخطّي', next: 'التالي', done: 'تمّ',
@@ -7552,7 +7554,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 
 /* Moaz 2026-11-20, every lab: a question's hint is justified, so its lines end evenly on both sides (the big bold keywords made a ragged edge),
    and «pretty» wrapping avoids a lonely last word. The last line stays on the right. */
-.qhint{text-align:justify;text-wrap:pretty}
+.qhint{text-align:justify;text-wrap:pretty} /* a hint with a command in it (the unbreakable `guess password 4` chip) is not justified: the chip dropped to its own line and stretched the line above it into wide gaps (Moaz 2026-12-08, every lab) */ .qhint:has(.tok,code){text-align:start} /* the terminal's scroll bar is dark and thin like the rest of the screen, not the white page one (Moaz 2026-12-08, every lab) */ .cs-log{scrollbar-width:thin;scrollbar-color:#2c4670 #050a14} .cs-log::-webkit-scrollbar{width:8px}.cs-log::-webkit-scrollbar-track{background:#050a14}.cs-log::-webkit-scrollbar-thumb{background:#2c4670;border-radius:4px}
 
 /* Moaz 2026-11-20, every lab: an error message in the terminal always has the terminal's own font and font size
    (it used to switch to the Arabic UI font, and the code chips inside it were smaller). */

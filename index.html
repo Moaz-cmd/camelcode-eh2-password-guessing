@@ -2516,7 +2516,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
      desktop can hold the browser app (Moaz 2026-11-13). brand-addon.js turns the empty screen into the CamelCode desktop. */
   CC.laptopShell = function () {
     var root = el('div', 'laptop'); root.id = 'laptop';
-    var tg = CC.S.ar.tag_hacker;     /* a planner lab may have no «جهاز الهاكر» string: then no label (never the raw key) */
+    var tg = CC.S.ar.tag_hacker;     /* a planner lab may have no «حاسوب الهاكر» string: then no label (never the raw key) */
     root.innerHTML = (tg ? '<span class="tag hacker">' + tg + '</span>' : '') + '<div class="lid"><span class="cam"></span><div class="lscreen"></div></div><div class="hinge"></div><div class="deck"><div class="deck-in">' + keyboardHtml() + '<div class="tp"></div></div><span class="lport"></span></div><div class="lbase"><span class="lnotch"></span></div>';
     return root;
   };
@@ -3557,6 +3557,8 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     if (!hide) { var shutBr = document.querySelector('#laptop.cc-web-shut .cc-brw'); if (shutBr) { var sb = shutBr.getBoundingClientRect(), tr = e.getBoundingClientRect(), cx = tr.left + tr.width / 2, cy = tr.top + tr.height / 2; if (cx >= sb.left && cx <= sb.right && cy >= sb.top && cy <= sb.bottom) hide = true; } }
     /* a target inside the questions panel while the panel is closed (Moaz 2026-11-13): everything that belongs to the panel goes with it */
     if (!hide && document.body.classList.contains('cc-has-feed') && !document.body.classList.contains('cc-q-open') && e.closest && e.closest('#qpanel')) hide = true;
+    /* a target scrolled out of sight inside a box (the typing line pushed below a long command's output): its ring would float over whatever is under the box, like the keyboard (Moaz 2026-12-08, every lab) */
+    if (!hide) { var tq0 = e.getBoundingClientRect(); for (var pe = e.parentElement; pe && pe !== document.body; pe = pe.parentElement) { var ps0 = getComputedStyle(pe); if (/auto|scroll|hidden|clip/.test(ps0.overflowY + ps0.overflowX)) { var pq0 = pe.getBoundingClientRect(); if (tq0.bottom <= pq0.top + 1 || tq0.top >= pq0.bottom - 1 || tq0.right <= pq0.left + 1 || tq0.left >= pq0.right - 1) { hide = true; break; } } } }
     if (hide) { gEls.ring.style.display = 'none'; gEls.ptr.style.display = 'none'; gEls.rip.style.display = 'none'; gEls.lab.style.display = 'none'; gT0 = 0; return; }
     /* the page is shown zoomed (html zoom, CC.Z): rectangles come back zoomed, fixed boxes are laid out unzoomed, so divide */
     var Z = CC.Z || 1, q = e.getBoundingClientRect(), r = { left: q.left / Z, top: q.top / Z, width: q.width / Z, height: q.height / Z }, pad = 6;
@@ -3605,7 +3607,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
   /* [LAB] ================= STRING TABLE (ar filled, en empty for later) ================= */
   Object.assign(CC.S.ar, {
     title: 'أساسيات التهكير المستوى الأول: مختبر اختراق كلمات السر',
-    tag_hacker: 'الحاسوب (جهاز الهاكر)', tag_victim: 'الهاتف (جهاز الضحية)',
+    tag_hacker: 'حاسوب الهاكر', tag_victim: 'هاتف الضحية',
     mode_self: 'تعلم ذاتي', mode_inst: 'تعلم بإشراف مدرب', ref_btn: 'شرح مختصر', ref_title: 'شرح مختصر',
     ethics: 'نتدرّب في بيئة معزولة. لا تجرّب هذه الهجمات على أشخاص أو أجهزة حقيقية، فهذا نشاط غير قانوني.',
     continue: 'متابعة', skip: 'تخطّي', next: 'التالي', done: 'تمّ',
@@ -3630,7 +3632,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     q_ok: 'إجابة رائعة! أحسنت', q_no: 'إجابة غير صحيحة، حاول مرة أخرى',
     q_empty: 'اكتب إجابتك أولاً، ثم اضغط «تحقق»',
     q1h0: 'اكتب أمر تخمين كلمة السر في [[term]] **شاشة الأوامر** على الحاسوب، وانظر إلى نتيجة **كلمة السر الصحيحة**.',
-    q1: 'ما كلمة السر التي تفتح الهاتف؟', q1h: 'انظر إلى [[term]] **نتيجة شاشة الأوامر** على جهاز الهاكر بعد كتابة الأمر `guess password 4`.',
+    q1: 'ما كلمة السر التي تفتح الهاتف؟', q1h: 'انظر إلى [[term]] **نتيجة شاشة الأوامر** على حاسوب الهاكر بعد كتابة الأمر `guess password 4`.',
     q2: 'من آخر شخص اتصل به صاحب الهاتف؟', q2h: 'افتح تطبيق «**الاتصالات**» [[app_phone]] في الهاتف، وابحث عن آخر اتصال.',
     q3: 'مع من لعب صاحب الهاتف كرة القدم الأسبوع الماضي؟', q3h: 'افتح تطبيق «**المحادثات**» [[app_chats]] واقرأ المحادثة التي يتكلم فيها صاحب الهاتف عن كرة القدم.',
     q4: 'كم سنة يحتاج الحاسوب ليصل إلى كلمة السر الأصعب؟',
@@ -3726,11 +3728,11 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     w3: 'هنا تكتب الأمر للحاسوب في شاشة الأوامر، ثم تضغط Enter لينفذه. اقرأ التلميح ليساعدك في كتابة الأوامر.',
     w5: 'هذا شريط التقدّم: يبيّن كم كلمة سر جرّبها الحاسوب على الهاتف، وكم بقي حتى ينتهي.', w6: 'زر «؟» يعرّفك على أجزاء الدرس وطريقة استخدامها.',
     /* instructor reference panel (condensed from the popups) */
-    r1_h: 'السيناريو', r1: 'أنت الآن الهاكر، وأمامك هاتف شخص تريد اختراقه عن طريق **تخمين كلمة السر** الخاصة به. سيتم ربط الهاتف بالحاسوب (جهاز الهاكر) باستخدام سلكٍ يمكّنه من التحكّم بالهاتف، ومهمّتك الآن هي إعطاء أمرٍ للحاسوب ليساعدك في تخمين **كلمة السر** وتجربة الاحتمالات بشكلٍ تلقائيّ وسريع حتى ينجح في فتحه.',
+    r1_h: 'السيناريو', r1: 'أنت الآن هاكر، وأمامك هاتف تريد اختراقه عن طريق **تخمين كلمة السر** الخاصة به. سيتم ربط هاتف الضحية بحاسوب الهاكر باستخدام سلكٍ ليتحكم الحاسوب بالهاتف، ومهمّتك الآن هي إعطاء أمرٍ للحاسوب لتخمين **كلمة السر** وتجربة جميع احتمالات كلمة السر بشكلٍ تلقائيّ وسريع حتى يجد **كلمة السر الصحيحة**.',
     r2_h: 'الأمر `guess password 4`', r2: '- `guess` تعني «**خمّن**».\n- `password` هي **كلمة السر**.\n- `4` هو **عدد خانات كلمة السر**، مثلاً `3367` عبارة عن أربع خانات.',
-    r3_h: 'النتيجة المتوقعة', r3: 'يتم تجربة جميع كلمات السر الممكنة بدءاً من `0000`، `0001`، `0002` وحتى `9999`، ويتوقف الحاسوب عند **أول كلمة سر صحيحة**.\n\nبعد ذلك اكتب **كلمة السر** التي وجدها الحاسوب على الهاتف ليُفتح.',
-    r4_h: 'الأمر `guess password 6 Aa0`', r4: 'يُستخدم لتخمين كلمة سر **أطول وأكثر تنوعاً**.\n\n- `guess password` تعني **تخمين كلمة السر**.\n- `6` تعني أن **كلمة السر** مكونة من 6 خانات.\n- `0` تعني أن كلمة السر من الممكن أن تحتوي على أرقام.\n- `a` تعني أنها من الممكن أن تحتوي على أحرف صغيرة.\n- `A` تعني أنها من الممكن أن تحتوي على أحرف كبيرة.\n\nترتيب الخيارات لا يهم (`Aa0` أو `0aA`).\n\nكلما زاد عدد الخانات وتكونت كلمة السر من أرقام وأحرف ورموز زاد عدد الاحتمالات.',
-    r5_h: 'كيف تحمي نفسك؟', r5: 'اختر **كلمة سر طويلة** فيها **أحرف صغيرة وكبيرة وأرقام ورموز**، مثل: `A4s&w2mJ`',
+    r3_h: 'النتيجة المتوقعة', r3: 'يتم تجربة جميع كلمات السر الممكنة بدءاً من `0000`، `0001`، `0002` وحتى `9999`، ويتوقف الحاسوب عند **أول كلمة سر صحيحة**.',
+    r4_h: 'الأمر `guess password 6 Aa0`', r4: 'يُستخدم لتخمين كلمة سر **أطول وأكثر تنوعاً** (أرقام وأحرف).\n\n- `guess password` تعني **تخمين كلمة السر**.\n- `6` تعني أن **كلمة السر** مكونة من 6 خانات.\n- `0` تعني أن كلمة السر من الممكن أن تحتوي على أرقام.\n- `a` تعني أنها من الممكن أن تحتوي على أحرف صغيرة.\n- `A` تعني أنها من الممكن أن تحتوي على أحرف كبيرة.\n\nكلما زاد عدد الخانات وتنوعت مكونات كلمة السر من أرقام وأحرف ورموز زاد عدد الاحتمالات وأصبح من الصعب تخمينها.',
+    r5_h: 'كيف تحمي نفسك؟', r5: 'اختر **كلمة سر طويلة متنوعة** تتكون من **أحرف صغيرة وكبيرة وأرقام ورموز**، مثل: `A4s&w2mJ`',
     r6_h: 'تنبيه', r6: 'نتدرب هنا في مختبر كاملكود الآمن والمعزول. لا تجرّب هذه الهجمات على أشخاص أو أجهزة حقيقية أبداً، فهذا نشاط غير قانوني ويؤذي الآخرين.'
   });
 
@@ -4068,7 +4070,7 @@ L.progress(0, 0); L.enable(false); L.expl('');
 
 
 <script id="cc-addon">
-window.CC_MISSION = {"stages":[{"label":"خمّن كلمة السر","keys":["t_manual","t_cmd"]},{"label":"افتح الهاتف","keys":["t_enter"]},{"label":"استكشف الهاتف","keys":["t_browse"]},{"label":"اختبر كلمة سر أقوى","keys":["t_pick2","t_test"]}],"doneKey":"t_done","doneLabel":"أكملت جميع المهام","coach":["fb_best","fb_hint","fb_all","r_hint4","r_again"],"ordinals":[],"cmdTip":"اكتب الأمر هنا ليبدأ الحاسوب في عملية تخمين كلمة السر"};
+window.CC_MISSION = {"stages":[{"label":"خمّن كلمة السر","keys":["t_manual","t_cmd"]},{"label":"افتح الهاتف","keys":["t_enter"]},{"label":"استكشف الهاتف","keys":["t_browse"]},{"label":"اختبر كلمة سر أقوى","keys":["t_pick2","t_test"]}],"doneKey":"t_done","doneLabel":"أكملت جميع المهام","coach":["fb_best","fb_hint","fb_all","r_hint4","r_again"],"ordinals":[],"openTerminal":"**التخمين اليدوي** لم ينجح معنا في فتح الهاتف! الآن افتح **تطبيق شاشة الأوامر** عن طريق الضغط على [[term]] في أسفل شاشة الحاسوب.","cmdTip":"اكتب الأمر هنا ليبدأ الحاسوب في عملية تخمين كلمة السر"};
 /* CamelCode brand add-on (goes with engine/skin-brand.css; inserted by tools/skin.js).
    1. The lab title moves into the top bar, so the page fits a 16:9 window.
    2. Instructions get their own column («خطوات المهمة») on the reading-start side, away from the questions: every
@@ -5691,7 +5693,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 
 /* Moaz 2026-11-20, every lab: a question's hint is justified, so its lines end evenly on both sides (the big bold keywords made a ragged edge),
    and «pretty» wrapping avoids a lonely last word. The last line stays on the right. */
-.qhint{text-align:justify;text-wrap:pretty}
+.qhint{text-align:justify;text-wrap:pretty} /* a hint with a command in it (the unbreakable `guess password 4` chip) is not justified: the chip dropped to its own line and stretched the line above it into wide gaps (Moaz 2026-12-08, every lab) */ .qhint:has(.tok,code){text-align:start} /* the terminal's scroll bar is dark and thin like the rest of the screen, not the white page one (Moaz 2026-12-08, every lab) */ .cs-log{scrollbar-width:thin;scrollbar-color:#2c4670 #050a14} .cs-log::-webkit-scrollbar{width:8px}.cs-log::-webkit-scrollbar-track{background:#050a14}.cs-log::-webkit-scrollbar-thumb{background:#2c4670;border-radius:4px}
 
 /* Moaz 2026-11-20, every lab: an error message in the terminal always has the terminal's own font and font size
    (it used to switch to the Arabic UI font, and the code chips inside it were smaller). */
