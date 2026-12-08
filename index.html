@@ -3675,7 +3675,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     t_cmd: 'اكتب الأمر `guess password 4` في **شاشة الأوامر** [[term]] ليبدأ الحاسوب في تخمين كلمة السر الصحيحة',
     t_enter: 'وجد الحاسوب كلمة السر الصحيحة! اكتبها على **الهاتف** لتفتحه.',
     t_browse: 'تم اختراق الهاتف! **استكشف الهاتف** وأجب عن **أسئلة التحدي**.',
-    t_done: 'مهمة رائعة! عرفت **كلمة السر الأصعب**. أجب عن **السؤال الأخير** لتنهي الدرس.',
+    t_done: 'عمل رائع! عرفت **كلمة السر الأصعب**. أجب عن **السؤال الأخير** لتنهي الدرس',
     e_idle: 'اكتب الأمر كما هو، ثم اضغط Enter.',
     e_run: 'الحاسوب يجرّب كلمات السر على الهاتف واحدة تلو الأخرى.',
     e_found: 'اكتب على الهاتف كلمة السر التي وجدها الحاسوب لتفتحه.',
@@ -5682,7 +5682,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 .cc-cur .cc-txt .fx-copy:hover{transform:translateY(-1px);filter:brightness(1.06)}
 .cc-cur .cc-txt .fx-copy:active{transform:translateY(1px)}
 .cc-cur .cc-txt .fx-copy.ok{background:#2E9E5B;border-color:#2E9E5B;color:#fff}
-.cc-cur.typing .cc-txt .fx-copy{display:none} /* a command in a question's hint: a dark chip like the ones in the instructions, then the same copy button (Moaz 2026-12-08, every lab) */ .qhint .tok,.qhint code{display:inline-block;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.9em;font-weight:600;line-height:1.5;padding:1px 8px;margin:0 2px;border-radius:7px;background:var(--navy);color:var(--gold);border:0} .qhint .fx-copy{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin:0 3px;padding:1px 9px;border:1.5px solid #0E1F39;border-radius:99px;background:#FCAD0F;color:#0E1F39;font-family:"Montserrat Arabic",Tahoma,sans-serif;font-weight:800;font-size:.8em;line-height:1.7;cursor:pointer;direction:rtl;white-space:nowrap;transition:transform .12s,background .2s} .qhint .fx-copy svg{width:1.05em;height:1.05em;flex:none} .qhint .fx-copy:hover{transform:translateY(-1px);filter:brightness(1.06)} .qhint .fx-copy.ok{background:#2E9E5B;border-color:#2E9E5B;color:#fff}
+.cc-cur.typing .cc-txt .fx-cmd>[style*="hidden"]+.fx-copy{visibility:hidden}   /* while the step is written, the button appears together with its command */ /* a command in a question's hint: a dark chip like the ones in the instructions, then the same copy button (Moaz 2026-12-08, every lab) */ .qhint .tok,.qhint code{display:inline-block;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.9em;font-weight:600;line-height:1.5;padding:1px 8px;margin:0 2px;border-radius:7px;background:var(--navy);color:var(--gold);border:0} .qhint .fx-copy{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin:0 3px;padding:1px 9px;border:1.5px solid #0E1F39;border-radius:99px;background:#FCAD0F;color:#0E1F39;font-family:"Montserrat Arabic",Tahoma,sans-serif;font-weight:800;font-size:.8em;line-height:1.7;cursor:pointer;direction:rtl;white-space:nowrap;transition:transform .12s,background .2s} .qhint .fx-copy svg{width:1.05em;height:1.05em;flex:none} .qhint .fx-copy:hover{transform:translateY(-1px);filter:brightness(1.06)} .qhint .fx-copy.ok{background:#2E9E5B;border-color:#2E9E5B;color:#fff}
 /* Moaz 2026-11-30: the command chip and its copy button are one box: never split over two lines; the box moves to the next line whole */
 .cc-txt .fx-cmd{display:inline-block;max-width:100%}
 /* the cue on a dock icon (bounce, gold ring, box above it): used to send the student to the browser first */
@@ -5965,7 +5965,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
     var want = next();
     /* a button whose command is no longer the next one goes away */
     [].forEach.call(document.querySelectorAll('.fx-copy:not([data-val])'), function (b) { if (b.closest('.qhint')) return; if (!want || b.getAttribute('data-cmd') !== want) drop(b); });   /* a hint's own button is not the step's: it must not be dropped and re-added every 300 ms (blinking, Moaz 2026-12-08) */
-    var cur = document.querySelector('.cc-cur'); if (!want || !cur || cur.classList.contains('typing')) return;
+    var cur = document.querySelector('.cc-cur'); if (!want || !cur) return;   /* the copy button is there while the step is still being written too (Moaz 2026-12-09) */
     [].forEach.call(cur.querySelectorAll('.cc-txt code, .cc-txt .tok'), function (c) {
       var t = c.textContent.trim(); if (!CMDS[t.split(/\s+/)[0]] || norm(t) !== want) return;
       if (c.nextElementSibling && c.nextElementSibling.classList.contains('fx-copy')) return;
@@ -6011,7 +6011,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
     var list = (window.CC && CC.copyVals) || [], want = {};
     list.forEach(function (x) { want[norm(x.v)] = x.label || 'نسخ'; });
     [].forEach.call(document.querySelectorAll('.fx-copy[data-val]'), function (b) { if (!want[b.getAttribute('data-val')] || !b.closest('.cc-cur')) drop(b); });
-    var cur = document.querySelector('.cc-cur'); if (!list.length || !cur || cur.classList.contains('typing')) return;
+    var cur = document.querySelector('.cc-cur'); if (!list.length || !cur) return;
     [].forEach.call(cur.querySelectorAll('.cc-txt code, .cc-txt .tok'), function (c) {
       var t = norm(c.textContent), lab = want[t]; if (!lab) return;
       if (c.nextElementSibling && c.nextElementSibling.classList.contains('fx-copy')) return;

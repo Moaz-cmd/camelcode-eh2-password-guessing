@@ -2630,9 +2630,9 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     scr.innerHTML =
       '<div class="cs">' +
       '<div class="cs-bar"><span class="cs-title"><svg viewBox="0 0 24 24" fill="none" stroke="#FCAD0F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l6 6-6 6M12 18h8"/></svg>' + CC.t('cs_title') + '</span>' +
-        '<span class="cs-tools">' + (opts.inline ? '<button type="button" class="cs-tb nt" title="' + CC.t('tm_new') + ' (Ctrl+Shift+T)" aria-label="' + CC.t('tm_new') + '">+</button>' : '') +
-        '<button type="button" class="cs-tb zo" title="' + CC.t('tm_zo') + ' (Ctrl -)" aria-label="' + CC.t('tm_zo') + '">A−</button><button type="button" class="cs-tb zi" title="' + CC.t('tm_zi') + ' (Ctrl +)" aria-label="' + CC.t('tm_zi') + '">A+</button></span></div>' +
-      (opts.inline ? '<div class="cs-tabs" hidden></div>' : '') +
+        '<span class="cs-tools">' + '' +
+        '<button type="button" class="cs-tb zo" title="' + CC.t('tm_zo') + ' (Ctrl -)" aria-label="' + CC.t('tm_zo') + '">−</button><button type="button" class="cs-tb zi" title="' + CC.t('tm_zi') + ' (Ctrl +)" aria-label="' + CC.t('tm_zi') + '">+</button></span></div>' +
+      (opts.inline ? '<div class="cs-tabs"></div>' : '') +
       '<div class="cs-task" id="task"></div>' +
       '<div class="cs-in">' + (opts.dynPrompt ? '<span class="prompt dyn"><span class="pu"></span><span class="pp"></span>' + (opts.promptSign || (opts.plainPrompt ? '' : '$')) + '</span>' : '<span class="prompt">student@pc:~$</span>') + '<div class="inwrap"><div class="ghost" id="ghost"></div><input id="cmd" enterkeyhint="go" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="command"></div></div>' +
       '<div class="cs-err" id="err"></div>' +
@@ -2887,19 +2887,22 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       $('.cs-tb.zi', root).onclick = function (e) { e.stopPropagation(); zoom(1); };
       /* tabs */
       function fs() { return CC.labFS || null; }
-      function folder(t, i) { var c = i === W.ti ? (fs() ? fs().cwd : null) : t.cwd; var nm = c == null ? '' : (c === '/' || !c ? (CC.fsRootName || '~') : c.split('/').filter(Boolean).pop()); return (i + 1) + (nm ? ': ' + nm : ''); }
+      function folder(t, i) { var c = i === W.ti ? (fs() ? fs().cwd : null) : t.cwd; var nm = c == null ? '' : (c === '/' || !c ? (CC.fsRootName || '~') : c.split('/').filter(Boolean).pop()); return 'Terminal ' + (i + 1); }
       function drawTabs() {
         if (!tabsEl) return;
-        tabsEl.hidden = W.tabs.length < 2; tabsEl.innerHTML = '';
+        tabsEl.hidden = false; tabsEl.innerHTML = '';   /* the tab bar is always there, like a real terminal (Moaz 2026-12-09) */
         W.tabs.forEach(function (t, i) {
           var b = el('div', 'cs-tab' + (i === W.ti ? ' on' : '') + (i === W.oi && W.locked ? ' run' : '')); b.setAttribute('role', 'tab');
           var s = el('span'); s.textContent = folder(t, i); b.appendChild(s);
-          var x = el('button', 'x'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', CC.t('tm_close')); x.title = CC.t('tm_close'); b.appendChild(x);
+          var x = el('button', 'x'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', CC.t('tm_close')); x.title = CC.t('tm_close'); if (W.tabs.length > 1) b.appendChild(x);
           b.onclick = function (e) { e.stopPropagation(); if (e.target === x) closeTab(i); else show(i); };
           tabsEl.appendChild(b);
         });
+        var nt = el('button', 'cs-tb nt'); nt.type = 'button'; nt.textContent = '+'; nt.title = CC.t('tm_new') + ' (Ctrl+Shift+T)'; nt.setAttribute('aria-label', CC.t('tm_new'));
+        nt.onclick = function (e) { e.stopPropagation(); newTab(); };
+        tabsEl.appendChild(nt);
       }
-      L.drawTabs = drawTabs;
+      L.drawTabs = drawTabs; drawTabs();
       function keep(t) {
         t.frag = document.createDocumentFragment();
         [].slice.call(log.childNodes).forEach(function (n) { if (n !== inRow) t.frag.appendChild(n); });
@@ -3441,9 +3444,12 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     /* move the pointer onto an element, press, and run what the click does */
     async function clickOn(elm, my, act) {
       if (!elm || my !== followId) return false;
-      var sr = screen.getBoundingClientRect(), r = elm.getBoundingClientRect();
-      var x = (r.left + r.width / 2 - sr.left) / sr.width * 100, y = (r.top + r.height / 2 - sr.top) / sr.height * 100;
       if (ptr.hidden) { ptr.style.transition = 'none'; ptr.style.left = '88%'; ptr.style.top = '96%'; ptr.hidden = false; void ptr.offsetWidth; }
+      var sr = screen.getBoundingClientRect(), r = elm.getBoundingClientRect();
+      /* the arrow's TIP (not the pointer box) must land on the middle of the target: the tip is at 4/24 and 2.5/24 of the arrow picture, and the box has a negative margin (Moaz 2026-12-09: «back» missed the small up button) */
+      var k = screen.clientWidth / Math.max(1, sr.width), pcs = getComputedStyle(ptr);
+      var tipX = (parseFloat(pcs.marginLeft) || 0) + ptr.offsetWidth * 4 / 24, tipY = (parseFloat(pcs.marginTop) || 0) + ptr.offsetHeight * 2.5 / 24;
+      var x = ((r.left + r.width / 2 - sr.left) * k - tipX) / screen.clientWidth * 100, y = ((r.top + r.height / 2 - sr.top) * k - tipY) / screen.clientHeight * 100;
       ptr.style.transition = 'left ' + (.7 * SPEED) + 's ease-in-out, top ' + (.7 * SPEED) + 's ease-in-out';
       ptr.style.left = x + '%'; ptr.style.top = y + '%';
       await wait(800); if (my !== followId) return false;
@@ -3458,7 +3464,8 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
       view.hidden = true; viewMax = false; viewMin = false; winMin = false; winMax = false; render();
       if (!isPrefix(loc, dir)) {
         if (loc !== top && parentOf(loc) === dir) {         /* one step back: the "up" arrow of the window */
-          return clickOn($('.win-up', win), my, function () { goUp(); });
+          /* back to the Desktop itself: the window closes and the Desktop screen shows, not a window called Desktop (Moaz 2026-12-09) */
+          return clickOn($('.win-up', win), my, function () { if (dir === top) { P.__deskWin = false; loc = top; winMax = false; winMin = false; view.hidden = true; render(); } else goUp(); });
         }
         if (!await clickOn($('.win-x', win), my, function () { P.__deskWin = false; loc = top; render(); })) return false;
       }
@@ -4053,7 +4060,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     q_ok: 'إجابة صحيحة', q_no: 'إجابة غير صحيحة، حاول مرة أخرى',
     q_empty: 'اكتب إجابتك أولاً، ثم اضغط «تحقق»',
     q1: 'كم ملفاً يوجد داخل المجلد Documents/school؟', q1h: 'ادخل إلى المجلد Documents ثم إلى المجلد school باستخدام الأمر enter، ثم اعرض محتواه باستخدام الأمر display.',
-    q2: 'ما كلمة سر الشبكة المكتوبة في الملف network/wifi.txt؟', q2h: 'ادخل إلى المجلد network باستخدام الأمر enter، ثم اقرأ الملف wifi.txt باستخدام الأمر read.',
+    q2: 'ما كلمة سر شبكة الـ Wi-Fi المكتوبة في الملف network/wifi.txt؟', q2h: 'ادخل إلى المجلد network باستخدام الأمر enter، ثم اقرأ الملف wifi.txt باستخدام الأمر read.',
     q3: 'المهمة: باستخدام شاشة الأوامر، أنشئ ملفاً اسمه plan.txt داخل المجلد class', q3h: 'ادخل إلى المجلد class باستخدام الأمر enter، ثم استخدم الأمر create',
     gui_lock_dir: 'أجب عن السؤال باستخدام شاشة الأوامر فقط', gui_lock_file: 'أجب عن السؤال باستخدام شاشة الأوامر فقط',
     q_task_open: 'لم تُنجز بعد', q_task_ok: 'تمت المهمة',
@@ -4066,7 +4073,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     t_gui1: 'اضغط على المجلد `class`، سترى أن بداخله العديد من **المجلدات والملفات**. ثم اضغط على الملف `rules.txt`: سترى أن **الملف** بداخله نصوص فقط، ومن الممكن أن يكون الملف **صورة**. أما **المجلدات** فنستخدمها لتنظيم ملفات الحاسوب.',
     e_gui2: 'تلاحظ أن هذه الطريقة احتاجت **6 خطوات** لإنشاء 3 ملفات فقط. **الوقت** مهم جداً للهاكر، وعليه أن يستغل كل ثانية لديه، لنتعرف الآن على **طريقة أسرع**.',
     t_gui2: 'أنشئ **3 ملفات** عن طريق الضغط **بالزر الأيمن** للفأرة في مكان فارغ في سطح المكتب واختيار خيار «ملف جديد».',
-    t_read1: 'يمكنك إنشاء ملفات باستخدام **أمر واحد فقط** في [[term]] **شاشة الأوامر** بدلاً من 6 خطوات، فمثلاً لإنشاء **10 ملفات**:\nاكتب `create file.txt 10` ثم اضغط `Enter`.',
+    t_read1: 'يمكنك إنشاء ملفات باستخدام **أمر واحد فقط** في [[term]] **شاشة الأوامر** بدلاً من 6 خطوات، فمثلاً لإنشاء **10 ملفات**، اكتب:\n`create file.txt 10`\nثم اضغط `Enter`.',
     e_cmp: 'والآن شاهدت الفرق بين واجهة المستخدم **البطيئة** وشاشة الأوامر **السريعة** التي تعطيك **تحكماً كاملاً** بالحاسوب.',
     e_disp: 'ظهرت أمامك محتويات المجلد `Desktop` (سطح المكتب). لاحظ أن نتيجة شاشة الأوامر **مماثلة** لما تراه على واجهة المستخدم.',
     e_s3: 'ظهرت أمامك مجموعة من الملفات والمجلدات.',
@@ -4081,15 +4088,12 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     e_left2: 'أحسنت! بقي **ملفان**.', e_left1: 'رائع! بقي **ملف واحد**.',
     t_s5c: 'الأمر `create` الذي استخدمته في بداية الدرس **ينشئ ملفاً جديداً**. فمثلاً لإنشاء ملف اسمه `project.txt` اكتب الأمر `create project.txt`.',
     e_clicks: 'الملفات التي أنشأتها: **{n} من 3**، وعدد ضغطاتك: **{c}**',
-    tk_create: 'أنشئ ملفاً جديداً', tk_cfile: 'اسم الملف', tk_count: 'عدد الملفات', h_create2: 'ينشئ 10 ملفات جديدة مرقّمة باسم file: file1.txt، file2.txt ...',
+    tk_create: 'أنشئ ملفاً جديداً', tk_cfile: 'اسم الملف', tk_count: 'عدد الملفات', h_create2: 'ينشئ 10 ملفات جديدة مرقّمة',
     m_need_create: 'الأمر غير مكتمل: لم تحدد اسم الملف الذي تريد إنشاءه. اكتب اسم الملف بعد `create`، مثل `create plan.txt`.',
     m_count_big: 'عدد الملفات كبير جداً. اكتب رقماً بين 1 و20 لإنشاء عدد من الملفات، مثل `create file.txt 10`.',
     m_count: 'عدد الملفات `{w}` غير صحيح. اكتب رقماً من 1 إلى 20 بعد اسم الملف، مثل `create file.txt 10`.',
     m_isdir_create: '`{w}` مجلد موجود، ولا يمكن إنشاء ملف بالاسم نفسه. اختر اسماً آخر.',
     w_create: 'اسم ملف واحد، وبعده عدد الملفات إذا أردت أكثر من ملف',
-    m_job_empty: 'الملف فارغ. اكتب فيه فكرة مشروع تعمل عليه الآن، ثم احفظ بـ `Ctrl+S`.',
-    t_s7: 'يمكنك أيضاً استعمال الأمر `open` **لتعديل محتوى ملف** موجود. مثلاً اكتب الأمر `open notes.txt` وعدّل محتوى الملف، ثم اضغط `Ctrl+S` و`Ctrl+X`.',
-    m_notes_same: 'لم يتغيّر محتوى الملف. عدّل شيئاً في notes.txt، ثم احفظ بـ `Ctrl+S`.',
     t_browse: 'والآن بعد أن تعرّفت على الأوامر الأساسية في شاشة الأوامر وكيف تعمل، **تحدَّ نفسك** وأجب عن **أسئلة التحدي** على يسار الشاشة. لتتذكّر الأوامر اكتب الأمر `help` في شاشة الأوامر.',
     t_done: 'أحسنت! أنهيت التدريب.',
     e_idle: 'اكتب الأمر بصيغته الصحيحة، ثم اضغط Enter ليتم تنفيذه.',
@@ -4109,14 +4113,11 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     ed_saved: 'تم الحفظ. عدد الأسطر: {n}', ed_ask: 'هل تريد حفظ التغييرات؟', ed_yes: 'نعم', ed_no: 'لا', ed_cancel: 'إلغاء',
     /* wrong commands: one specific message per mistake */
     m_unknown: 'أمر غير معروف. اكتب `help` لعرض قائمة الأوامر.',
-    m_sym: 'الأمر فيه رموز أو حروف غير مدعومة في هذا التدريب (مثل `*` و`|` و`>` و`&` والحروف العربية). اكتب أسماء الملفات والمجلدات كما تظهر في `display`.',
+    m_sym: 'الأمر فيه رموز أو حروف غير معروفة (مثل `*` و`|` و`>` و`&` والحروف العربية). اكتب أسماء الملفات والمجلدات كما تظهر في `display`.',
     m_extra: 'الأمر فيه كلمات زائدة. الأمر `{c}` يأخذ {what}، وأسماء الملفات في هذا التدريب لا تحتوي على مسافات. الصيغة الصحيحة: `{ex}`',
     w_display: 'مساراً واحداً على الأكثر', w_one: 'اسماً واحداً فقط',
     m_need_enter: 'الأمر غير مكتمل: لم تحدد المجلد الذي تريد الانتقال إليه. اكتب اسم المجلد بعد `enter`، مثل `enter Documents`.',
     m_need_show: 'الأمر غير مكتمل: لم تحدد الملف الذي تريد قراءته. اكتب اسم الملف بعد `read`، مثل `read report.txt`. اعرض الملفات أولاً باستخدام الأمر `display`.',
-    m_need_open: 'الأمر غير مكتمل: لم تحدد الملف الذي تريد فتحه. اكتب اسم الملف بعد `open`، مثل `open job.txt`.',
-    m_badopt: 'الخيار `{w}` غير موجود. الأمر `display` لا يحتاج إلى خيارات، اكتب `display` أو `display Documents`.',
-    m_nooptcmd: 'الأمر `{c}` لا يحتاج إلى خيارات، والخيار `{w}` غير مفهوم. الصيغة الصحيحة: `{ex}`',
     m_top: 'أنت الآن في `Desktop` وهو المجلد الرئيسي، ولا يوجد مجلد سابق للرجوع إليه. لعرض ما بداخله اكتب `display`.',
     m_nf: 'لم يتم العثور على `{w}`. تأكد من الاسم، واعرض محتويات المجلد باستخدام الأمر `display` لترى الأسماء الصحيحة.',
     m_nf_s: 'لم يتم العثور على `{w}`. هل تقصد `{s}`؟ تأكد من الاسم باستخدام الأمر `display`.',
@@ -4126,7 +4127,6 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     m_notdir: '`{w}` ملف وليس مجلداً، ولا يمكن الدخول إليه باستخدام الأمر `enter`. لقراءته استخدم `read {w}`.',
     m_dispfile: '`{w}` ملف وليس مجلداً، والأمر `display` يعرض محتويات المجلدات فقط. لقراءته استخدم `read {w}`.',
     m_isdir_show: '`{w}` مجلد وليس ملفاً، ولا يمكن قراءته باستخدام الأمر `read`. للدخول إليه استخدم `enter {w}`، ولعرض محتواه استخدم `display {w}`.',
-    m_isdir_open: '`{w}` مجلد وليس ملفاً، ولا يمكن فتحه في برنامج الكتابة. للدخول إليه استخدم `enter {w}`.',
     m_bin: '`{w}` ملف {kind} وليس نصاً، ولا يمكن قراءته باستخدام الأمر `read`. لمشاهدته اضغط عليه في سطح المكتب.',
     k_image: 'صورة', k_sound: 'صوت',
     m_nofolder: 'لا يمكن إنشاء الملف لأن المجلد `{w}` غير موجود. اختر مجلداً موجوداً واعرضه باستخدام الأمر `display`.',
@@ -4166,7 +4166,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     cele_i: 'أهم ما تعلمته في هذا الدرس:',
     cele_0: 'أنظمة الحاسوب تتكون من **ملفات ومجلدات**: الملف مثل **ورقة** تحمل المعلومات، والمجلد مثل **درج** نحفظ فيه الأوراق لتنظيمها.',
     cele_1: '**شاشة الأوامر** هي **الطريقة الأسرع** للتحكم بالحاسوب، وتعمل العديد من **أدوات الاختراق** من خلالها، لذلك يفضّلها الهاكر بدلاً من **واجهة المستخدم**.',
-    cele_2: 'نستخدم `display` **لعرض المحتوى**، و`enter` **للدخول إلى مجلد**، و`read` **لقراءة ملف**، و`create` **لإنشاء ملفات جديدة**.',
+    cele_2: 'نستخدم `display` **لعرض محتوى مجلد**، و`enter` **للدخول إلى مجلد**، و`read` **لقراءة ملف**، و`create` **لإنشاء ملفات جديدة**.',
     cele_b: 'متابعة',
     /* first-run walkthrough: interface only */
     w1: 'هنا تبدّل بين «تعلم ذاتي» و«تعلم بإشراف مدرب».', w2: 'هذه واجهة المستخدم، وتعرض سطح المكتب في الحاسوب الذي سنتحكم به.',
@@ -4180,7 +4180,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     r3_h: 'الأمر `display`', r3: '- الأمر `display` **يعرض محتويات مجلد معين**.\n- `display` يعرض محتويات **المجلد الحالي**.\n- مثلاً: `display Documents` يعرض محتويات المجلد Documents.\n- المجلدات تظهر بلون مختلف (الأزرق) عن الملفات.',
     r4_h: 'الأمر `enter`', r4: '- الأمر `enter` **ينقلك إلى مجلد آخر**.\n- مثلاً: `enter Documents` ينقلك إلى المجلد Documents.\n- الحاسوب يجد فرقاً بين **الأحرف الكبيرة والصغيرة**، فالاسم `Documents` يختلف عن `documents`.',
     r5_h: 'الأمر `read`', r5: '- الأمر `read` **يعرض النص المكتوب داخل ملف**.\n- مثلاً: `read report.txt` يعرض النص داخل الملف report.txt.\n- ومثلاً: `read courses/robot/plan.txt` يقرأ ملفاً **بمساره الكامل** دون الدخول إلى المجلدات.',
-    r6_h: 'الأمر `create`', r6: '- الأمر `create` **ينشئ ملفاً جديداً فارغاً**.\n- مثلاً: `create plan.txt` ينشئ الملف plan.txt.\n- ومثلاً: `create file.txt 10` ينشئ 10 ملفات جديدة مرقّمة باسم file: file1.txt، file2.txt ...، ويكمل الترقيم بعد آخر ملف موجود.',
+    r6_h: 'الأمر `create`', r6: '- الأمر `create` **ينشئ ملفاً جديداً فارغاً**.\n- مثلاً: `create plan.txt` ينشئ الملف plan.txt.\n- ومثلاً: `create file.txt 10` ينشئ 10 ملفات جديدة مرقّمة.',
     rb_h: 'الأمر `back`', rb: '- الأمر `back` **يعيدك خطوة للخلف** إلى المجلد السابق.' + '' + '\n- مثلاً: من `Desktop/Documents` يعيدك `back` إلى `Desktop`.',
     h_back: 'يعيدك خطوة للخلف إلى المجلد السابق', tk_back: 'ارجع إلى المجلد السابق',
     m_back_args: 'الأمر `back` لا يحتاج إلى أي كلمة بعده. اكتب `back` وحده للعودة إلى المجلد السابق.',
@@ -4344,7 +4344,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
         var p = null;
         for (i = 0; i < args.length; i++) {
           a = args[i];
-          if (a.charAt(0) === '-' && a.length > 1) return { err: CC.t('m_badopt', { w: a }) };
+          if (a.charAt(0) === '-' && a.length > 1) return { err: CC.t('m_nf', { w: a }) };
           else if (p !== null) return { err: CC.t('m_extra', { c: 'display', what: CC.t('w_display'), ex: 'display Documents' }) };
           else p = a;
         }
@@ -4384,7 +4384,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
           fs.cwd = dirOf(fs.cwd); prompt();
           return { info: { cmd: 'enter', abs: fs.cwd, parent: true }, chips: [['enter', CC.t('tk_enter')], [a, CC.t('tk_parent')]] };
         }
-        if (a.charAt(0) === '-' && a.length > 1) return { err: CC.t('m_nooptcmd', { c: 'enter', w: a, ex: 'enter Documents' }) };
+        if (a.charAt(0) === '-' && a.length > 1) return { err: CC.t('m_nf', { w: a }) };
         var abs2 = fs.resolve(a); r = fs.walk(abs2);
         if (r.err) return { err: pathErr(r, a) };
         if (r.node.type === 'file') return { err: CC.t('m_notdir', { w: a }) };
@@ -4396,7 +4396,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
         if (!args.length) return { err: CC.t('m_need_show') };
         if (args.length > 1) return { err: CC.t('m_extra', { c: 'read', what: CC.t('w_one'), ex: 'read report.txt' }) };
         a = args[0];
-        if (a.charAt(0) === '-' && a.length > 1) return { err: CC.t('m_nooptcmd', { c: 'read', w: a, ex: 'read report.txt' }) };
+        if (a.charAt(0) === '-' && a.length > 1) return { err: CC.t('m_nf', { w: a }) };
         var abs3 = fs.resolve(a); r = fs.walk(abs3);
         if (r.err) return { err: pathErr(r, a) };
         if (r.node.type === 'dir') return { err: CC.t('m_isdir_show', { w: a }) };
@@ -4412,7 +4412,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
       if (!args.length) return { err: CC.t('m_need_create') };
       if (args.length > 2) return { err: CC.t('m_extra', { c: 'create', what: CC.t('w_create'), ex: 'create file.txt 10' }) };
       a = args[0];
-      if (a.charAt(0) === '-' && a.length > 1) return { err: CC.t('m_nooptcmd', { c: 'create', w: a, ex: 'create plan.txt' }) };
+      if (a.charAt(0) === '-' && a.length > 1) return { err: CC.t('m_nf', { w: a }) };
       var n = 1;
       if (args.length === 2) {
         if (/^[0-9]+$/.test(args[1]) && +args[1] > 20) return { err: CC.t('m_count_big') };     /* too many (Moaz 2026-11-13) */
@@ -6183,7 +6183,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 .cc-cur .cc-txt .fx-copy:hover{transform:translateY(-1px);filter:brightness(1.06)}
 .cc-cur .cc-txt .fx-copy:active{transform:translateY(1px)}
 .cc-cur .cc-txt .fx-copy.ok{background:#2E9E5B;border-color:#2E9E5B;color:#fff}
-.cc-cur.typing .cc-txt .fx-copy{display:none} /* a command in a question's hint: a dark chip like the ones in the instructions, then the same copy button (Moaz 2026-12-08, every lab) */ .qhint .tok,.qhint code{display:inline-block;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.9em;font-weight:600;line-height:1.5;padding:1px 8px;margin:0 2px;border-radius:7px;background:var(--navy);color:var(--gold);border:0} .qhint .fx-copy{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin:0 3px;padding:1px 9px;border:1.5px solid #0E1F39;border-radius:99px;background:#FCAD0F;color:#0E1F39;font-family:"Montserrat Arabic",Tahoma,sans-serif;font-weight:800;font-size:.8em;line-height:1.7;cursor:pointer;direction:rtl;white-space:nowrap;transition:transform .12s,background .2s} .qhint .fx-copy svg{width:1.05em;height:1.05em;flex:none} .qhint .fx-copy:hover{transform:translateY(-1px);filter:brightness(1.06)} .qhint .fx-copy.ok{background:#2E9E5B;border-color:#2E9E5B;color:#fff}
+.cc-cur.typing .cc-txt .fx-cmd>[style*="hidden"]+.fx-copy{visibility:hidden}   /* while the step is written, the button appears together with its command */ /* a command in a question's hint: a dark chip like the ones in the instructions, then the same copy button (Moaz 2026-12-08, every lab) */ .qhint .tok,.qhint code{display:inline-block;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.9em;font-weight:600;line-height:1.5;padding:1px 8px;margin:0 2px;border-radius:7px;background:var(--navy);color:var(--gold);border:0} .qhint .fx-copy{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin:0 3px;padding:1px 9px;border:1.5px solid #0E1F39;border-radius:99px;background:#FCAD0F;color:#0E1F39;font-family:"Montserrat Arabic",Tahoma,sans-serif;font-weight:800;font-size:.8em;line-height:1.7;cursor:pointer;direction:rtl;white-space:nowrap;transition:transform .12s,background .2s} .qhint .fx-copy svg{width:1.05em;height:1.05em;flex:none} .qhint .fx-copy:hover{transform:translateY(-1px);filter:brightness(1.06)} .qhint .fx-copy.ok{background:#2E9E5B;border-color:#2E9E5B;color:#fff}
 /* Moaz 2026-11-30: the command chip and its copy button are one box: never split over two lines; the box moves to the next line whole */
 .cc-txt .fx-cmd{display:inline-block;max-width:100%}
 /* the cue on a dock icon (bounce, gold ring, box above it): used to send the student to the browser first */
@@ -6241,6 +6241,10 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 .cs-tb:hover:not(:disabled){background:rgba(252,173,15,.22);border-color:#FCAD0F;color:#fff}
 .cs-tb:disabled{opacity:.35;cursor:default}
 .cs-tb.nt{font-size:16px;line-height:18px}
+.cs-tabs .cs-tb.nt{align-self:center;margin:0 0 3px 4px;min-width:24px;height:22px;flex:none}
+/* the typing line sits close under the tab bar when it is the first line (Moaz 2026-12-09) */
+.cs-log{padding-top:2px!important}
+.cs-log>.cs-in:first-child{margin-top:0!important}
 .cs-tabs{display:flex;gap:2px;padding:4px 8px 0;background:#0B1528;direction:ltr;overflow-x:auto;flex:none}
 .cs-tabs[hidden]{display:none}
 .cs-tab{display:flex;align-items:center;gap:6px;max-width:180px;padding:4px 6px 4px 10px;border-radius:7px 7px 0 0;background:#132239;color:#9FB0C8;font:600 12px/1.4 ui-monospace,Consolas,monospace;cursor:pointer;white-space:nowrap}
@@ -6517,7 +6521,7 @@ body.cc-one-dev .laptop.cc-os.fx-term-full .lscreen .cs{left:1.4cqw!important}
     var want = next();
     /* a button whose command is no longer the next one goes away */
     [].forEach.call(document.querySelectorAll('.fx-copy:not([data-val])'), function (b) { if (b.closest('.qhint')) return; if (!want || b.getAttribute('data-cmd') !== want) drop(b); });   /* a hint's own button is not the step's: it must not be dropped and re-added every 300 ms (blinking, Moaz 2026-12-08) */
-    var cur = document.querySelector('.cc-cur'); if (!want || !cur || cur.classList.contains('typing')) return;
+    var cur = document.querySelector('.cc-cur'); if (!want || !cur) return;   /* the copy button is there while the step is still being written too (Moaz 2026-12-09) */
     [].forEach.call(cur.querySelectorAll('.cc-txt code, .cc-txt .tok'), function (c) {
       var t = c.textContent.trim(); if (norm(t) !== want) return;   /* any tool the lab names as its next command (addad, password generator, a future tool: Farhan's IDOR comment 11), not a fixed list */
       if (c.nextElementSibling && c.nextElementSibling.classList.contains('fx-copy')) return;
@@ -6563,7 +6567,7 @@ body.cc-one-dev .laptop.cc-os.fx-term-full .lscreen .cs{left:1.4cqw!important}
     var list = (window.CC && CC.copyVals) || [], want = {};
     list.forEach(function (x) { want[norm(x.v)] = x.label || 'نسخ'; });
     [].forEach.call(document.querySelectorAll('.fx-copy[data-val]'), function (b) { if (!want[b.getAttribute('data-val')] || !b.closest('.cc-cur')) drop(b); });
-    var cur = document.querySelector('.cc-cur'); if (!list.length || !cur || cur.classList.contains('typing')) return;
+    var cur = document.querySelector('.cc-cur'); if (!list.length || !cur) return;
     [].forEach.call(cur.querySelectorAll('.cc-txt code, .cc-txt .tok'), function (c) {
       var t = norm(c.textContent), lab = want[t]; if (!lab) return;
       if (c.nextElementSibling && c.nextElementSibling.classList.contains('fx-copy')) return;
