@@ -6803,7 +6803,7 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
    is only lifted while the mouse is on the icon. A click still opens the app for real, as before. */
 (function () {
   'use strict';
-  if (window.__farhanOS) return; window.__farhanOS = 1;
+  if (window.__farhanOS) return; window.__farhanOS = 1; return;   /* no hover preview: an app's window comes to the front only when its dock icon is CLICKED (Farhan 2026-12-04, asked again by Moaz 2026-12-08 for every lab) */
   var cur = null, btn = null;
   function winOf(b) {
     var l = document.getElementById('laptop'), id = b.getAttribute('data-app'); if (!l || !id) return null;
