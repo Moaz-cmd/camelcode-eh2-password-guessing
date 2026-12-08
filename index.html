@@ -3959,7 +3959,7 @@ L.progress(0, 0); L.enable(false); L.expl('');
       var again = false;
       while (true) {
         L.task(CC.t(taskKey, vars)); L.expl(''); again = false; L.value(''); L.enable(true);
-        if (self || taskKey === 't_cmd') L.ghost(ghost); else { L.ghost(null); if (taskKey === 't_test') L.ghostTarget = ghost; }   /* instructor-led: no faint typed hint, but the «نسخ الأمر» button still follows the command (Moaz 2026-12-08) */
+        L.ghost(ghost);   /* both commands (the first one and the prediction test) show the faint typing animation and the «نسخ الأمر» button, in both modes (Moaz 2026-12-08) */
         guideCmd();
         var cmd = st.early || await CC.waitFor('run'); st.early = null; if (!ok()) return null;
         if (CC.guide) CC.guide.hide();
