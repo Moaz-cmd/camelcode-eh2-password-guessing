@@ -4635,7 +4635,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   }
   var FOOT = '<footer class="ft"><div class="w cols"><div class="c1"><p>أجهزة وألعاب وملحقات لكل لاعب، مع خدمة مميزة وأسعار ممتازة.</p></div>' +
     '<div><h4>الصفحات</h4><a href="/home">الرئيسية</a><a href="/products">المنتجات</a><a href="/about">من نحن</a><a href="/contact">تواصل</a></div>' +
-    '<div><h4>معلومات المتجر</h4><span>' + I.pin + ' ' + SHOP.address + '</span><span>' + I.clock + ' من السبت إلى الخميس من 10 صباحاً إلى 10 مساءً، والجمعة من 2 ظهراً إلى 10 مساءً</span><span>' + I.card + ' الدفع ببطاقة أو عند الاستلام</span></div></div>' +
+    '<div><h4>معلومات المتجر</h4><span>' + I.pin + ' ' + SHOP.address + '</span><span>' + I.clock + ' من السبت إلى الخميس من 10 صباحاً إلى 10 مساءً، والجمعة من 2 ظهراً إلى 10 مساءً</span><span>' + I.card + ' الدفع ببطاقة أو عند الاستلام</span></div><div class="c4"><a class="logo" href="/home">' + logoImg + '</a></div></div>' +
     '</footer>';
   function page(active, body) { return head(active) + '<main>' + body + '</main>' + FOOT; }
   function crumb(t) { return ''; }     /* no breadcrumb bar on the website (Moaz 2026-11-13) */
@@ -4689,7 +4689,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     '.tb{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums}.tb th,.tb td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--sage2)}.tb tr:last-child td{border-bottom:0}.tb th{background:var(--navy);color:#fff;font-size:.95rem}.tb td:first-child{min-width:6em;font-weight:700}.tb td:nth-child(n+2),.tb th:nth-child(n+2){text-align:center}.tb td.pf{color:#3F6B12;font-weight:800}.tb tbody tr:nth-child(even){background:var(--cream)}',
     '.rem{margin:16px 0 0;padding:12px 18px;background:#fff;border:1.5px solid var(--line);border-radius:14px;color:var(--mut)}.rem b{color:var(--navy)}.rem ul{margin:6px 0 0;padding-inline-start:20px}',
     /* footer: navy, the logo on a white plate (brand guideline) */
-    '.ft{background:var(--navy);margin-top:34px;color:#D7E0EE;border-top:4px solid var(--gold)}.ft .cols{display:grid;grid-template-columns:1.5fr 1fr 1.4fr;gap:30px;align-items:start;padding-top:28px;padding-bottom:16px}.ft .cols>div{display:flex;flex-direction:column;gap:7px;font-size:.93rem}',
+    '.ft{background:var(--navy);margin-top:34px;color:#D7E0EE;border-top:4px solid var(--gold)}.ft .cols{display:grid;grid-template-columns:1.5fr 1fr 1.4fr auto;gap:30px;align-items:start;padding-top:28px;padding-bottom:16px}.ft .cols>div{display:flex;flex-direction:column;gap:7px;font-size:.93rem}',
     '.ft .logo{background:#fff;border-radius:12px;padding:8px 12px;align-self:flex-start}.ft .logo img{height:40px}.ft h4{margin:0 0 4px;color:var(--gold);font-size:1.05rem}.ft a,.ft span{color:#D7E0EE}.ft a:hover{color:#fff;text-decoration:underline}.ft span{display:flex;align-items:center;gap:8px}.ft span .ic{color:var(--gold)}.ft p{margin:4px 0 0}.ft .sub{border-top:1px solid rgba(255,255,255,.15);padding-top:12px;padding-bottom:16px;font-size:.88rem}',
     /* pictures */
     '.pic{border-radius:var(--r);overflow:hidden;border:1.5px solid var(--line);background:#fff;display:flex}.scene{display:block;width:100%;height:100%}.story{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}.story .txt{max-width:none}.story .pic{aspect-ratio:400/260}',
@@ -5713,8 +5713,9 @@ window.CC_MISSION = {"stages":[{"label":"جمع المعلومات","keys":["t_s
     txt = txt || '';
     if (!txt || txt === lastTxt) return;
     lastTxt = txt; dropBubble();                    /* a new step: an old comment must not linger */
-    /* the browser is minimised: its icon glows for a website step and not for a terminal step, decided again at every new step (Farhan's IDOR comment 10) */
-    try { var lw = lapEl(), wi = lw && lw.classList.contains('cc-web-shut') ? webIc(lw) : null; if (wi && !PLAIN) wi.classList.toggle('cue', txt.indexOf(TERM) === -1); } catch (e) { }
+    /* the browser is minimised: its icon glows for a website step and not for a terminal step, decided again at every new step (Farhan's IDOR comment 10).
+       But never before the lab's openBrowserAt step (Farhan 2026-12-04): a lab that opens the terminal first (the password generator) must not light the browser during its terminal/generator steps. */
+    try { var lw = lapEl(), wi = lw && lw.classList.contains('cc-web-shut') ? webIc(lw) : null; if (wi && !PLAIN) wi.classList.toggle('cue', txt.indexOf(TERM) === -1 && (!M || !M.openBrowserAt || OS.webDue)); } catch (e) { }
     /* the step that was current moves down into the list of earlier steps */
     if (steps.length) {
       var pi = steps.length - 1, li = document.createElement('li');
@@ -7083,7 +7084,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 
 /* Moaz 2026-11-20, every lab: a question's hint is justified, so its lines end evenly on both sides (the big bold keywords made a ragged edge),
    and «pretty» wrapping avoids a lonely last word. The last line stays on the right. */
-.qhint{text-align:justify;text-wrap:pretty} /* a hint with a command in it (the unbreakable `guess password 4` chip) is not justified: the chip dropped to its own line and stretched the line above it into wide gaps (Moaz 2026-12-08, every lab) */ .qhint:has(.tok,code){text-align:start} /* the terminal's scroll bar is dark and thin like the rest of the screen, not the white page one (Moaz 2026-12-08, every lab) */ .cs-log{scrollbar-width:thin;scrollbar-color:#2c4670 #050a14} .cs-log::-webkit-scrollbar{width:8px}.cs-log::-webkit-scrollbar-track{background:#050a14}.cs-log::-webkit-scrollbar-thumb{background:#2c4670;border-radius:4px} /* the prompt («Desktop:») shares the typing line's top padding and line height, so its letters sit on the same baseline as the typed command and its faint hint, whatever height the hint box has (Moaz 2026-12-08, every lab) */ .cs .cs-in:has(>.inwrap)>.prompt{align-self:flex-start;padding-top:4px;line-height:calc(var(--t) * 1.45)} /* the page appears all at once: hidden while its parts take their places, then one soft fade-in (the script adds cc-shown when nothing moves any more; if it never does, the page shows by itself after 3 s) (Moaz 2026-12-08, every lab) */ @keyframes ccbootin{from{opacity:0}to{opacity:1}} @keyframes ccbootfail{to{opacity:1}} body:not(.cc-shown){opacity:0;animation:ccbootfail .2s linear 3s forwards} body.cc-shown{animation:ccbootin .3s ease-out}body:not(.cc-shown) .gd-ring,body:not(.cc-shown) .gd-ptr,body:not(.cc-shown) .gd-rip,body:not(.cc-shown) .gd-lab{opacity:0!important} /* the instruction card, the robot and the top bar are on screen at once and the card starts writing; the lab (devices, questions drawer, footer line) fades in about a second later, when it has stopped moving (Moaz 2026-12-08) */ /* the devices take their 26px lift at once on load: no slide while the page appears (Moaz 2026-12-08, every lab) */ body:not(.cc-live) #stage .dev{transition:none!important} /* a lab with the laptop beside a phone has a smaller laptop and dock: the «ابدأ هنا» label above an app icon is drawn smaller there, so it is not bigger than the icon it points at (Moaz 2026-12-08, every lab) */ body:not(.cc-one-dev):not(.cc-web) .laptop.cc-os .cc-app.cue .cc-tip{zoom:.78}
+.qhint{text-align:justify;text-wrap:pretty} /* a hint with a command in it (the unbreakable `guess password 4` chip) is not justified: the chip dropped to its own line and stretched the line above it into wide gaps (Moaz 2026-12-08, every lab) */ .qhint:has(.tok,code){text-align:start} /* the terminal's scroll bar is dark and thin like the rest of the screen, not the white page one (Moaz 2026-12-08, every lab) */ .cs-log{scrollbar-width:thin;scrollbar-color:#2c4670 #050a14} .cs-log::-webkit-scrollbar{width:8px}.cs-log::-webkit-scrollbar-track{background:#050a14}.cs-log::-webkit-scrollbar-thumb{background:#2c4670;border-radius:4px} /* the prompt («Desktop:») shares the typing line's top padding and line height, so its letters sit on the same baseline as the typed command and its faint hint, whatever height the hint box has (Moaz 2026-12-08, every lab) */ .cs .cs-in:has(>.inwrap)>.prompt{align-self:flex-start;padding-top:4px;line-height:calc(var(--t) * 1.45)} /* the page appears all at once: hidden while its parts take their places, then one soft fade-in (the script adds cc-shown when nothing moves any more; if it never does, the page shows by itself after 3 s) (Moaz 2026-12-08, every lab) */ @keyframes ccbootin{from{opacity:0}to{opacity:1}} @keyframes ccbootfail{to{opacity:1}} body:not(.cc-shown){opacity:0;animation:ccbootfail .2s linear 3s forwards} body.cc-shown{animation:ccbootin .3s ease-out} /* the instruction card, the robot and the top bar are on screen at once and the card starts writing; the lab (devices, questions drawer, footer line) fades in about a second later, when it has stopped moving (Moaz 2026-12-08) */ /* the devices take their 26px lift at once on load: no slide while the page appears (Moaz 2026-12-08, every lab) */ body:not(.cc-live) #stage .dev{transition:none!important} /* a lab with the laptop beside a phone has a smaller laptop and dock: the «ابدأ هنا» label above an app icon is drawn smaller there, so it is not bigger than the icon it points at (Moaz 2026-12-08, every lab) */ body:not(.cc-one-dev):not(.cc-web) .laptop.cc-os .cc-app.cue .cc-tip{zoom:.78}
 
 /* Moaz 2026-11-20, every lab: an error message in the terminal always has the terminal's own font and font size
    (it used to switch to the Arabic UI font, and the code chips inside it were smaller). */
@@ -7173,14 +7174,31 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
 .br-view .fx-urltip code{font-family:ui-monospace,Consolas,monospace;background:#0E1F39;color:#FFD36B;padding:0 7px;border-radius:5px;direction:ltr;unicode-bidi:isolate;font-size:15px}
 @keyframes fx-urltipbob{50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.br-view .fx-urltip{animation:none}}
+
+/* Moaz 2026-12-08 (EH1 lab 3): the road map of the four steps at the top of the instruction panel, with «أنت هنا» on the current one. */
+.cc-road{margin:0 0 10px;padding:10px 8px 8px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.cc-road-t{font-weight:800;font-size:12.5px;color:#ffd36b;text-align:center;margin:0 0 8px}
+.cc-road .cr-l{margin:0;padding:0;display:flex;direction:rtl}
+.cc-road .cr{flex:1 1 0;min-width:0;position:relative;text-align:center;font-size:10.5px;line-height:1.3;font-weight:700;color:#9fb0cf}
+.cc-road .cr i{position:relative;z-index:1;display:grid;place-items:center;width:26px;height:26px;margin:0 auto 4px;border-radius:50%;font-style:normal;font-size:13px;font-weight:800;background:#16305a;border:2px solid #34508a;color:#9fb0cf}
+.cc-road .cr::before{content:"";position:absolute;top:12px;inset-inline:-50% 50%;height:3px;background:#34508a}
+.cc-road .cr:first-child::before{display:none}
+.cc-road .cr.done i{background:#16A34A;border-color:#16A34A;color:#fff}
+.cc-road .cr.done{color:#d6e2f7}
+.cc-road .cr.done::before,.cc-road .cr.now::before{background:#16A34A}
+.cc-road .cr.now i{background:#FCAD0F;border-color:#FCAD0F;color:#0E1F39;box-shadow:0 0 0 4px rgba(252,173,15,.3)}
+.cc-road .cr.now{color:#fff}
+.cc-road .cr em{display:block;margin-top:3px;padding:1px 0;border-radius:99px;font-style:normal;font-size:10px;font-weight:800;background:#FCAD0F;color:#0E1F39}
+.cc-road em[hidden]{display:none}
+.cc-road .cr-l{flex-wrap:nowrap!important;width:100%}
 </style>
 <script id="cc-touches-js">
-/* Farhan's shared add-on for every lab (see os.css): hovering an open app's icon in the dock shows that app's
-   window; moving the mouse away returns to the app that was in front. Nothing in the lab changes: the window
-   is only lifted while the mouse is on the icon. A click still opens the app for real, as before. */
+/* Farhan's shared add-on for every lab (see os.css). Hover-peek was removed 2026-12-04: an app's window comes to the
+   front only when its dock icon is CLICKED, never on hover — so the screen never changes under a passing cursor. */
 (function () {
   'use strict';
-  if (window.__farhanOS) return; window.__farhanOS = 1; return;   /* no hover preview: an app's window comes to the front only when its dock icon is CLICKED (Farhan 2026-12-04, asked again by Moaz 2026-12-08 for every lab) */
+  if (window.__farhanOS) return; window.__farhanOS = 1;
+  return;   /* Farhan 2026-12-04: app windows no longer peek on hover — an app comes to the front only on a real click (realistic desktop). */
   var cur = null, btn = null;
   function winOf(b) {
     var l = document.getElementById('laptop'), id = b.getAttribute('data-app'); if (!l || !id) return null;
@@ -7385,6 +7403,7 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
   'use strict';
   if (window.__farhanCopy) return; window.__farhanCopy = 1;
   var CMDS = { guess: 1, display: 1, enter: 1, read: 1, back: 1, create: 1, open: 1, barq: 1, kashif: 1, sinnara: 1, clear: 1, help: 1, password: 1 };   /* sinnara: EH2 lab 5; password: «password generator», EH2 lab 3 (2026-11-24) */
+  var CMDLABEL = 'نسخ الأمر لشاشة الأوامر';   /* Farhan 2026-12-04: the same words as the fxui.js button in every lab: it drops the command into the command screen */
   var IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
   var OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
   function copy(txt) {
@@ -7407,12 +7426,12 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
     [].forEach.call(cur.querySelectorAll('.cc-txt code, .cc-txt .tok'), function (c) {
       var t = c.textContent.trim(); if (norm(t) !== want) return;   /* any tool the lab names as its next command (addad, password generator, a future tool: Farhan's IDOR comment 11), not a fixed list */
       if (c.nextElementSibling && c.nextElementSibling.classList.contains('fx-copy')) return;
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'fx-copy'; b.setAttribute('data-cmd', norm(t)); b.innerHTML = IC + '<span>نسخ الأمر</span>';
-      b.setAttribute('aria-label', 'انسخ الأمر ' + t); b.title = 'انسخ الأمر';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'fx-copy'; b.setAttribute('data-cmd', norm(t)); b.innerHTML = IC + '<span>' + CMDLABEL + '</span>';
+      b.setAttribute('aria-label', CMDLABEL + ' ' + t); b.title = CMDLABEL;
       b.addEventListener('click', function (e) {
         e.stopPropagation(); e.preventDefault(); copy(t);
         b.classList.add('ok'); b.innerHTML = OK + '<span>تم النسخ</span>';
-        setTimeout(function () { b.classList.remove('ok'); b.innerHTML = IC + '<span>نسخ الأمر</span>'; }, 1500);
+        setTimeout(function () { b.classList.remove('ok'); b.innerHTML = IC + '<span>' + CMDLABEL + '</span>'; }, 1500);
         var i = document.querySelector('#laptop #cmd'); if (i && !i.disabled) i.focus();     /* ready to paste */
       });
       put(c, b);
@@ -7451,7 +7470,7 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
     [].forEach.call(document.querySelectorAll('.fx-copy[data-val]'), function (b) { if (!want[b.getAttribute('data-val')] || !b.closest('.cc-cur')) drop(b); });
     var cur = document.querySelector('.cc-cur'); if (!list.length || !cur) return;
     [].forEach.call(cur.querySelectorAll('.cc-txt code, .cc-txt .tok'), function (c) {
-      var t = norm(c.textContent), lab = want[t]; if (!lab) return;
+      var t = norm(c.textContent), lab = want[t]; if (!lab) return; if (lab === 'نسخ الأمر') lab = CMDLABEL;   /* same spelled-out label as the command copy */
       if (c.nextElementSibling && c.nextElementSibling.classList.contains('fx-copy')) return;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'fx-copy'; b.setAttribute('data-val', t); b.innerHTML = IC + '<span></span>';
       b.lastChild.textContent = lab; b.title = lab; b.setAttribute('aria-label', lab + ' ' + t);
@@ -7759,6 +7778,32 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
       try { CC.guide.hide(); } catch (e) { }
     }
   }, 120);
+})();
+
+/* Moaz 2026-12-08 (EH1 lab 3): the road map of the four steps, top of the instruction panel (CSS: roadmap.css).
+   It follows the panel's own step counter («الخطوة N من 4»), so it never disagrees with the step the student is on. */
+(function () {
+  'use strict';
+  var LABELS = ['جمع المعلومات', 'البحث عن الثغرات', 'استغلال الثغرات', 'الوصول إلى الهدف'];
+  var feed, road, last = '';
+  function build() {
+    feed = document.querySelector('.cc-feed'); if (!feed || feed.querySelector('.cc-road')) return !!feed;
+    road = document.createElement('div'); road.className = 'cc-road'; road.setAttribute('aria-label', 'خريطة الخطوات الأربع');
+    road.innerHTML = '<div class="cc-road-t">خريطة الاختراق</div><div class="cr-l">' + LABELS.map(function (l, i) { return '<div class="cr"><i>' + (i + 1) + '</i>' + l + '<em hidden>أنت هنا</em></div>'; }).join('') + '</div>';
+    feed.insertBefore(road, feed.firstChild); return true;
+  }
+  function tick() {
+    if (!build()) return;
+    var n = feed.querySelector('.cc-feed-n'), t = n ? n.textContent : '', m = /الخطوة\s*(\d+)\s*من/.exec(t);
+    var s = m ? +m[1] - 1 : (n && n.textContent.trim() && !m ? 4 : -1);        /* the finished text («أكملت جميع المهام») = every step done */
+    if (String(s) === last) return; last = String(s);
+    [].forEach.call(road.querySelectorAll('.cr'), function (li, i) {
+      li.className = 'cr' + (i < s ? ' done' : i === s ? ' now' : '');
+      li.querySelector('em').hidden = i !== s;
+      li.querySelector('i').textContent = i < s ? '✓' : i + 1;
+    });
+  }
+  setInterval(tick, 200); tick();
 })();
 </script>
 <!--/cc-touches-->
