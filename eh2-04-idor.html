@@ -4672,6 +4672,8 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     var hide = !e || (gCfg.doneEl && gCfg.doneEl === e) || !e.isConnected || !e.getClientRects().length || document.querySelector('.overlay') || (gCfg.until && gCfg.until());
     /* a target on the website while the laptop's browser is closed (Moaz 2026-11-13): nothing floats on the empty desktop; the guide shows again once it opens */
     if (!hide) { var shutBr = document.querySelector('#laptop.cc-web-shut .cc-brw'); if (shutBr) { var sb = shutBr.getBoundingClientRect(), tr = e.getBoundingClientRect(), cx = tr.left + tr.width / 2, cy = tr.top + tr.height / 2; if (cx >= sb.left && cx <= sb.right && cy >= sb.top && cy <= sb.bottom) hide = true; } }
+    /* a target on the website that has scrolled out of the site's window (Moaz 2026-12-08, every lab): its ring would float over the browser's address bar or the desktop, so it hides until the target is back in view */
+    if (!hide && e.ccSite) { var fr0 = document.querySelector('.br-f'); if (fr0) { var fb0 = fr0.getBoundingClientRect(), tb0 = e.getBoundingClientRect(), cy0 = tb0.top + tb0.height / 2, cx0 = tb0.left + tb0.width / 2; if (cy0 < fb0.top + 2 || cy0 > fb0.bottom - 2 || cx0 < fb0.left || cx0 > fb0.right) hide = true; } }
     /* a target inside the questions panel while the panel is closed (Moaz 2026-11-13): everything that belongs to the panel goes with it */
     if (!hide && document.body.classList.contains('cc-has-feed') && !document.body.classList.contains('cc-q-open') && e.closest && e.closest('#qpanel')) hide = true;
     /* a target scrolled out of sight inside a box (the typing line pushed below a long command's output): its ring would float over whatever is under the box, like the keyboard (Moaz 2026-12-08, every lab) */
@@ -5995,6 +5997,7 @@ window.CC_MISSION = {"stages":[{"label":"تسجيل الدخول والحساب"
         if (!sg.isConnected) return;
         var r = null; try { r = opts.at(); } catch (e) { r = null; }
         var s0 = st.getBoundingClientRect(), kk = st.clientWidth / Math.max(1, s0.width);
+        var fr1 = $('.br-f'); if (r && r.width && fr1) { var fb1 = fr1.getBoundingClientRect(), cy1 = r.top + (r.height || 0) / 2; if (cy1 < fb1.top + 2 || cy1 > fb1.bottom - 2) r = null; }   /* the sign's target scrolled out of the site's window: the sign hides too (Moaz 2026-12-08, every lab) */
         if (r && r.width) {
           sg.style.visibility = '';
           var x = Math.round((r.left - s0.left) * kk + (r.width * kk - sg.offsetWidth) / 2), maxX = st.clientWidth - sg.offsetWidth - 8;
