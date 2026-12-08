@@ -6161,7 +6161,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
         var t = m.target;
         if (t.nodeType === 1 && t.classList.contains('qfb')) {
           if (t.classList.contains('ok')) play('correct');
-          else if (t.classList.contains('no') && t.textContent) play('try');
+          else if (t.classList.contains('no') && t.textContent && !t.classList.contains('out')) play('try');   /* not when the wrong-answer card fades out (Moaz 2026-12-08) */
         }
       });
     }).observe(qp, { attributes: true, attributeFilter: ['class'], subtree: true });
@@ -7207,7 +7207,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
 
 /* the phone gets a little brighter while the mouse is over it */
 .phone{transition:filter .2s ease}
-.phone:hover{filter:brightness(1.12) saturate(1.05)}
+.phone:hover{filter:brightness(1.12) saturate(1.05)} .phone:has(.pscreen.lightapp):hover{filter:none} /* an open app (messages, notes...) keeps its true colours: the brightening turned the grey chat background white and hid the white bubbles (Moaz 2026-12-08) */
 
 /* no CamelCode icon in the corner of the laptop's top bar (the name «كاملكود» stays) */
 .cc-mb-logo{display:none!important}
