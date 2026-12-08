@@ -1898,7 +1898,7 @@ body{background:#e5ece7!important}
 /* lift the devices/cable so they don't meet the footer */
 /* emphasize **bold** in the step bubble so «جرّب حظك:» stands out (by weight, not colour) */
 /* no orange words in the instruction panel (Moaz 2026-11-11): the ordinal and the bold words stay bold, in the text's own colour */
-.cc-feed strong,.cc-feed b,.cc-feed .cc-ord,.cc-feed .cc-kw{color:inherit!important;font-weight:900}
+.cc-feed strong,.cc-feed b,.cc-feed .cc-ord,.cc-feed .cc-kw{color:inherit!important;font-weight:800}
 /* شرح مختصر: keep the explanation inside the navy panel, ~80% of its height */
 /* أسئلة التحدي handle centered vertically in its section */
 body .cc-qhandle{top:50%;transform:translateY(-50%)}
@@ -5551,13 +5551,14 @@ window.CC_MISSION = {"stages":[{"label":"تحديد الهدف","keys":["t_team"
 
   /* the guided opening steps start with an ordinal word: «أولاً جرّب حظك: ...» (Moaz 2026-11-09). Not every step: only the steps the lab lists
      (lab-settings "mission.ordinals"), numbered in the order they appear; exploring, quiz and finish steps have none. */
+  /* Moaz 2026-12-08, every lab: bold only the real keywords, in a smart way. A label that ends with a colon keeps its bold and is not counted; a bold phrase of more than 3 words is a clause, not a keyword, so it is not bold; at most 2 keywords are bold in a sentence (the first two). Decided from the text alone and from its start, so typing letter by letter never changes an earlier word. */ function smartBold(text) { var n = 0, out = '', last = 0, re = /\*\*([^*]+)\*\*/g, m; while ((m = re.exec(text))) { var between = text.slice(last, m.index); out += between; if (/[.!\u061F?\n]/.test(between)) n = 0; last = re.lastIndex; var t = m[1].trim(); if (/[:：]$/.test(t)) out += m[0]; else if (t.split(/\s+/).length <= 3 && ++n <= 2) out += m[0]; else out += m[1]; } return out + text.slice(last); }
   /* important keywords in an instruction are bold (Moaz 2026-11-09): write **word** in the lab text; CC.rich shows it as <strong class="cc-kw"> */
   if (CC.rich && !CC.rich.kw) {
     var rich0 = CC.rich;
     /* **word** = bold keyword; [[term]] = the terminal's dock icon, [[app_phone]] = the phone app with that label (Moaz 2026-11-09) */
     CC.rich = function (node, text) {
       text = String(text);
-      if (text.indexOf('**') === -1 && text.indexOf('[[') === -1) return rich0.call(this, node, text);
+      text = smartBold(text); if (text.indexOf('**') === -1 && text.indexOf('[[') === -1) return rich0.call(this, node, text);
       node.innerHTML = '';
       text.split(/(\*\*[^*]+\*\*|\[\[\w+\]\])/).forEach(function (part) {
         if (!part) return;
@@ -6592,7 +6593,7 @@ window.CC_MISSION = {"stages":[{"label":"تحديد الهدف","keys":["t_team"
     list.forEach(function (t) {
       var par = t.parentNode; if (!par || par.tagName === 'CODE' || par.tagName === 'SCRIPT' || par.tagName === 'STYLE') return;
       var frag = document.createDocumentFragment();
-      t.nodeValue.split(re).forEach(function (part) {
+      smartBold(t.nodeValue).split(re).forEach(function (part) {
         if (!part) return;
         var m = /^\*\*([^*]+)\*\*$/.exec(part);
         if (m) { var b = document.createElement('strong'); b.className = 'cc-kw'; b.textContent = m[1]; frag.appendChild(b); }
@@ -7309,11 +7310,11 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
   function settle() {
     var row = lastCmd; if (!row || !row.isConnected) return;
     var log = row.closest('.cs-log'); if (!log) return;
-    if (Date.now() - t0 > 6500) return;                                    /* a long-running tool: the lab follows its output itself */
+    /* no time limit (Moaz 2026-12-08, every lab): whenever the output stops, the screen goes to its end, also after a long command */                                    /* a long-running tool: the lab follows its output itself */
     for (var n = row.nextElementSibling; n; n = n.nextElementSibling) if (n.classList.contains('errmsg')) return;   /* an error is already shown from its start */
     var lr = log.getBoundingClientRect(), k = log.clientHeight / Math.max(1, lr.height), top = log.scrollTop + (row.getBoundingClientRect().top - lr.top) * k;
-    if (log.scrollHeight - top <= log.clientHeight + 4) { log.scrollTop = log.scrollHeight; return; }   /* it all fits: the newest command and its result are brought into view, also when the student had scrolled up */
-    log.scrollTop = Math.max(0, top - 3); hint(log, true);
+    log.scrollTop = log.scrollHeight; hint(log, false); return;   /* once the terminal has finished and shown its output it scrolls to the end by itself, a long result too (Moaz 2026-12-08, every lab; replaces Farhan's «show from the start») */   /* it all fits: the newest command and its result are brought into view, also when the student had scrolled up */
+    /* (the old «scroll down for the rest» pill is no longer needed) */
   }
   new MutationObserver(function (ms) {
     var touched = false;
@@ -7402,7 +7403,7 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
   setInterval(function () {
     var want = next();
     /* a button whose command is no longer the next one goes away */
-    [].forEach.call(document.querySelectorAll('.fx-copy:not([data-val])'), function (b) { if (!want || b.getAttribute('data-cmd') !== want) drop(b); });
+    [].forEach.call(document.querySelectorAll('.fx-copy:not([data-val])'), function (b) { if (b.closest('.qhint')) return; if (!want || b.getAttribute('data-cmd') !== want) drop(b); });   /* a hint's own button is not the step's: it must not be dropped and re-added every 300 ms (blinking, Moaz 2026-12-08) */
     var cur = document.querySelector('.cc-cur'); if (!want || !cur || cur.classList.contains('typing')) return;
     [].forEach.call(cur.querySelectorAll('.cc-txt code, .cc-txt .tok'), function (c) {
       var t = c.textContent.trim(); if (norm(t) !== want) return;   /* any tool the lab names as its next command (addad, password generator, a future tool: Farhan's IDOR comment 11), not a fixed list */

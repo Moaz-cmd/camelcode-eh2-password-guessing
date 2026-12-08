@@ -1863,7 +1863,7 @@ body{background:#e5ece7!important}
 /* lift the devices/cable so they don't meet the footer */
 /* emphasize **bold** in the step bubble so «جرّب حظك:» stands out (by weight, not colour) */
 /* no orange words in the instruction panel (Moaz 2026-11-11): the ordinal and the bold words stay bold, in the text's own colour */
-.cc-feed strong,.cc-feed b,.cc-feed .cc-ord,.cc-feed .cc-kw{color:inherit!important;font-weight:900}
+.cc-feed strong,.cc-feed b,.cc-feed .cc-ord,.cc-feed .cc-kw{color:inherit!important;font-weight:800}
 /* شرح مختصر: keep the explanation inside the navy panel, ~80% of its height */
 /* أسئلة التحدي handle centered vertically in its section */
 body .cc-qhandle{top:50%;transform:translateY(-50%)}
@@ -3632,7 +3632,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     q_h: 'أسئلة التحدي', q_prog: '{n} من {t}', q_ph: 'اكتب إجابتك هنا', q_send: 'تحقق', q_hint: 'تلميح',
     q_ok: 'إجابة رائعة! أحسنت', q_no: 'إجابة غير صحيحة، حاول مرة أخرى',
     q_empty: 'اكتب إجابتك أولاً، ثم اضغط «تحقق»',
-    q1h0: 'اكتب أمر تخمين كلمة السر في [[term]] **شاشة الأوامر** على الحاسوب، وانظر إلى نتيجة **كلمة السر الصحيحة**.',
+    q1h0: 'انظر إلى [[term]] **نتيجة شاشة الأوامر** على حاسوب الهاكر بعد كتابة الأمر `guess password 4`.',
     q1: 'ما كلمة السر التي تفتح الهاتف؟', q1h: 'انظر إلى [[term]] **نتيجة شاشة الأوامر** على حاسوب الهاكر بعد كتابة الأمر `guess password 4`.',
     q2: 'من آخر شخص اتصل به صاحب الهاتف؟', q2h: 'افتح تطبيق «**الاتصالات**» [[app_phone]] في الهاتف، وابحث عن آخر اتصال.',
     q3: 'مع من لعب صاحب الهاتف كرة القدم الأسبوع الماضي؟', q3h: 'افتح تطبيق «**المحادثات**» [[app_chats]] واقرأ المحادثة التي يتكلم فيها صاحب الهاتف عن كرة القدم.',
@@ -3660,7 +3660,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     cele_i: 'أهم ما تعلمته في هذا الدرس:',
     cele_1: 'الحاسوب يجرّب كلمات السر واحدة تلو الأخرى بسرعة كبيرة حتى يجد الصحيحة، وهذا **أسرع بكثير** من تجربتها بأيدينا.',
     cele_2: 'تعلّمت **أوامر اختراق كلمات السر**! `guess password 4` يخمّن كلمة سر مكونة من 4 أرقام، و`guess password 6 Aa0` يخمّن كلمة سر من 6 خانات فيها أرقام وأحرف صغيرة وكبيرة.',
-    cele_3: 'كلما زادت **خانات** كلمة السر وتنوّعت (أرقام وأحرف)، صار تخمينها أصعب واحتاج الحاسوب **وقتاً أطول بكثير**. هذا سرّ **كلمة السر القوية** التي يجب أن نستخدمها.',
+    cele_3: 'كلما زادت خانات كلمة السر وتنوّعت (أرقام وأحرف)، صار تخمينها أصعب واحتاج الحاسوب **وقتاً أطول بكثير**. هذا سرّ **كلمة السر القوية** التي يجب أن نستخدمها.',
     cele_b: 'متابعة',
     /* notes app: first line is the title (all fictional) */
     n1: 'واجب أكاديمية كاملكود\nبرمجة الروبوت ليرسم مربعاً على الأرض',
@@ -3670,12 +3670,12 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     tt_h: 'اختبار القوة!',
     tt_p: 'هيا نرى مدى قوة كلمة السر التي اخترتها! سننتقل إلى شاشة الأوامر لنعرف كم من الوقت يحتاج الحاسوب لتخمينها.',
     /* task lines */
-    t_manual: '**جرّب حظك:** حاول أن تخمّن **كلمة سر** الهاتف بتجربة **ثلاث** كلمات سر مختلفة.',
+    t_manual: '**جرّب حظك:** حاول أن تخمّن كلمة سر الهاتف بتجربة **ثلاث** كلمات سر مختلفة.',
     c_start: 'حاول أن تخمن كلمة السر',
-    t_cmd: 'اكتب الأمر `guess password 4` في **شاشة الأوامر** [[term]] ليبدأ الحاسوب في تخمين **كلمة السر الصحيحة**',
-    t_enter: 'وجد الحاسوب **كلمة السر الصحيحة**! اكتبها على **الهاتف** لتفتحه.',
-    t_browse: 'تم **اختراق** الهاتف! **استكشف الهاتف** وأجب عن **أسئلة التحدي**.',
-    t_done: 'مهمة رائعة! اكتشفت مدى **أمان الهاتف**، وعرفت كيف تجعل **كلمة السر أقوى**. أجب عن **السؤال الأخير** لتنهي الدرس.',
+    t_cmd: 'اكتب الأمر `guess password 4` في **شاشة الأوامر** [[term]] ليبدأ الحاسوب في تخمين كلمة السر الصحيحة',
+    t_enter: 'وجد الحاسوب كلمة السر الصحيحة! اكتبها على **الهاتف** لتفتحه.',
+    t_browse: 'تم اختراق الهاتف! **استكشف الهاتف** وأجب عن **أسئلة التحدي**.',
+    t_done: 'مهمة رائعة! عرفت **كلمة السر الأصعب**. أجب عن **السؤال الأخير** لتنهي الدرس.',
     e_idle: 'اكتب الأمر كما هو، ثم اضغط Enter.',
     e_run: 'الحاسوب يجرّب كلمات السر على الهاتف واحدة تلو الأخرى.',
     e_found: 'اكتب على الهاتف كلمة السر التي وجدها الحاسوب لتفتحه.',
@@ -3729,11 +3729,11 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     w3: 'هنا تكتب الأمر للحاسوب في شاشة الأوامر، ثم تضغط Enter لينفذه. اقرأ التلميح ليساعدك في كتابة الأوامر.',
     w5: 'هذا شريط التقدّم: يبيّن كم كلمة سر جرّبها الحاسوب على الهاتف، وكم بقي حتى ينتهي.', w6: 'زر «؟» يعرّفك على أجزاء الدرس وطريقة استخدامها.',
     /* instructor reference panel (condensed from the popups) */
-    r1_h: 'السيناريو', r1: 'أنت الآن هاكر، وأمامك هاتف تريد اختراقه عن طريق **تخمين كلمة السر** الخاصة به. سيتم ربط هاتف الضحية بحاسوب الهاكر باستخدام سلكٍ ليتحكم الحاسوب بالهاتف، ومهمّتك الآن هي إعطاء أمرٍ للحاسوب لتخمين **كلمة السر** وتجربة جميع احتمالات كلمة السر بشكلٍ تلقائيّ وسريع حتى يجد **كلمة السر الصحيحة**.',
-    r2_h: 'الأمر `guess password 4`', r2: '- `guess` تعني «**خمّن**».\n- `password` هي **كلمة السر**.\n- `4` هو **عدد خانات كلمة السر**، مثلاً `3367` عبارة عن أربع خانات.',
+    r1_h: 'السيناريو', r1: 'أنت الآن هاكر، وأمامك هاتف تريد اختراقه عن طريق **تخمين كلمة السر** الخاصة به. سيتم ربط هاتف الضحية بحاسوب الهاكر باستخدام سلكٍ ليتحكم الحاسوب بالهاتف، ومهمّتك الآن هي إعطاء أمرٍ للحاسوب لتخمين كلمة السر وتجربة جميع احتمالات كلمة السر بشكلٍ تلقائيّ وسريع حتى يجد **كلمة السر الصحيحة**.',
+    r2_h: 'الأمر `guess password 4`', r2: '- `guess` تعني «**خمّن**».\n- `password` هي كلمة السر.\n- `4` هو **عدد خانات** كلمة السر، مثلاً `3367` عبارة عن أربع خانات.',
     r3_h: 'النتيجة المتوقعة', r3: 'يتم تجربة جميع كلمات السر الممكنة بدءاً من `0000`، `0001`، `0002` وحتى `9999`، ويتوقف الحاسوب عند **أول كلمة سر صحيحة**.',
-    r4_h: 'الأمر `guess password 6 Aa0`', r4: 'يُستخدم لتخمين كلمة سر **أطول وأكثر تنوعاً** (أرقام وأحرف).\n\n- `guess password` تعني **تخمين كلمة السر**.\n- `6` تعني أن **كلمة السر** مكونة من 6 خانات.\n- `0` تعني أن كلمة السر من الممكن أن تحتوي على أرقام.\n- `a` تعني أنها من الممكن أن تحتوي على أحرف صغيرة.\n- `A` تعني أنها من الممكن أن تحتوي على أحرف كبيرة.\n\nكلما زاد عدد الخانات وتنوعت مكونات كلمة السر من أرقام وأحرف ورموز زاد عدد الاحتمالات وأصبح من الصعب تخمينها.',
-    r5_h: 'كيف تحمي نفسك؟', r5: 'اختر **كلمة سر طويلة متنوعة** تتكون من **أحرف صغيرة وكبيرة وأرقام ورموز**، مثل: `A4s&w2mJ`',
+    r4_h: 'الأمر `guess password 6 Aa0`', r4: 'يُستخدم لتخمين كلمة سر **أطول وأكثر تنوعاً** (أرقام وأحرف).\n\n- `guess password` تعني تخمين كلمة السر.\n- `6` تعني أن كلمة السر مكونة من 6 خانات.\n- `0` تعني أن كلمة السر من الممكن أن تحتوي على أرقام.\n- `a` تعني أنها من الممكن أن تحتوي على أحرف صغيرة.\n- `A` تعني أنها من الممكن أن تحتوي على أحرف كبيرة.\n\nكلما زاد عدد الخانات وتنوعت مكونات كلمة السر من أرقام وأحرف ورموز زاد عدد الاحتمالات وأصبح من الصعب تخمينها.',
+    r5_h: 'كيف تحمي نفسك؟', r5: 'اختر **كلمة سر طويلة متنوعة** تتكون من أحرف صغيرة وكبيرة وأرقام ورموز، مثل: `A4s&w2mJ`',
     r6_h: 'تنبيه', r6: 'نتدرب هنا في مختبر كاملكود الآمن والمعزول. لا تجرّب هذه الهجمات على أشخاص أو أجهزة حقيقية أبداً، فهذا نشاط غير قانوني ويؤذي الآخرين.'
   });
 
@@ -3988,7 +3988,7 @@ L.progress(0, 0); L.enable(false); L.expl('');
     CC.emit('step', { id: 'command' });
     var res = await commandStage('t_cmd', 'guess password 4', true); if (!res || !ok()) return;
     st.found = true; st.phase = 'enter'; L.task(CC.t('t_enter'));
-    CC.Q.items[0].hint = CC.t('q1h'); var q1hint = document.querySelector('.qrow[data-id="q1"] .qhint'); if (q1hint) q1hint.textContent = CC.t('q1h');   /* now the hint points at the green line the computer wrote */
+    /* a question's hint never changes during the lab (Moaz 2026-12-08, every lab) */
     await CC.say('p6'); if (!ok()) return;
     L.task(CC.t('t_enter'));
     /* a ring on the password line the computer found (both modes), then on the keypad once the student starts typing (self-paced) */
@@ -4169,13 +4169,14 @@ window.CC_MISSION = {"stages":[{"label":"خمّن كلمة السر","keys":["t_
 
   /* the guided opening steps start with an ordinal word: «أولاً جرّب حظك: ...» (Moaz 2026-11-09). Not every step: only the steps the lab lists
      (lab-settings "mission.ordinals"), numbered in the order they appear; exploring, quiz and finish steps have none. */
+  /* Moaz 2026-12-08, every lab: bold only the real keywords, in a smart way. A label that ends with a colon keeps its bold and is not counted; a bold phrase of more than 3 words is a clause, not a keyword, so it is not bold; at most 2 keywords are bold in a sentence (the first two). Decided from the text alone and from its start, so typing letter by letter never changes an earlier word. */ function smartBold(text) { var n = 0, out = '', last = 0, re = /\*\*([^*]+)\*\*/g, m; while ((m = re.exec(text))) { var between = text.slice(last, m.index); out += between; if (/[.!\u061F?\n]/.test(between)) n = 0; last = re.lastIndex; var t = m[1].trim(); if (/[:：]$/.test(t)) out += m[0]; else if (t.split(/\s+/).length <= 3 && ++n <= 2) out += m[0]; else out += m[1]; } return out + text.slice(last); }
   /* important keywords in an instruction are bold (Moaz 2026-11-09): write **word** in the lab text; CC.rich shows it as <strong class="cc-kw"> */
   if (CC.rich && !CC.rich.kw) {
     var rich0 = CC.rich;
     /* **word** = bold keyword; [[term]] = the terminal's dock icon, [[app_phone]] = the phone app with that label (Moaz 2026-11-09) */
     CC.rich = function (node, text) {
       text = String(text);
-      if (text.indexOf('**') === -1 && text.indexOf('[[') === -1) return rich0.call(this, node, text);
+      text = smartBold(text); if (text.indexOf('**') === -1 && text.indexOf('[[') === -1) return rich0.call(this, node, text);
       node.innerHTML = '';
       text.split(/(\*\*[^*]+\*\*|\[\[\w+\]\])/).forEach(function (part) {
         if (!part) return;
@@ -5153,7 +5154,7 @@ window.CC_MISSION = {"stages":[{"label":"خمّن كلمة السر","keys":["t_
     var busy = false;
     function paint(h) {
       var t = h.textContent;
-      if (busy || (t.indexOf('[[') === -1 && t.indexOf('**') === -1)) return;
+      if (busy || (t.indexOf('[[') === -1 && t.indexOf('**') === -1 && t.indexOf('`') === -1)) return;
       busy = true; try { CC.rich(h, t); } finally { busy = false; }
     }
     new MutationObserver(function (ms) { ms.forEach(function (m) { var h = m.target.nodeType === 3 ? m.target.parentNode : m.target; if (h && h.classList && h.classList.contains('qhint')) paint(h); }); })
@@ -5202,7 +5203,7 @@ window.CC_MISSION = {"stages":[{"label":"خمّن كلمة السر","keys":["t_
     list.forEach(function (t) {
       var par = t.parentNode; if (!par || par.tagName === 'CODE' || par.tagName === 'SCRIPT' || par.tagName === 'STYLE') return;
       var frag = document.createDocumentFragment();
-      t.nodeValue.split(re).forEach(function (part) {
+      smartBold(t.nodeValue).split(re).forEach(function (part) {
         if (!part) return;
         var m = /^\*\*([^*]+)\*\*$/.exec(part);
         if (m) { var b = document.createElement('strong'); b.className = 'cc-kw'; b.textContent = m[1]; frag.appendChild(b); }
@@ -5870,11 +5871,11 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
   function settle() {
     var row = lastCmd; if (!row || !row.isConnected) return;
     var log = row.closest('.cs-log'); if (!log) return;
-    if (Date.now() - t0 > 6500) return;                                    /* a long-running tool: the lab follows its output itself */
+    /* no time limit (Moaz 2026-12-08, every lab): whenever the output stops, the screen goes to its end, also after a long command */                                    /* a long-running tool: the lab follows its output itself */
     for (var n = row.nextElementSibling; n; n = n.nextElementSibling) if (n.classList.contains('errmsg')) return;   /* an error is already shown from its start */
     var lr = log.getBoundingClientRect(), k = log.clientHeight / Math.max(1, lr.height), top = log.scrollTop + (row.getBoundingClientRect().top - lr.top) * k;
-    if (log.scrollHeight - top <= log.clientHeight + 4) { log.scrollTop = log.scrollHeight; return; }   /* it all fits: the newest command and its result are brought into view, also when the student had scrolled up */
-    log.scrollTop = Math.max(0, top - 3); hint(log, true);
+    log.scrollTop = log.scrollHeight; hint(log, false); return;   /* once the terminal has finished and shown its output it scrolls to the end by itself, a long result too (Moaz 2026-12-08, every lab; replaces Farhan's «show from the start») */   /* it all fits: the newest command and its result are brought into view, also when the student had scrolled up */
+    /* (the old «scroll down for the rest» pill is no longer needed) */
   }
   new MutationObserver(function (ms) {
     var touched = false;
@@ -5963,7 +5964,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
   setInterval(function () {
     var want = next();
     /* a button whose command is no longer the next one goes away */
-    [].forEach.call(document.querySelectorAll('.fx-copy:not([data-val])'), function (b) { if (!want || b.getAttribute('data-cmd') !== want) drop(b); });
+    [].forEach.call(document.querySelectorAll('.fx-copy:not([data-val])'), function (b) { if (b.closest('.qhint')) return; if (!want || b.getAttribute('data-cmd') !== want) drop(b); });   /* a hint's own button is not the step's: it must not be dropped and re-added every 300 ms (blinking, Moaz 2026-12-08) */
     var cur = document.querySelector('.cc-cur'); if (!want || !cur || cur.classList.contains('typing')) return;
     [].forEach.call(cur.querySelectorAll('.cc-txt code, .cc-txt .tok'), function (c) {
       var t = c.textContent.trim(); if (!CMDS[t.split(/\s+/)[0]] || norm(t) !== want) return;
