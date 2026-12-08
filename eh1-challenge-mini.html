@@ -4233,7 +4233,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     if (box0() && (box0().classList.contains('show-ref') || box0().classList.contains('show-plan'))) CC.panelTab('q');
     /* tell the student a question just appeared, in both modes: a gold glow and a «سؤال جديد» badge that clear when they click into the answer box; self-paced adds a short message */
     row.classList.add('qnew');
-    var inp = $('input', row); if (inp) inp.addEventListener('focus', function () { row.classList.remove('qnew'); }, { once: true });
+    var inp = $('input', row); if (inp) inp.addEventListener('focus', function () { row.classList.remove('qnew'); }, { once: true }); ['pointerdown', 'click', 'keydown', 'input'].forEach(function (ev) { row.addEventListener(ev, function () { row.classList.remove('qnew'); }, { once: true }); });   /* any interaction with the new question (the hint, the check button, typing, a click on it) clears its «سؤال جديد» look (Moaz 2026-12-08, every lab) */
     if (!document.body.classList.contains('inst')) {
       var msg = CC.t('q_new'); if (msg === 'q_new') msg = 'ظهر سؤال جديد';
       if (CC.toast) CC.toast(msg, 4200);

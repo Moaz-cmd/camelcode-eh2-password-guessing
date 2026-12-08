@@ -1207,7 +1207,7 @@ button,input{transition:background-color var(--t-fast) var(--ease),border-color 
 .gd-ring.dim{box-shadow:0 0 0 4px rgba(252,173,15,.25),0 0 0 9999px rgba(10,22,40,.45)}
 body .qrow.qnew{animation-iteration-count:3}
 body:not(.inst) .inwrap.cue,body:not(.inst) .stage:has(.laptop.off) .phone,body:not(.inst) .stage:has(.laptop.off) .pc-bezel{animation-iteration-count:4}
-body:not(.inst) .cs-act .btn.gold{animation-iteration-count:4}
+body:not(.inst) .cs-act .btn.gold{animation-iteration-count:4} /* the «جرّب كلمة سر أخرى» button glows in both modes (6 pulses, then a steady ring until it is clicked) to point the student to it (Moaz 2026-12-08) */ body .cs-act .btn.gold.cc-again{outline:2px solid rgba(252,173,15,0);outline-offset:3px;box-shadow:inset 0 -3px 0 var(--gold-edge),0 0 0 3px rgba(252,173,15,.4),0 0 16px 3px rgba(252,173,15,.5);animation:cuebtn 1.4s ease-in-out 6} /* while a lesson popup is open the new step waits to type: its card is hidden instead of showing an empty white box (Moaz 2026-12-08) */ body .cc-cur.typing:not(:has(.cc-txt span:not(:empty))){visibility:hidden}
 /* after the cue plays, a still outline stays so the student keeps the pointer */
 body:not(.inst) .inwrap.cue{outline-color:rgba(252,173,15,.85)}
 body:not(.inst) .stage:has(.laptop.off) .phone{outline-color:rgba(252,173,15,.85)}
@@ -3354,7 +3354,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     if (box0() && (box0().classList.contains('show-ref') || box0().classList.contains('show-plan'))) CC.panelTab('q');
     /* tell the student a question just appeared, in both modes: a gold glow and a «سؤال جديد» badge that clear when they click into the answer box; self-paced adds a short message */
     row.classList.add('qnew');
-    var inp = $('input', row); if (inp) inp.addEventListener('focus', function () { row.classList.remove('qnew'); }, { once: true });
+    var inp = $('input', row); if (inp) inp.addEventListener('focus', function () { row.classList.remove('qnew'); }, { once: true }); ['pointerdown', 'click', 'keydown', 'input'].forEach(function (ev) { row.addEventListener(ev, function () { row.classList.remove('qnew'); }, { once: true }); });   /* any interaction with the new question (the hint, the check button, typing, a click on it) clears its «سؤال جديد» look (Moaz 2026-12-08, every lab) */
     if (!document.body.classList.contains('inst')) {
       var msg = CC.t('q_new'); if (msg === 'q_new') msg = 'ظهر سؤال جديد';
       if (CC.toast) CC.toast(msg, 4200);
@@ -3634,7 +3634,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     q2: 'من آخر شخص اتصل به صاحب الهاتف؟', q2h: 'افتح تطبيق «**الاتصالات**» [[app_phone]] في الهاتف، وابحث عن آخر اتصال.',
     q3: 'مع من لعب صاحب الهاتف كرة القدم الأسبوع الماضي؟', q3h: 'افتح تطبيق «**المحادثات**» [[app_chats]] واقرأ المحادثة التي يتكلم فيها صاحب الهاتف عن كرة القدم.',
     q4: 'كم سنة يحتاج الحاسوب ليصل إلى كلمة السر الأصعب؟',
-    q4h: 'جرّب كلمة السر الأصعب (6 خانات من أرقام وأحرف) باستخدام الأمر، ثم اقرأ الوقت المتوقع في نتيجة [[term]] **شاشة الأوامر**.',
+    q4h: 'اختر كلمة السر الأصعب (6 خانات من أرقام وأحرف) باستخدام الأمر `guess password 6 Aa0`، ثم اقرأ الوقت المتوقع في نتيجة **شاشة الأوامر**.',
     p6b_h: 'وقت الاستكشاف!',
     p6b: 'الهاتف مفتوح الآن! تجوّل فيه بحرية، وابحث عن إجابات أسئلة التحدي.\n\nإذا احتجت مساعدة، اضغط زر «تلميح» بجانب السؤال.',
     o_pre: 'مكونة من', o_0: 'أرقام', o_a: 'أحرف صغيرة', o_A: 'أحرف كبيرة', o_aA: 'أحرف صغيرة وكبيرة',
@@ -3646,7 +3646,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     t_test: 'هيا نختبر توقعك! **شغّل هذا الأمر** ليجرّب الحاسوب كلمة السر التي اخترتها: `{cmd}`',
     r_again: 'لم يناسب هذا الأمر كلمة السر التي اخترتها. جرّب أمراً آخر.',
     fb_best: 'رائع! توقعك صحيح! كلمة السر الأصعب هي `{pw}`، فيها خانات أكثر وتنوّع أكبر (أرقام وأحرف) من الخيارين الآخرين.',
-    fb_hint: 'تلميح: هل هذه فعلاً الأصعب؟ جرّب خياراً آخر وقارن الوقت المتوقع.',
+    fb_hint: 'هل كلمة السر هذه هي فعلاً الأصعب؟ جرّب خياراً آخر وقارن الوقت المتوقع.',
     fb_all: 'بعد المقارنة اتضح كل شيء: كلمة السر الأصعب هي `{pw}`، لأن فيها 6 خانات من أرقام وأحرف.',
     d_s1: 'ثانية', d_s2: 'ثانيتان', d_s3: 'ثوانٍ',
     d_m1: 'دقيقة', d_m2: 'دقيقتان', d_m3: 'دقائق',
@@ -4041,7 +4041,7 @@ L.progress(0, 0); L.enable(false); L.expl('');
       }
       /* the strongest password ends the lab by itself (no finish button); a weaker one leaves only the glowing «اختيار كلمة سر أخرى» button */
       if (pick === 2) break;
-      L.actions([{ label: CC.t('again'), cls: 'gold', fn: function () { CC.fire('again'); } }]);
+      L.actions([{ label: CC.t('again'), cls: 'gold cc-again', fn: function () { CC.fire('again'); } }]);
       await CC.waitFor('again'); if (!ok()) return;
       L.actions([]);
     }
