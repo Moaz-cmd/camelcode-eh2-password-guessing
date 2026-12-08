@@ -1773,7 +1773,7 @@ body.side .cc-feed .cc-coach .cc-fb,body.side .cc-feed .cc-coach .cc-expl{backgr
   body.side.cc-has-feed .wrap{padding-inline:0}      /* both side panels sit flush against the screen edges, no cream gap (Moaz 2026-11-10) */
   body.side.cc-has-feed{--qd:14px}      /* closed: a thin gutter for the tab, so the tab never covers the lab */
   body.side.cc-has-feed.cc-q-open{--qd:calc(var(--qw,331px) + 38px)}      /* open: the panel plus the gutter that holds the tab */
-  body.side.cc-has-feed .wrap{grid-template-columns:var(--fw) minmax(0,1fr) var(--qd);transition:grid-template-columns 340ms var(--ease)}
+  body.side.cc-has-feed .wrap{grid-template-columns:var(--fw) minmax(0,1fr) var(--qd);transition:grid-template-columns 340ms var(--ease)} /* on first load the columns settle at once: nothing slides into place while the page appears (Moaz 2026-12-08, every lab) */ body.side.cc-has-feed:not(.cc-live) .wrap{transition:none}
   body.side.cc-has-feed .laptop{max-width:min(calc(100 * var(--vw) - var(--fw) - var(--qd) - 430px),calc((100 * var(--vh) - 280px) / .74))}
   body.side.cc-has-feed .overlay{padding-inline-end:calc(var(--qd) + 44px)}
   body.side.cc-has-feed .qpanel{grid-column:3;min-width:0;width:var(--qw,331px);justify-self:end;border-radius:0 var(--r-l) var(--r-l) 0;box-shadow:0 0 0 1px var(--line)}
@@ -6011,7 +6011,24 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"هدفك اليوم","keys
       '<button type="button" class="cc-prev" aria-label="الخطوة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>' +
     '</div>';
   wrap.insertBefore(feed, wrap.firstChild);
-  document.body.classList.add('cc-has-feed');
+  document.body.classList.add('cc-has-feed');  setTimeout(function () { document.body.classList.add('cc-live'); }, 1500);
+  /* the page shows when the layout has stopped moving (Moaz 2026-12-08, every lab): the devices, panels and footer settle in several passes (fonts, golden columns, centring), so the body stays hidden until the same boxes have kept their place for 0.35 s (not before 0.9 s, and never later than 2.4 s), then fades in once */
+  (function () {
+    var t0 = Date.now(), last = '', since = t0, done = false;
+    function sig() {
+      var s = '';
+      ['#laptop', '.cc-feed', '#qpanel', '#stage .phone', '#stage .dev', '.ethics', '#laptop .cc-dock'].forEach(function (q) {
+        var e = document.querySelector(q); if (e) { var r = e.getBoundingClientRect(); s += Math.round(r.left) + ',' + Math.round(r.top) + ',' + Math.round(r.width) + ',' + Math.round(r.height) + ';'; }
+      });
+      return s;
+    }
+    var iv = setInterval(function () {
+      var now = Date.now(), s = sig();
+      if (s !== last) { last = s; since = now; }
+      if (done) return;
+      if ((now - t0 >= 900 && now - since >= 350 && (!document.fonts || document.fonts.status === 'loaded')) || now - t0 > 2400) { done = true; clearInterval(iv); document.body.classList.add('cc-shown'); }
+    }, 50);
+  })();   /* the sliding of the columns is allowed only after the page has appeared (opening or closing the questions drawer) */
 
   var list = $('.cc-steps', feed), count = $('.cc-feed-n', feed), track = $('.cc-track', feed);
   var cur = $('.cc-cur', feed), curNum = $('.cc-cur .cc-num i', feed), curTxt = $('.cc-cur .cc-txt', feed);
@@ -7554,7 +7571,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 
 /* Moaz 2026-11-20, every lab: a question's hint is justified, so its lines end evenly on both sides (the big bold keywords made a ragged edge),
    and «pretty» wrapping avoids a lonely last word. The last line stays on the right. */
-.qhint{text-align:justify;text-wrap:pretty} /* a hint with a command in it (the unbreakable `guess password 4` chip) is not justified: the chip dropped to its own line and stretched the line above it into wide gaps (Moaz 2026-12-08, every lab) */ .qhint:has(.tok,code){text-align:start} /* the terminal's scroll bar is dark and thin like the rest of the screen, not the white page one (Moaz 2026-12-08, every lab) */ .cs-log{scrollbar-width:thin;scrollbar-color:#2c4670 #050a14} .cs-log::-webkit-scrollbar{width:8px}.cs-log::-webkit-scrollbar-track{background:#050a14}.cs-log::-webkit-scrollbar-thumb{background:#2c4670;border-radius:4px}
+.qhint{text-align:justify;text-wrap:pretty} /* a hint with a command in it (the unbreakable `guess password 4` chip) is not justified: the chip dropped to its own line and stretched the line above it into wide gaps (Moaz 2026-12-08, every lab) */ .qhint:has(.tok,code){text-align:start} /* the terminal's scroll bar is dark and thin like the rest of the screen, not the white page one (Moaz 2026-12-08, every lab) */ .cs-log{scrollbar-width:thin;scrollbar-color:#2c4670 #050a14} .cs-log::-webkit-scrollbar{width:8px}.cs-log::-webkit-scrollbar-track{background:#050a14}.cs-log::-webkit-scrollbar-thumb{background:#2c4670;border-radius:4px} /* the prompt («Desktop:») shares the typing line's top padding and line height, so its letters sit on the same baseline as the typed command and its faint hint, whatever height the hint box has (Moaz 2026-12-08, every lab) */ .cs .cs-in:has(>.inwrap)>.prompt{align-self:flex-start;padding-top:4px;line-height:calc(var(--t) * 1.45)} /* the page appears all at once: hidden while its parts take their places, then one soft fade-in (the script adds cc-shown when nothing moves any more; if it never does, the page shows by itself after 3 s) (Moaz 2026-12-08, every lab) */ @keyframes ccbootin{from{opacity:0}to{opacity:1}} @keyframes ccbootfail{to{opacity:1}} body:not(.cc-shown){opacity:0;animation:ccbootfail .2s linear 3s forwards} body.cc-shown{animation:ccbootin .28s ease-out} /* the devices take their 26px lift at once on load: no slide while the page appears (Moaz 2026-12-08, every lab) */ body:not(.cc-live) #stage .dev{transition:none!important} /* a lab with the laptop beside a phone has a smaller laptop and dock: the «ابدأ هنا» label above an app icon is drawn smaller there, so it is not bigger than the icon it points at (Moaz 2026-12-08, every lab) */ body:not(.cc-one-dev):not(.cc-web) .laptop.cc-os .cc-app.cue .cc-tip{zoom:.78}
 
 /* Moaz 2026-11-20, every lab: an error message in the terminal always has the terminal's own font and font size
    (it used to switch to the Arabic UI font, and the code chips inside it were smaller). */
