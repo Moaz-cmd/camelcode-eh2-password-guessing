@@ -7191,6 +7191,8 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
 .cc-road .cr em{display:block;margin-top:3px;padding:1px 0;border-radius:99px;font-style:normal;font-size:10px;font-weight:800;background:#FCAD0F;color:#0E1F39}
 .cc-road em[hidden]{display:none}
 .cc-road .cr-l{flex-wrap:nowrap!important;width:100%}
+.cc-feed[data-tab="ref"] .cc-road{display:none}
+.cc-feed .cc-road{flex:none;margin:10px 12px 0}
 </style>
 <script id="cc-touches-js">
 /* Farhan's shared add-on for every lab (see os.css). Hover-peek was removed 2026-12-04: an app's window comes to the
@@ -7787,10 +7789,10 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
   var LABELS = ['جمع المعلومات', 'البحث عن الثغرات', 'استغلال الثغرات', 'الوصول إلى الهدف'];
   var feed, road, last = '';
   function build() {
-    feed = document.querySelector('.cc-feed'); if (!feed || feed.querySelector('.cc-road')) return !!feed;
+    feed = document.querySelector('.cc-feed'); if (!feed) return false; if (feed.querySelector('.cc-road')) return true; var tabs = feed.querySelector('.cc-tabs'); if (!tabs) return false;   /* inside the panel, under its tabs */
     road = document.createElement('div'); road.className = 'cc-road'; road.setAttribute('aria-label', 'خريطة الخطوات الأربع');
     road.innerHTML = '<div class="cc-road-t">خريطة الاختراق</div><div class="cr-l">' + LABELS.map(function (l, i) { return '<div class="cr"><i>' + (i + 1) + '</i>' + l + '<em hidden>أنت هنا</em></div>'; }).join('') + '</div>';
-    feed.insertBefore(road, feed.firstChild); return true;
+    feed.insertBefore(road, tabs.nextSibling); return true;
   }
   function tick() {
     if (!build()) return;
