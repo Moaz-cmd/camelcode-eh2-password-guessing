@@ -738,6 +738,7 @@ body:not(.inst) .rd-slot.next{animation:slotglow 1.3s ease-in-out infinite}
 .qpanel.idle .qrow,.qpanel.idle .q-empty{opacity:.5;filter:grayscale(.6);pointer-events:auto;transition:opacity .5s,filter .5s}
 body:not(.inst) .stage:has(.laptop.off) .br-win{outline:3px solid rgba(252,173,15,.15);outline-offset:5px;border-radius:12px;animation:cuering 1.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){body:not(.inst) .stage:has(.laptop.off) .br-win{animation:none}}
+/* load and refresh (Moaz 2026-12-08, every lab): this rule is in the head so it holds from the very first paint. The instruction card, the robot and the top bar show at once and the card starts writing; the lab (devices, questions drawer, footer line) stays hidden until the script adds cc-shown (about a second, when nothing moves any more), then fades in. If the script never runs, it shows by itself after 3 s. */@keyframes ccbootin{from{opacity:0}to{opacity:1}}@keyframes ccbootfail{to{opacity:1}}body:not(.cc-shown) #stage,body:not(.cc-shown) #qpanel,body:not(.cc-shown) .cc-qhandle,body:not(.cc-shown) .ethics{opacity:0;animation:ccbootfail .2s linear 3s forwards}body.cc-shown #stage,body.cc-shown #qpanel,body.cc-shown .cc-qhandle,body.cc-shown .ethics{animation:ccbootin .3s ease-out}body:not(.cc-shown) .gd-ring,body:not(.cc-shown) .gd-ptr,body:not(.cc-shown) .gd-rip,body:not(.cc-shown) .gd-lab{opacity:0!important}
 .gd-ring{position:fixed;z-index:60;display:none;pointer-events:none;border-radius:12px;border:3px solid var(--gold);box-shadow:0 0 0 4px rgba(252,173,15,.3),0 0 22px 6px rgba(252,173,15,.55);animation:gdpulse 1.3s ease-in-out infinite}
 .gd-ring.dim{box-shadow:0 0 0 4px rgba(252,173,15,.3),0 0 22px 6px rgba(252,173,15,.55),0 0 0 9999px rgba(10,23,48,.45)}
 @keyframes gdpulse{0%,100%{border-color:rgba(252,173,15,.55)}50%{border-color:rgba(252,173,15,1)}}
@@ -2355,19 +2356,19 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     return new Promise(async function (resolve) {
       var ov = CC.el('div', 'overlay');
       var card = CC.el('div', 'pcard' + (opts.cls ? ' ' + opts.cls : ''));   /* opts.cls: an extra class on the card, such as "lst" (single line breaks in the text show as lines, for a list) */
-      card.innerHTML = '<div class="pc-head"><span class="pc-ic">' + ICON_INFO + '</span><b></b></div><div class="pc-body"></div><div class="pc-foot"><button class="btn gold" style="display:none"></button></div>';
+      card.innerHTML = '<div class="pc-head"><span class="pc-ic">' + ICON_INFO + '</span><b></b></div><div class="pc-body"></div><div class="pc-foot"><button class="btn gold" style="display:inline-block;visibility:hidden"></button></div>';   /* the «متابعة» button holds its place from the start (hidden), so the white box does not grow when it appears (Moaz 2026-12-08, every lab) */
       card.querySelector('b').textContent = title || '';
       var body = card.querySelector('.pc-body'), btn = card.querySelector('button');
       ov.appendChild(card); document.body.appendChild(ov);
       var ctl = { skip: false };
       body.addEventListener('click', function () { ctl.skip = true; });
       btn.textContent = CC.t('continue');
-      var paras = text.split('\n\n');
+      var paras = text.split('\n\n');   /* every paragraph is laid out (hidden) before the first letter is typed, so the white box has its final size from the start and never grows while typing (Moaz 2026-12-08, every lab) */ var pre = []; if (CC.typewrite && CC.typewrite.smooth && CC.rich) paras.forEach(function (t) { var q = document.createElement('p'); CC.rich(q, t); q.style.visibility = 'hidden'; body.appendChild(q); pre.push(q); });
       for (var i = 0; i < paras.length; i++) {
-        var p = document.createElement('p'); body.appendChild(p);
+        var p = pre[i] || document.createElement('p'); if (!p.parentNode) body.appendChild(p); p.style.visibility = '';
         if (!(await CC.typewrite(p, paras[i], g, 32, ctl))) return;
       }
-      btn.style.display = 'inline-block'; btn.textContent = CC.t('continue'); btn.focus();
+      btn.style.display = 'inline-block'; btn.style.visibility = ''; btn.textContent = CC.t('continue'); btn.focus();
       btn.onclick = function () { ov.remove(); resolve(true); };
     });
   };
@@ -5532,7 +5533,7 @@ window.CC_MISSION = {"stages":[{"label":"جمع المعلومات","keys":["t_s
       var now = Date.now(), s = sig();
       if (s !== last) { last = s; since = now; }
       if (done) return;
-      if ((now - t0 >= 900 && now - since >= 350 && (!document.fonts || document.fonts.status === 'loaded')) || now - t0 > 2400) { done = true; clearInterval(iv); document.body.classList.add('cc-shown'); }
+      if ((now - t0 >= 1000 && now - since >= 350 && (!document.fonts || document.fonts.status === 'loaded')) || now - t0 > 2400) { done = true; clearInterval(iv); document.body.classList.add('cc-shown'); }
     }, 50);
   })();   /* the sliding of the columns is allowed only after the page has appeared (opening or closing the questions drawer) */
 
@@ -6947,7 +6948,7 @@ window.CC_MISSION = {"stages":[{"label":"جمع المعلومات","keys":["t_s
   window.addEventListener('load',run);
   new MutationObserver(run).observe(document.body,{attributes:true,attributeFilter:['class']});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
-  setTimeout(run,300);setTimeout(run,900);
+  goldenPanels();setTimeout(run,300);setTimeout(run,900);   /* the columns get their final widths at once, so the instruction panel never jumps while the page appears */
 })();
 
 /* ---------- a click anywhere on a popup jumps to its end (Moaz 2026-11-13) ----------
@@ -7048,7 +7049,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 .cc-cur .cc-txt .fx-copy:hover{transform:translateY(-1px);filter:brightness(1.06)}
 .cc-cur .cc-txt .fx-copy:active{transform:translateY(1px)}
 .cc-cur .cc-txt .fx-copy.ok{background:#2E9E5B;border-color:#2E9E5B;color:#fff}
-.cc-cur.typing .cc-txt .fx-copy{display:none}
+.cc-cur.typing .cc-txt .fx-copy{display:none} /* a command in a question's hint: a dark chip like the ones in the instructions, then the same copy button (Moaz 2026-12-08, every lab) */ .qhint .tok,.qhint code{display:inline-block;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.9em;font-weight:600;line-height:1.5;padding:1px 8px;margin:0 2px;border-radius:7px;background:var(--navy);color:var(--gold);border:0} .qhint .fx-copy{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin:0 3px;padding:1px 9px;border:1.5px solid #0E1F39;border-radius:99px;background:#FCAD0F;color:#0E1F39;font-family:"Montserrat Arabic",Tahoma,sans-serif;font-weight:800;font-size:.8em;line-height:1.7;cursor:pointer;direction:rtl;white-space:nowrap;transition:transform .12s,background .2s} .qhint .fx-copy svg{width:1.05em;height:1.05em;flex:none} .qhint .fx-copy:hover{transform:translateY(-1px);filter:brightness(1.06)} .qhint .fx-copy.ok{background:#2E9E5B;border-color:#2E9E5B;color:#fff}
 /* Moaz 2026-11-30: the command chip and its copy button are one box: never split over two lines; the box moves to the next line whole */
 .cc-txt .fx-cmd{display:inline-block;max-width:100%}
 /* the cue on a dock icon (bounce, gold ring, box above it): used to send the student to the browser first */
@@ -7077,7 +7078,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 
 /* Moaz 2026-11-20, every lab: a question's hint is justified, so its lines end evenly on both sides (the big bold keywords made a ragged edge),
    and «pretty» wrapping avoids a lonely last word. The last line stays on the right. */
-.qhint{text-align:justify;text-wrap:pretty} /* a hint with a command in it (the unbreakable `guess password 4` chip) is not justified: the chip dropped to its own line and stretched the line above it into wide gaps (Moaz 2026-12-08, every lab) */ .qhint:has(.tok,code){text-align:start} /* the terminal's scroll bar is dark and thin like the rest of the screen, not the white page one (Moaz 2026-12-08, every lab) */ .cs-log{scrollbar-width:thin;scrollbar-color:#2c4670 #050a14} .cs-log::-webkit-scrollbar{width:8px}.cs-log::-webkit-scrollbar-track{background:#050a14}.cs-log::-webkit-scrollbar-thumb{background:#2c4670;border-radius:4px} /* the prompt («Desktop:») shares the typing line's top padding and line height, so its letters sit on the same baseline as the typed command and its faint hint, whatever height the hint box has (Moaz 2026-12-08, every lab) */ .cs .cs-in:has(>.inwrap)>.prompt{align-self:flex-start;padding-top:4px;line-height:calc(var(--t) * 1.45)} /* the page appears all at once: hidden while its parts take their places, then one soft fade-in (the script adds cc-shown when nothing moves any more; if it never does, the page shows by itself after 3 s) (Moaz 2026-12-08, every lab) */ @keyframes ccbootin{from{opacity:0}to{opacity:1}} @keyframes ccbootfail{to{opacity:1}} body:not(.cc-shown){opacity:0;animation:ccbootfail .2s linear 3s forwards} body.cc-shown{animation:ccbootin .28s ease-out} /* the devices take their 26px lift at once on load: no slide while the page appears (Moaz 2026-12-08, every lab) */ body:not(.cc-live) #stage .dev{transition:none!important} /* a lab with the laptop beside a phone has a smaller laptop and dock: the «ابدأ هنا» label above an app icon is drawn smaller there, so it is not bigger than the icon it points at (Moaz 2026-12-08, every lab) */ body:not(.cc-one-dev):not(.cc-web) .laptop.cc-os .cc-app.cue .cc-tip{zoom:.78}
+.qhint{text-align:justify;text-wrap:pretty} /* a hint with a command in it (the unbreakable `guess password 4` chip) is not justified: the chip dropped to its own line and stretched the line above it into wide gaps (Moaz 2026-12-08, every lab) */ .qhint:has(.tok,code){text-align:start} /* the terminal's scroll bar is dark and thin like the rest of the screen, not the white page one (Moaz 2026-12-08, every lab) */ .cs-log{scrollbar-width:thin;scrollbar-color:#2c4670 #050a14} .cs-log::-webkit-scrollbar{width:8px}.cs-log::-webkit-scrollbar-track{background:#050a14}.cs-log::-webkit-scrollbar-thumb{background:#2c4670;border-radius:4px} /* the prompt («Desktop:») shares the typing line's top padding and line height, so its letters sit on the same baseline as the typed command and its faint hint, whatever height the hint box has (Moaz 2026-12-08, every lab) */ .cs .cs-in:has(>.inwrap)>.prompt{align-self:flex-start;padding-top:4px;line-height:calc(var(--t) * 1.45)} /* the page appears all at once: hidden while its parts take their places, then one soft fade-in (the script adds cc-shown when nothing moves any more; if it never does, the page shows by itself after 3 s) (Moaz 2026-12-08, every lab) */ @keyframes ccbootin{from{opacity:0}to{opacity:1}} @keyframes ccbootfail{to{opacity:1}} body:not(.cc-shown) #stage,body:not(.cc-shown) #qpanel,body:not(.cc-shown) .cc-qhandle,body:not(.cc-shown) .ethics{opacity:0;animation:ccbootfail .2s linear 3s forwards} body.cc-shown #stage,body.cc-shown #qpanel,body.cc-shown .cc-qhandle,body.cc-shown .ethics{animation:ccbootin .3s ease-out}body:not(.cc-shown) .gd-ring,body:not(.cc-shown) .gd-ptr,body:not(.cc-shown) .gd-rip,body:not(.cc-shown) .gd-lab{opacity:0!important} /* the instruction card, the robot and the top bar are on screen at once and the card starts writing; the lab (devices, questions drawer, footer line) fades in about a second later, when it has stopped moving (Moaz 2026-12-08) */ /* the devices take their 26px lift at once on load: no slide while the page appears (Moaz 2026-12-08, every lab) */ body:not(.cc-live) #stage .dev{transition:none!important} /* a lab with the laptop beside a phone has a smaller laptop and dock: the «ابدأ هنا» label above an app icon is drawn smaller there, so it is not bigger than the icon it points at (Moaz 2026-12-08, every lab) */ body:not(.cc-one-dev):not(.cc-web) .laptop.cc-os .cc-app.cue .cc-tip{zoom:.78}
 
 /* Moaz 2026-11-20, every lab: an error message in the terminal always has the terminal's own font and font size
    (it used to switch to the Arabic UI font, and the code chips inside it were smaller). */
@@ -7408,6 +7409,29 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
       put(c, b);
     });
   }, 300);
+
+  /* Moaz 2026-12-08, every lab: a command in a question's hint is framed like the commands in the instructions (a dark chip) and has the same
+     «نسخ الأمر لشاشة الأوامر» button after it. A chip counts as a command when its first word is a command word and the hint speaks of «الأمر». */
+  var HL = (typeof CMDLABEL === 'string') ? CMDLABEL : 'نسخ الأمر';   /* the label this lab's own command button uses */
+  setInterval(function () {
+    [].forEach.call(document.querySelectorAll('.qhint:not([hidden])'), function (h) {
+      if (h.textContent.indexOf('الأمر') === -1 && h.textContent.indexOf('أمر') === -1) return;
+      [].forEach.call(h.querySelectorAll('code, .tok'), function (c) {
+        var t = norm(c.textContent); if (!/^[a-z][a-z0-9_.-]*( .+)?$/i.test(t)) return;
+        if (t.indexOf(' ') === -1 && !CMDS[t.toLowerCase()]) return;
+        if (c.nextElementSibling && c.nextElementSibling.classList.contains('fx-copy')) return;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'fx-copy'; b.setAttribute('data-cmd', t); b.innerHTML = IC + '<span>' + HL + '</span>';
+        b.setAttribute('aria-label', HL + ' ' + t); b.title = HL;
+        b.addEventListener('click', function (e) {
+          e.stopPropagation(); e.preventDefault(); copy(t);
+          b.classList.add('ok'); b.innerHTML = OK + '<span>تم النسخ</span>';
+          setTimeout(function () { b.classList.remove('ok'); b.innerHTML = IC + '<span>' + HL + '</span>'; }, 1500);
+          var i = document.querySelector('#laptop #cmd'); if (i && !i.disabled) i.focus();
+        });
+        put(c, b);
+      });
+    });
+  }, 400);
 
   /* Farhan's review (EH2 lab 3, Moaz 2026-11-24, every lab that opts in): a copy button next to a VALUE in the step on screen, such as the
      email and the password of a login step. The lab sets CC.copyVals = [{ v: 'saltamimi@camelcode.shop', label: 'نسخ البريد' }, ...]
