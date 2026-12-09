@@ -688,7 +688,7 @@ body:not(.inst) .rd-slot.next{animation:slotglow 1.3s ease-in-out infinite}
 .dk-i{display:flex;flex-direction:column;align-items:center;gap:.6cqw;border:0;background:none;padding:1.2cqw .6cqw;border-radius:8px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85);line-height:1.15;text-align:center;min-width:0}
 .dk-i .ic svg,.dk-i .ic img{width:calc(max(30px,9cqw) * var(--dkz,1));height:calc(max(30px,9cqw) * var(--dkz,1));display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .dk-i .ic img{border-radius:5px;object-fit:cover}
-.dk-i .nm{max-width:100%;overflow-wrap:anywhere}
+.dk-i .nm{max-width:none;white-space:nowrap}
 .dk-i:hover{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .dk-i.hl,.fm-i.hl{background:rgba(252,173,15,.35);box-shadow:inset 0 0 0 1.5px #fcad0f}
 .win{position:absolute;inset:max(8px,3cqw) 3.5cqw max(10px,3.5cqw) 3.5cqw;background:#fff;border:1px solid #9aa8c2;border-radius:9px 9px 5px 5px;box-shadow:0 14px 30px rgba(0,0,0,.55);display:flex;flex-direction:column;z-index:3;overflow:hidden}
@@ -1928,7 +1928,7 @@ body.side.cc-one-dev .laptop,body.side.cc-has-feed.cc-one-dev .laptop{max-width:
 .cc-embedded .pc-screen{position:absolute;top:4cqw;bottom:1.4cqw;left:11.2cqw;right:calc(50% + .7cqw);width:auto;height:auto;aspect-ratio:auto;background:none;border:0;border-radius:0;box-shadow:none;overflow:hidden;pointer-events:auto}
 .laptop.cc-os.cc-one .lscreen .cs{left:calc(50% + .7cqw)}
 body.cc-one-dev .laptop.cc-os .lscreen .cs{left:calc(50% + .7cqw)}
-.cc-embedded .dk-icons{--cell:22cqw;grid-template-columns:repeat(auto-fill,minmax(calc(var(--cell) * var(--dkz,1)),1fr));padding:1.6cqw 1.6cqw 1cqw;gap:1.6cqw .4cqw}
+.cc-embedded .dk-icons{--cell:28cqw;grid-template-columns:repeat(auto-fill,minmax(calc(var(--cell) * var(--dkz,1)),1fr));padding:1.6cqw 1.6cqw 1cqw;gap:1.6cqw .4cqw}
 .cc-embedded .dk-i{font-size:calc(max(11px,4.1cqw) * var(--dkz,1));padding:calc(1cqw * var(--dkz,1)) .4cqw}
 .cc-embedded .dk-i .ic svg,.cc-embedded .dk-i .ic img{width:calc(15cqw * var(--dkz,1));height:calc(15cqw * var(--dkz,1))}
 
@@ -1966,7 +1966,7 @@ body.cc-one-dev .cc-tip{animation:ccTipAboveBounce 1.5s ease-in-out infinite!imp
 @keyframes ccrelay{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.laptop.cc-relayout .cc-embedded .pc-screen{animation:none}}
 body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .pc-screen{right:1.4cqw}
-body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .dk-icons{--cell:11.5cqw}     /* as many columns as fit; smaller icons give more columns (Moaz 2026-11-13) */
+body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .dk-icons{--cell:14.5cqw}     /* as many columns as fit; smaller icons give more columns (Moaz 2026-11-13) */
 body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .dk-i{font-size:calc(max(11px,2.1cqw) * var(--dkz,1))}
 body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .dk-i .ic svg,body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .dk-i .ic img{width:calc(7.6cqw * var(--dkz,1));height:calc(7.6cqw * var(--dkz,1))}
 /* the answer box on its own row, «تحقق» and «تلميح» always side by side under it (Moaz 2026-11-13, every lab; also in styles.css) */
