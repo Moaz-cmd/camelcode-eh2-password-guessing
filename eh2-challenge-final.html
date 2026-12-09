@@ -4065,6 +4065,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       if (inp !== thEl) { thShow(thEl, true); thEl = inp; if (inp.dataset.ccPh == null) inp.dataset.ccPh = inp.placeholder || ''; inp.placeholder = ''; }   /* the box's own placeholder steps aside while the hint types */
       var g = d.getElementById('cc-th');
       if (!g) { g = d.createElement('span'); g.id = 'cc-th'; g.setAttribute('aria-hidden', 'true'); d.body.appendChild(g); }
+      if (d.activeElement === inp) { g.textContent = ''; thShow(inp, true); return; }   /* the hint goes away when he clicks the box, not when he starts writing (Moaz 2026-12-09, every lab) */
       var w = d.defaultView, cs = w.getComputedStyle(inp), r = inp.getBoundingClientRect();
       g.style.cssText = 'position:absolute;pointer-events:none;white-space:pre;overflow:hidden;z-index:50;box-sizing:border-box;color:rgba(95,100,117,.5);' +
         'left:' + (r.left + w.scrollX) + 'px;top:' + (r.top + w.scrollY) + 'px;width:' + r.width + 'px;height:' + r.height + 'px;' +
@@ -5296,7 +5297,7 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
     h_ax: 'حيث نستبدل website/page?id= بعنوان الصفحة كما يظهر في المتصفح بدون الرقم الذي في آخره، و1000 برقم البداية، و2000 برقم النهاية',
     h_g: 'مولّد كلمات السر (password generator) يسألك عن معلومات الهدف، ثم يبني منها قائمة كلمات سر محتملة ويحفظها في ملف على سطح المكتب',
     h_ga: 'الصيغة: password generator ثم تجيب عن أسئلة الأداة',
-    h_b: 'أداة برق (barq) تجرّب كلمات السر الموجودة في ملف على حساب محدد، حتى تجد كلمة السر الصحيحة',
+    h_b: 'أداة برق (barq) تعمل على تجربة كلمات السر الموجودة في ملف على حساب محدد، حتى تجد كلمة السر الصحيحة',
     h_ba: 'الصيغة: ' + FORM_B,
     h_bx: 'حيث نستبدل website/login بعنوان صفحة تسجيل الدخول، وexample@gmail.com بالبريد الإلكتروني لحساب الهدف، وpasswords.txt بالملف الذي فيه قائمة كلمات السر',
     /* wrong commands (Farhan's comment 13, every tool): what is wrong, then each part and why it is there, then the general form */
