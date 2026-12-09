@@ -5816,13 +5816,15 @@ window.CC_MISSION = {"stages":[{"label":"تحديد الهدف","keys":["t_team"
     }
     say.textContent = PLAIN ? '' : (line || '');     /* a challenge: the assistant keeps its poses but says nothing («أحسنت», «الحاسوب يعمل الآن»...) (Moaz 2026-11-14) */
   }
-  function setBase(p) { base = p; if (!back) show(p, p === 'type' ? SAY.type : p === 'win' ? SAY.win : ''); }
+  var reacting = '';
+  function setBase(p) { base = p; if (back && reacting === 'oops') { clearTimeout(back); back = null; }     /* «اقتربت! جرّب مرة أخرى» goes away the moment the assistant changes pose, e.g. at the end (Moaz 2026-12-09, every lab) */
+    if (!back) show(p, p === 'type' ? SAY.type : p === 'win' ? SAY.win : ''); }
   function react(p, ms) {
-    clearTimeout(back);
+    clearTimeout(back); reacting = p;
     show(p, SAY[p]);
     back = setTimeout(function () { back = null; show(base, base === 'type' ? SAY.type : ''); }, ms || 2600);
   }
-  function resetPose() { clearTimeout(back); back = null; base = 'hello'; show('hello', ''); }
+  function resetPose() { clearTimeout(back); back = null; reacting = ''; base = 'hello'; show('hello', ''); }
 
   /* a new step: hello for the first one, then point; the last step («أنهيت») is a win */
   var pushStep = push;

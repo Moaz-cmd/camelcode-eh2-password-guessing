@@ -3773,6 +3773,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       if (inp !== thEl) { thShow(thEl, true); thEl = inp; if (inp.dataset.ccPh == null) inp.dataset.ccPh = inp.placeholder || ''; inp.placeholder = ''; }   /* the box's own placeholder steps aside while the hint types */
       var g = d.getElementById('cc-th');
       if (!g) { g = d.createElement('span'); g.id = 'cc-th'; g.setAttribute('aria-hidden', 'true'); d.body.appendChild(g); }
+      if (d.activeElement === inp) { g.textContent = ''; thShow(inp, true); return; }   /* the hint goes away when he clicks the box, not when he starts writing (Moaz 2026-12-09, every lab) */
       var w = d.defaultView, cs = w.getComputedStyle(inp), r = inp.getBoundingClientRect();
       g.style.cssText = 'position:absolute;pointer-events:none;white-space:pre;overflow:hidden;z-index:50;box-sizing:border-box;color:rgba(95,100,117,.5);' +
         'left:' + (r.left + w.scrollX) + 'px;top:' + (r.top + w.scrollY) + 'px;width:' + r.width + 'px;height:' + r.height + 'px;' +
@@ -4855,6 +4856,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     fitScale: function (w) { return w > 800 ? 0.8 : 0.7; },     /* as Kashif: the site drawn at 80% (70% beside the terminal) */
     cmpZoom: 0.6,                                                 /* beside its code the page is drawn smaller, so the hero is not huge */
     host: SHOP.host, start: '/home', css: CSS + '\n' + EXTRA, files: { 'style.css': CSS + '\n' + EXTRA }, assets: ASSETS, pages: SRC, spotSel: '.hero .w',
+    newTab: { host: SHOP.host, path: '/home' },     /* the «+» button opens another tab on the site's first page, like a real browser (Moaz 2026-12-09, every lab with a browser) */
     redirects: { '/': '/home' },
     notFound: NOT_FOUND, notFoundTitle: 'الصفحة غير موجودة | ' + SHOP.name
   };
@@ -5453,13 +5455,15 @@ window.CC_MISSION = {"stages":[{"label":"الكود البرمجي للصفحة"
     }
     say.textContent = PLAIN ? '' : (line || '');     /* a challenge: the assistant keeps its poses but says nothing («أحسنت», «الحاسوب يعمل الآن»...) (Moaz 2026-11-14) */
   }
-  function setBase(p) { base = p; if (!back) show(p, p === 'type' ? SAY.type : p === 'win' ? SAY.win : ''); }
+  var reacting = '';
+  function setBase(p) { base = p; if (back && reacting === 'oops') { clearTimeout(back); back = null; }     /* «اقتربت! جرّب مرة أخرى» goes away the moment the assistant changes pose, e.g. at the end (Moaz 2026-12-09, every lab) */
+    if (!back) show(p, p === 'type' ? SAY.type : p === 'win' ? SAY.win : ''); }
   function react(p, ms) {
-    clearTimeout(back);
+    clearTimeout(back); reacting = p;
     show(p, SAY[p]);
     back = setTimeout(function () { back = null; show(base, base === 'type' ? SAY.type : ''); }, ms || 2600);
   }
-  function resetPose() { clearTimeout(back); back = null; base = 'hello'; show('hello', ''); }
+  function resetPose() { clearTimeout(back); back = null; reacting = ''; base = 'hello'; show('hello', ''); }
 
   /* a new step: hello for the first one, then point; the last step («أنهيت») is a win */
   var pushStep = push;
