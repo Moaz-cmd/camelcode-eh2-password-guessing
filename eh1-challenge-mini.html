@@ -2002,9 +2002,9 @@ body.cc-one-dev .cc-tip{animation:ccTipAboveBounce 1.5s ease-in-out infinite!imp
 @keyframes ccrelay{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.laptop.cc-relayout .cc-embedded .pc-screen{animation:none}}
 body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .pc-screen{right:1.4cqw}
-body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .dk-icons{--cell:11cqw}     /* as many columns as fit; smaller icons give more columns (Moaz 2026-11-13) */
-body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .dk-i{font-size:calc(max(10px,1.6cqw) * var(--dkz,1))}
-body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .dk-i .ic svg,body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .dk-i .ic img{width:calc(5cqw * var(--dkz,1));height:calc(5cqw * var(--dkz,1))}
+body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .dk-icons{--cell:11.8cqw}     /* as many columns as fit; smaller icons give more columns (Moaz 2026-11-13) */
+body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .dk-i{font-size:calc(max(10px,1.5cqw) * var(--dkz,1))}
+body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .dk-i .ic svg,body.cc-one-dev .laptop.cc-closed:not(.cc-peek) .cc-embedded .dk-i .ic img{width:calc(6.4cqw * var(--dkz,1));height:calc(6.4cqw * var(--dkz,1))}
 /* the answer box on its own row, «تحقق» and «تلميح» always side by side under it (Moaz 2026-11-13, every lab; also in styles.css) */
 .qin{flex-wrap:wrap!important;align-items:center}
 .qin .btn,.qin .qhintb{flex:none;white-space:nowrap}
@@ -3763,7 +3763,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     function tick() { clicks++; if (P.onClick) P.onClick(clicks); }
     function join(dir, name) { return dir === '/' ? '/' + name : dir + '/' + name; }
     function parentOf(abs) { return abs.replace(/\/[^\/]*$/, '') || '/'; }
-    function label(abs) { return abs === top ? rootName : rootName + abs.slice(top === '/' ? 0 : top.length).split('/').join(' › '); }
+    function label(abs) { return abs === top ? rootName : abs.slice(top === '/' ? 1 : top.length + 1).split('/').join(' › '); }   /* the path in a window starts at the folder, without a «Desktop» folder in front (Moaz 2026-12-09) */
     function icon(name, node, abs) {
       if (node.type === 'dir') return FOLDER;   /* every folder looks the same, like an ordinary folder */
       if (node.bin) return node.kind === 'sound' ? SOUND : (node.img != null && window.CC_GALLERY && CC_GALLERY[node.img] ? '<img src="' + CC_GALLERY[node.img] + '" alt="">' : IMG);
@@ -3886,7 +3886,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     $('.win-x', win).onclick = function () { if (isOn && !ro) { tick(); P.__deskWin = false; loc = top; winMax = false; winMin = false; view.hidden = true; viewMax = false; viewMin = false; render(); } };
     $('.wc-mx', win).onclick = function () { if (isOn && !ro) { tick(); winMax = !winMax; render(); } };
     $('.wc-mx', view).onclick = function () { if (isOn && !ro) { tick(); viewMax = !viewMax; render(); } };
-    function goUp() { loc = parentOf(loc); if (loc.length < top.length) loc = top; if (loc === top) P.__deskWin = true; render(); }
+    function goUp() { loc = parentOf(loc); if (loc.length < top.length) loc = top; if (loc === top) { P.__deskWin = false; winMax = false; winMin = false; view.hidden = true; viewMax = false; viewMin = false; } render(); }   /* up from a first-level folder shows the desktop, never a window called Desktop (Moaz 2026-12-09) */
     $('.win-up', win).onclick = function () {
       if (!isOn || ro) return; tick();
       goUp();
