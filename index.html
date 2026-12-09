@@ -5982,7 +5982,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
   }, 300);
 
   /* Moaz 2026-12-08, every lab: a command in a question's hint is framed like the commands in the instructions (a dark chip) and has the same
-     «نسخ الأمر لشاشة الأوامر» button after it. A chip counts as a command when its first word is a command word and the hint speaks of «الأمر». */
+     «نسخ الأمر» button after it. A chip counts as a command when its first word is a command word and the hint speaks of «الأمر». */
   var HL = (typeof CMDLABEL === 'string') ? CMDLABEL : 'نسخ الأمر';   /* the label this lab's own command button uses */
   setInterval(function () {
     [].forEach.call(document.querySelectorAll('.qhint:not([hidden])'), function (h) {

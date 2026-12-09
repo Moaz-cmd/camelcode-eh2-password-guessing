@@ -7571,7 +7571,7 @@ body.cc-web .laptop.fx-res-on.fx-res-on.fx-res-on .br.cc-embedded.cc-embedded{ri
   'use strict';
   if (window.__farhanCopy) return; window.__farhanCopy = 1;
   var CMDS = { guess: 1, display: 1, enter: 1, read: 1, back: 1, create: 1, open: 1, barq: 1, kashif: 1, sinnara: 1, clear: 1, help: 1, password: 1 };   /* sinnara: EH2 lab 5; password: «password generator», EH2 lab 3 (2026-11-24) */
-  var CMDLABEL = 'نسخ الأمر لشاشة الأوامر';   /* Farhan 2026-12-04: the same words as the fxui.js button in every lab: it drops the command into the command screen */
+  var CMDLABEL = 'نسخ الأمر';   /* Moaz 2026-12-09: the short label; the longer «لشاشة الأوامر» was Farhan's change for his simplified labs only, Moaz owns these labs */
   var IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
   var OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
   function copy(txt) {
@@ -7607,7 +7607,7 @@ body.cc-web .laptop.fx-res-on.fx-res-on.fx-res-on .br.cc-embedded.cc-embedded{ri
   }, 300);
 
   /* Moaz 2026-12-08, every lab: a command in a question's hint is framed like the commands in the instructions (a dark chip) and has the same
-     «نسخ الأمر لشاشة الأوامر» button after it. A chip counts as a command when its first word is a command word and the hint speaks of «الأمر». */
+     «نسخ الأمر» button after it. A chip counts as a command when its first word is a command word and the hint speaks of «الأمر». */
   var HL = (typeof CMDLABEL === 'string') ? CMDLABEL : 'نسخ الأمر';   /* the label this lab's own command button uses */
   setInterval(function () {
     [].forEach.call(document.querySelectorAll('.qhint:not([hidden])'), function (h) {
