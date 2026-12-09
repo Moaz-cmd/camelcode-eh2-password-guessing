@@ -5047,6 +5047,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   CC.site = {
     fitScale: function (w) { return w > 800 ? 0.8 : 0.7; },     /* the site laid out like a desktop page and drawn at 80% (70% beside the terminal): not too zoomed in, not too zoomed out (Moaz 2026-11-14) */
     host: SHOP.host, start: '/home', css: CSS, pages: pages,
+    newTab: { host: SHOP.host, path: '/home' },     /* the «+» button opens another tab on the shop's home page, like a real browser (Moaz 2026-12-09) */
     notFound: NOT_FOUND, notFoundTitle: 'الصفحة غير موجودة | ' + SHOP.name,
     error: '<p class="err">اسم المستخدم أو كلمة السر غير صحيحة</p>',
     redirects: { '/': '/home' },

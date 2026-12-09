@@ -5279,6 +5279,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 
   CC.site = {
     host: A.host, start: '/home', css: CSS, pages: build(),
+    newTab: { host: A.host, path: '/home' },     /* the «+» button opens another tab on the site's home page (Moaz 2026-12-09) */
     fitScale: 0.75,     /* Moaz 2026-11-20: the site is drawn at 75% so it is not zoomed in; the ⋮ menu still says 100% (its own zoom multiplies this) */
     notFound: NOT_FOUND, notFoundTitle: 'الصفحة غير موجودة | ' + A.name,
     error: ERR_ANY,
