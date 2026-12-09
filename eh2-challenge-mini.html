@@ -5050,7 +5050,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       '<button class="btn" type="submit">نشر العرض</button></form>{{error}}' + now + '</div>';
   }
   function panelHtml() {
-    return page('/login', '<section class="sec n"><div class="bar"><h2 style="margin:0">لوحة التحكم</h2></div><p class="lead">لقد دخلت إلى حساب مدير التسويق.</p>' +
+    return page('/login', '<section class="sec n"><div class="bar"><h2 style="margin:0">نظام الإدارة</h2></div><p class="lead">لقد دخلت إلى حساب مدير التسويق.</p>' +
       '<div class="two">' + offersHtml() +
       '<div class="pnl"><h3>' + I.note + ' طلبات الفرق</h3>' +
         '<div class="msg"><b>نادي الناشئين في الخور:</b> نحتاج 20 طقماً عنابياً و20 كرة تدريب قبل بداية الدوري.</div>' +
@@ -5087,7 +5087,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       if (path !== '/login') return null;
       var raw = (data.username || '').trim(), u = raw.toLowerCase(), p = data.password || '';
       if (CC.barqUnlocked && u === SHOP.salesEmail && p === SHOP.realPassword) {
-        pages['/login'] = { title: 'لوحة التحكم | ' + SHOP.name, html: function () { return panelHtml(); } };
+        pages['/login'] = { title: 'نظام الإدارة | ' + SHOP.name, html: function () { return panelHtml(); } };
         return { go: '/login' };
       }
       pages['/login'] = { title: 'تسجيل الدخول | ' + SHOP.name, html: page('/login', loginFormHtml(raw)) };
@@ -5573,8 +5573,8 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     q5: 'ما كلمة السر لحساب مدير التسويق على موقع المتجر؟', q5h: 'استخدم **أداة برق** على صفحة تسجيل الدخول مع بريد مدير التسويق والقائمة التي صنعها **مولّد كلمات السر**. إذا لم تجد الأداة كلمة السر تأكد من المعلومات التي أدخلتها في المولّد.',
     /* the last question is a task (Farhan's review, Moaz 2026-11-28): the student acts with the stolen account */
     q_task_open: 'لم تُنجز بعد', q_task_ok: 'تمت المهمة',
-    q6: 'مهمة: من **لوحة التحكم** في حساب مدير التسويق، أضف **عرض خصم** على أحد منتجات المتجر بنسبة من 1% إلى 99%، ثم افتح صفحة المنتجات لترى السعر الجديد.',
-    q6h: 'في لوحة التحكم اختر المنتج في قسم العروض، واكتب **نسبة الخصم** (رقم من 1 إلى 99)، ثم اضغط **نشر العرض**.',
+    q6: 'مهمة: من **نظام الإدارة** في حساب مدير التسويق، أضف **عرض خصم** على أحد منتجات المتجر بنسبة من 1% إلى 99%، ثم افتح صفحة المنتجات لترى السعر الجديد.',
+    q6h: 'في نظام الإدارة اختر المنتج في قسم العروض، واكتب **نسبة الخصم** (رقم من 1 إلى 99)، ثم اضغط **نشر العرض**.',
     /* the instruction moves on as the questions are answered (Moaz 2026-11-25): never named «التحدي الأول / الثاني». It starts with «هدفك اليوم». */
     t_goal: '**هدفك اليوم:** اختراق حساب مدير التسويق في متجر `camelcode.shop`. ابدأ بجمع **معلومات** عنه من الإنترنت: افتح **المتصفح** [[web]]، ثم أجب عن أسئلة التحدي على يسار الشاشة.',
     t_goal2: 'الآن افتح **شاشة الأوامر** [[term]] واستخدم **أداة مولّد كلمات السر** لتصنع قائمة كلمات سر من المعلومات التي جمعتها عن مدير التسويق. لعرض الأوامر المتاحة اكتب الأمر `help`.',
@@ -5607,11 +5607,11 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     m_unknown: 'أمر غير معروف. اكتب `help` لعرض قائمة الأوامر.',
     m_pg_opt: 'الأداة لا تأخذ خيارات؛ اكتب `password generator` وحدها، وستسألك عن معلومات الهدف.',
     m_b_opt: 'الخيار `{w}` غير موجود. أداة برق لا تحتاج إلى خيارات في هذا التحدي. الصيغة الصحيحة: `' + FORM + '`',
-    m_b_extra: 'الأمر فيه كلمات زائدة. بعد `barq` تأتي ثلاثة أجزاء فقط: صفحة الدخول، ثم البريد الإلكتروني، ثم الملف. الصيغة الصحيحة: `' + FORM + '`',
-    m_b_swap: 'ترتيب الأمر غير صحيح: اكتب صفحة الدخول أولاً، ثم البريد الإلكتروني، ثم الملف. الصيغة الصحيحة: `' + FORM + '`',
+    m_b_extra: 'الأمر فيه كلمات زائدة. بعد `barq` تأتي ثلاثة أجزاء فقط: صفحة تسجيل الدخول، ثم البريد الإلكتروني، ثم الملف. الصيغة الصحيحة: `' + FORM + '`',
+    m_b_swap: 'ترتيب الأمر غير صحيح: اكتب صفحة تسجيل الدخول أولاً، ثم البريد الإلكتروني، ثم الملف. الصيغة الصحيحة: `' + FORM + '`',
     m_b_badpage: '`{w}` ليس عنوان صفحة؛ يجب أن تكتب عنوان الصفحة مباشرة بعد `barq`، هكذا: `website/login`.',
     m_b_site: 'لم يتم العثور على الموقع `{w}`. الموقع المتاح في هذا التحدي هو `camelcode.shop`.',
-    m_b_page: 'لم يتم العثور على صفحة دخول في `{w}`. ابحث عن صفحة الدخول في قائمة الموقع.',
+    m_b_page: 'لم يتم العثور على صفحة تسجيل دخول في `{w}`. ابحث عن صفحة تسجيل الدخول في قائمة الموقع.',
     m_b_noatmail: 'هذا ليس بريداً إلكترونياً صحيحاً؛ يجب أن يحتوي على `@`، مثل `example@gmail.com`.',
     m_b_http: 'لا تكتب `https://` أو `http://` في الأمر: اكتب عنوان صفحة تسجيل الدخول كما يظهر في عنوان الموقع في المتصفح، يبدأ باسم الموقع.', m_b_sym: 'الأمر فيه رموز غير مدعومة. اكتب اسم الملف كما يظهر في `display`.',
     m_b_file: 'لم يتم العثور على `{w}`؛ يجب أن يكون اسم ملف كلمات سر. اعرض الملفات الموجودة باستخدام الأمر `display` لترى الاسم الصحيح.',
@@ -5619,10 +5619,10 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     bs_alone: 'كتبت `barq` وحده، ولم تحدد {miss}.',
     bs_wrote: 'كتبت {got}، لكن لم تحدد {miss}.',
     bs_none: 'لم تحدد {miss}.',
-    bs_unk: 'لم أفهم `{w}`: ليس عنوان صفحة دخول، ولا بريداً إلكترونياً، ولا اسم ملف.',
-    bs_site: '`{w}` اسم موقع فقط؛ اكتب صفحة الدخول هكذا: اسم الموقع ثم `/` ثم اسم الصفحة.',
-    bs_p_page: 'صفحة الدخول `{w}`', bs_p_mail: 'البريد الإلكتروني `{w}`', bs_p_file: 'ملف كلمات السر `{w}`',
-    bs_n_page: 'صفحة الدخول', bs_n_mail: 'البريد الإلكتروني', bs_n_file: 'ملف كلمات السر',
+    bs_unk: 'لم أفهم `{w}`: ليس عنوان صفحة تسجيل دخول، ولا بريداً إلكترونياً، ولا اسم ملف.',
+    bs_site: '`{w}` اسم موقع فقط؛ اكتب صفحة تسجيل الدخول هكذا: اسم الموقع ثم `/` ثم اسم الصفحة.',
+    bs_p_page: 'صفحة تسجيل الدخول `{w}`', bs_p_mail: 'البريد الإلكتروني `{w}`', bs_p_file: 'ملف كلمات السر `{w}`',
+    bs_n_page: 'صفحة تسجيل الدخول', bs_n_mail: 'البريد الإلكتروني', bs_n_file: 'ملف كلمات السر',
     bs_form: 'الصيغة الصحيحة: `' + FORM + '`',
     /* Farhan's comment 9 (every tool, every lab): the parts and why each is there; general placeholders only, never the answers (challenge rule) */
     b_parts: 'أمر `barq` يتكوّن من أربعة أجزاء:\n- `barq`: اسم الأداة التي تجرّب كلمات السر.\n- `website/login`: صفحة تسجيل الدخول التي تجرّب عليها الأداة.\n- `example@gmail.com`: البريد الإلكتروني لحساب الهدف.\n- `passwords.txt`: الملف الذي فيه قائمة كلمات السر.',
@@ -5631,7 +5631,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     cele_i: 'أهم ما قمت به:',
     cele_1: 'جمعت **معلومات** عن الهدف من **مصادر عامة** على الإنترنت، وتأكدت من هويته رغم وجود أشخاص آخرين بالاسم نفسه.',
     cele_2: 'استخدمت **مولّد كلمات السر** لتصنع من معلوماته الشخصية قائمة كلمات سر محتملة.',
-    cele_3: 'استخدمت **أداة برق** مع القائمة لتجد كلمة السر، ودخلت إلى لوحة تحكم المتجر.',
+    cele_3: 'استخدمت **أداة برق** مع القائمة لتجد كلمة السر، ودخلت إلى نظام إدارة المتجر.',
     cele_b: 'متابعة',
     w1: 'من هنا تختار طريقتك في التعلم: «تعلم ذاتي» أو «تعلم بإشراف مدرب».', w2: 'هذا المتصفح.',
     w3: 'هنا تكتب الأمر في شاشة الأوامر ثم تضغط Enter. اكتب help لعرض قائمة الأوامر.', w6: 'زر «؟» يعرّفك على أجزاء الدرس.'
@@ -5872,9 +5872,9 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
         return { info: { cmd: 'gen_start' } };
       }
       if (c === 'barq') {
-        for (i = 0; i < args.length; i++) if (args[i].charAt(0) === '-' && args[i].length > 1) return { err: bErr(CC.t('m_b_opt', { w: args[i] })) };
+      args = args.filter(function (a) { return !(a.charAt(0) === '-' && a.length > 1); });   /* Barq ignores options: never an error (Moaz 2026-12-09) */
         if (args.length > 3) return { err: bErr(CC.t('m_b_extra')) };
-        for (i = 0; i < args.length; i++) if (/^https?:/i.test(args[i]) || args[i].indexOf('://') >= 0) return { err: bErr(CC.t('m_b_http')) };
+      args = args.map(function (a) { return a.replace(/^https?:\/\//i, ''); });   /* https:// is dropped: never an error (Moaz 2026-12-09) */
         if (args.length < 3) return { err: bErr(barqShort(args)) };
         var pg = args[0].replace(/\/+$/, '').toLowerCase(), em = args[1].toLowerCase(), fl = args[2];
         if (!isPage(pg)) { if (args.some(isPage)) return { err: bErr(CC.t('m_b_swap')) }; return { err: bErr(CC.t('m_b_badpage', { w: pg })) }; }
