@@ -4065,6 +4065,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       if (inp !== thEl) { thShow(thEl, true); thEl = inp; if (inp.dataset.ccPh == null) inp.dataset.ccPh = inp.placeholder || ''; inp.placeholder = ''; }   /* the box's own placeholder steps aside while the hint types */
       var g = d.getElementById('cc-th');
       if (!g) { g = d.createElement('span'); g.id = 'cc-th'; g.setAttribute('aria-hidden', 'true'); d.body.appendChild(g); }
+      if (d.activeElement === inp) { g.textContent = ''; thShow(inp, true); return; }   /* the hint goes away when he clicks the box, not when he starts writing (Moaz 2026-12-09, every lab) */
       var w = d.defaultView, cs = w.getComputedStyle(inp), r = inp.getBoundingClientRect();
       g.style.cssText = 'position:absolute;pointer-events:none;white-space:pre;overflow:hidden;z-index:50;box-sizing:border-box;color:rgba(95,100,117,.5);' +
         'left:' + (r.left + w.scrollX) + 'px;top:' + (r.top + w.scrollY) + 'px;width:' + r.width + 'px;height:' + r.height + 'px;' +
@@ -6907,7 +6908,7 @@ window.CC_MISSION = {"plain":true,"openBrowserTip":"افتح المتصفح لت
     bot.innerHTML = '<span class="cc-qbot-arr"></span><span class="cc-qbot-av"><span class="cc-qbot-img"></span></span><span class="cc-qbot-say"></span>';
     var sayEl = bot.querySelector('.cc-qbot-say'), arrEl = bot.querySelector('.cc-qbot-arr'), timer = null;
     function react(pose, row, ms) {
-      if (!row || document.body.classList.contains('cc-plain')) return;     /* no «أحسنت» / «اقتربت!» / «فكّر معي» in a challenge (D1) */
+      if (!row || (document.body.classList.contains('cc-plain') && pose !== 'yes' && pose !== 'oops')) return;     /* a challenge: only the right / wrong answer character shows (Moaz 2026-12-09), never «فكّر معي» */
       if (bot.parentNode !== wrapEl) wrapEl.appendChild(bot);
       bot.__row = row;
       var k = wrapEl.clientWidth / Math.max(1, wrapEl.getBoundingClientRect().width);      /* screen px -> page px (the page is zoomed) */
@@ -7675,7 +7676,7 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
   'use strict';
   if (window.__farhanCopy) return; window.__farhanCopy = 1;
   var CMDS = { guess: 1, display: 1, enter: 1, read: 1, back: 1, create: 1, open: 1, barq: 1, kashif: 1, sinnara: 1, clear: 1, help: 1, password: 1 };   /* sinnara: EH2 lab 5; password: «password generator», EH2 lab 3 (2026-11-24) */
-  var CMDLABEL = 'نسخ الأمر';   /* Farhan 2026-12-04: the same words as the fxui.js button in every lab: it drops the command into the command screen */
+  var CMDLABEL = 'نسخ الأمر';   /* Moaz 2026-12-09: the short label; the longer «لشاشة الأوامر» was Farhan's change for his simplified labs only, Moaz owns these labs */
   var IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
   var OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
   function copy(txt) {

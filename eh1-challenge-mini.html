@@ -3455,7 +3455,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
   }
   var SIG = '<svg viewBox="0 0 17 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.7" y="5.5" width="3" height="6.5" rx="1"/><rect x="9.4" y="3" width="3" height="9" rx="1"/><rect x="14" y="0" width="3" height="12" rx="1"/></svg>';
   var WIFI = '<svg viewBox="0 0 16 12" fill="#fff"><path d="M2.3 5.2a8 8 0 0111.4 0M4.6 7.6a4.8 4.8 0 016.8 0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="10.4" r="1.4"/></svg>';
-  var BAT = '<svg viewBox="0 0 27 12" fill="#fff"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#fff" opacity=".6"/><rect x="2.5" y="2.5" width="14.8" height="7" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".7"/></svg>';
+  var BAT = '<svg viewBox="0 0 27 12" fill="#fff"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#fff" opacity=".6"/><rect x="2.5" y="2.5" width="11.5" height="7" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".7"/></svg>';
 
   var makePhone = function () {
     var P = { kind: 'digits', len: 4, entered: '', locked: true, busy: false };
@@ -6063,7 +6063,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي الأول: �
     bot.innerHTML = '<span class="cc-qbot-arr"></span><span class="cc-qbot-av"><span class="cc-qbot-img"></span></span><span class="cc-qbot-say"></span>';
     var sayEl = bot.querySelector('.cc-qbot-say'), arrEl = bot.querySelector('.cc-qbot-arr'), timer = null;
     function react(pose, row, ms) {
-      if (!row || document.body.classList.contains('cc-plain')) return;     /* no «أحسنت» / «اقتربت!» / «فكّر معي» in a challenge (D1) */
+      if (!row || (document.body.classList.contains('cc-plain') && pose !== 'yes' && pose !== 'oops')) return;     /* a challenge: only the right / wrong answer character shows (Moaz 2026-12-09), never «فكّر معي» */
       if (bot.parentNode !== wrapEl) wrapEl.appendChild(bot);
       bot.__row = row;
       var k = wrapEl.clientWidth / Math.max(1, wrapEl.getBoundingClientRect().width);      /* screen px -> page px (the page is zoomed) */
@@ -6786,7 +6786,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
   'use strict';
   if (window.__farhanCopy) return; window.__farhanCopy = 1;
   var CMDS = { guess: 1, display: 1, enter: 1, read: 1, back: 1, create: 1, open: 1, barq: 1, kashif: 1, sinnara: 1, clear: 1, help: 1, password: 1 };   /* sinnara: EH2 lab 5; password: «password generator», EH2 lab 3 (2026-11-24) */
-  var CMDLABEL = 'نسخ الأمر';   /* Farhan 2026-12-04: the same words as the fxui.js button in every lab: it drops the command into the command screen */
+  var CMDLABEL = 'نسخ الأمر';   /* Moaz 2026-12-09: the short label; the longer «لشاشة الأوامر» was Farhan's change for his simplified labs only, Moaz owns these labs */
   var IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
   var OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
   function copy(txt) {
@@ -6999,6 +6999,24 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
     if (!bag.length) refill();
     var p = bag.pop(); if (id != null) given[id] = p; return p;
   };
+})();
+
+/* the form line in `help` («الصيغة: kashif website pages.txt», «الصيغة: barq ...») is a command: it gets the same gold command frame as the examples
+   of the other commands (Moaz 2026-12-09, every lab with Kashif or Barq) */
+(function () {
+  function fix(root) {
+    if (!root || !root.querySelectorAll) return;
+    [].forEach.call(root.querySelectorAll('.hlp .hl-x'), function (x) {
+      if (x.querySelector('code') || x.dataset.ccForm) return;
+      var m = x.textContent.match(/^(الصيغة:\s*)([\u2066-\u2069]*[A-Za-z][^\u0600-\u06FF]*)$/);
+      if (!m) return;
+      x.dataset.ccForm = '1'; x.textContent = '';
+      var c = document.createElement('code'); c.textContent = m[2].replace(/[\u2066-\u2069]/g, '').trim();
+      x.appendChild(document.createTextNode(m[1])); x.appendChild(c);
+    });
+  }
+  new MutationObserver(function (ms) { ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) fix(n.classList && n.classList.contains('hlp') ? n.parentNode : n); }); }); })
+    .observe(document.body, { childList: true, subtree: true });
 })();
 
 /* Farhan 2026-11-19, for labs with the phone: the student may type the phone's password with the real keyboard

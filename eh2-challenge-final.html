@@ -6880,7 +6880,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
     bot.innerHTML = '<span class="cc-qbot-arr"></span><span class="cc-qbot-av"><span class="cc-qbot-img"></span></span><span class="cc-qbot-say"></span>';
     var sayEl = bot.querySelector('.cc-qbot-say'), arrEl = bot.querySelector('.cc-qbot-arr'), timer = null;
     function react(pose, row, ms) {
-      if (!row || document.body.classList.contains('cc-plain')) return;     /* no «أحسنت» / «اقتربت!» / «فكّر معي» in a challenge (D1) */
+      if (!row || (document.body.classList.contains('cc-plain') && pose !== 'yes' && pose !== 'oops')) return;     /* a challenge: only the right / wrong answer character shows (Moaz 2026-12-09), never «فكّر معي» */
       if (bot.parentNode !== wrapEl) wrapEl.appendChild(bot);
       bot.__row = row;
       var k = wrapEl.clientWidth / Math.max(1, wrapEl.getBoundingClientRect().width);      /* screen px -> page px (the page is zoomed) */
