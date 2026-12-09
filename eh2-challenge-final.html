@@ -5449,7 +5449,7 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
           if (document.querySelector('.overlay')) return;
           clearInterval(iv2);
           CC.emit('complete', { lab: 'eh2-challenge-final' });
-          CC.celebrate(CC.t('cele_h'), CC.t('cele_i'), [CC.t('cele_1'), CC.t('cele_2'), CC.t('cele_3')], CC.t('cele_b'));
+          Promise.resolve(CC.celebrate(CC.t('cele_h'), CC.t('cele_i'), [CC.t('cele_1'), CC.t('cele_2'), CC.t('cele_3')], CC.t('cele_b'))).then(function () { L.task(CC.t('t_done')); });   /* the last step decodes in the panel after «متابعة», as in every lab (Moaz 2026-12-09) */
         }, 400);
       };
     })();

@@ -5521,7 +5521,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
           if (document.querySelector('.overlay')) return;
           clearInterval(iv);
           CC.emit('complete', { lab: 'eh1-challenge-final' });
-          CC.celebrate(CC.t('cele_h'), CC.t('cele_i'), [CC.t('cele_1'), CC.t('cele_2'), CC.t('cele_3')], CC.t('cele_b'));   /* no third instruction at the end (as in the mini challenge) */
+          Promise.resolve(CC.celebrate(CC.t('cele_h'), CC.t('cele_i'), [CC.t('cele_1'), CC.t('cele_2'), CC.t('cele_3')], CC.t('cele_b'))).then(function () { L.task(CC.t('t_done')); });   /* the last step decodes in the panel after «متابعة», as in every lab (Moaz 2026-12-09) */
         }, 400);
       };
     })();
