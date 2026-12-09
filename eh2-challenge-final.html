@@ -5590,7 +5590,7 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
       if (!args.length) s = CC.t('bs_alone', { miss: m });
       else if (got.length) s = CC.t('bs_wrote', { got: got.join(' و'), miss: m });
       else s = CC.t('bs_none', { miss: m });
-      return CC.t('bs_head') + (notes.length ? notes.join(' ') + ' ' : '') + s;
+      return CC.t('bs_head') + (notes.length ? notes.join(' ') + ' ' : '') + s + (has.mail ? '' : ' يحتاج برق إلى معرفة الحساب الذي تريد اختراقه.');
     }
     function barqCheck(args) {
       var i;

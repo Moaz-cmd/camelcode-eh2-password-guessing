@@ -5835,7 +5835,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       if (!args.length) s = CC.t('bs_alone', { miss: m });
       else if (got.length) s = CC.t('bs_wrote', { got: got.join(' و'), miss: m });
       else s = CC.t('bs_none', { miss: m });
-      return CC.t('bs_head') + (notes.length ? notes.join(' ') + ' ' : '') + s + ' ' + CC.t('bs_form');
+      return CC.t('bs_head') + (notes.length ? notes.join(' ') + ' ' : '') + s + (has.mail ? '' : ' يحتاج برق إلى معرفة الحساب الذي تريد اختراقه.') + ' ' + CC.t('bs_form');
     }
 
     /* a wrong barq command: the mistake, then the parts and why each is there, then the correct form */

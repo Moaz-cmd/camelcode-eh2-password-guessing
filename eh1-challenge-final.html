@@ -5611,7 +5611,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       if (!args.length) s = CC.t('bs_alone', { miss: m });
       else if (got.length) s = CC.t('bs_wrote', { got: got.join(' و'), miss: m });
       else s = CC.t('bs_none', { miss: m });
-      return CC.t('bs_head') + (notes.length ? notes.join(' ') + ' ' : '') + s + ' ' + CC.t('bs_form');     /* a word that is not understood comes first */
+      return CC.t('bs_head') + (notes.length ? notes.join(' ') + ' ' : '') + s + (has.mail ? '' : ' يحتاج برق إلى معرفة الحساب الذي تريد اختراقه.') + ' ' + CC.t('bs_form');     /* a word that is not understood comes first */
     }
     async function run(raw) {
       var tk = raw.trim().split(/\s+/), c = tk[0], args = tk.slice(1), i;
