@@ -5157,8 +5157,10 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     replay: 'إعادة التدريب',
     cele_h: 'أحسنت! أجبت عن كل الأسئلة',
     cele_i: 'أهم ما تعلمته في هذا الدرس:',
-    cele_0: 'الموقع يتكوّن من صفحات، ولكل صفحة عنوان؛ بعضها **عامة** تظهر في قائمة الموقع، وبعضها **سرية** لا تظهر ويمكن الوصول إليها بكتابة عنوانها.',
-    cele_1: 'يستخدم الهاكر **أداة كاشف** مع ملف أسماء الصفحات ليجرّب مئات الأسماء بسرعة ويكتشف **الصفحات السرية**.',
+    cele_0: 'لكل صفحة في الموقع **اسم** يظهر في عنوان الموقع، مثل `camelcode.shop/home`، ويتغيّر العنوان عندما تنتقل إلى صفحة جديدة.',
+    cele_1: 'الصفحات **العامة** تظهر في أزرار الموقع، أما الصفحات **السرية** فلا تظهر للعامة، ولا تصل إليها إلا إذا كتبت عنوانها بنفسك.',
+    cele_2: 'تخمين أسماء الصفحات السرية يدوياً يعتمد على الحظ ويأخذ وقتاً طويلاً، فيحتاج الهاكر إلى أداة تفعل ذلك بسرعة.',
+    cele_3: '**أداة كاشف** تجرّب كل أسماء الصفحات الموجودة في ملف مثل `pages.txt` على الموقع، وتعرض الصفحات الموجودة فعلاً، ومنها صفحات سرية فيها معلومات حساسة.',
     cele_b: 'متابعة',
     /* first-run walkthrough: interface only */
     w1: 'هنا تبدّل بين «تعلم ذاتي» و«تعلم بإشراف مدرب».', w2: 'هذا متصفح يعرض الموقع التجريبي. تصفّح صفحاته وانظر إلى العنوان في الأعلى.',
@@ -5230,7 +5232,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
           if (!st.finished || document.querySelector('.overlay')) return;
           clearInterval(iv);
           CC.emit('step', { id: 'celebrate' });
-          Promise.resolve(CC.celebrate(CC.t('cele_h'), CC.t('cele_i'), [CC.t('cele_0'), CC.t('cele_1')], CC.t('cele_b'))).then(function () { if (CC.Q.items === items || typeof items === 'undefined') L.task(CC.t('t_done')); });   /* the end step (and the panel's celebration) only after «متابعة» on the card (Moaz 2026-11-13) */
+          Promise.resolve(CC.celebrate(CC.t('cele_h'), CC.t('cele_i'), [CC.t('cele_0'), CC.t('cele_1'), CC.t('cele_2'), CC.t('cele_3')], CC.t('cele_b'))).then(function () { if (CC.Q.items === items || typeof items === 'undefined') L.task(CC.t('t_done')); });   /* the end step (and the panel's celebration) only after «متابعة» on the card (Moaz 2026-11-13) */
         }, 400);
       };
     })();
