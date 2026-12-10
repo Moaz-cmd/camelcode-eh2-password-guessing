@@ -2727,7 +2727,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
           hpos++; inp.value = hpos === hist.length ? draft : hist[hpos]; ghostRender();
         } else if (e.key === 'Tab') {
           e.preventDefault();
-          if (L.tabFn) { var nv = L.tabFn(inp.value); if (nv != null) { inp.value = nv; ghostRender(); } }
+          if (L.tabFn) { var nv = L.tabFn(inp.value); if (nv != null) { inp.value = nv; ghostRender(); var n = nv.length; try { inp.setSelectionRange(n, n); } catch (x) { } setTimeout(function () { try { inp.setSelectionRange(n, n); } catch (x) { } }, 0); } }
         }
       });
     }
@@ -5332,8 +5332,8 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     q4: 'ما كلمة السر الخاصة ببريد مسؤول التسجيل؟', q4h: 'شغّل **أداة برق** على صفحة دخول الموظفين التي وجدتها أداة كاشف، مع بريد مسؤول التسجيل و**ملف كلمات السر**.',
     q5: 'في أي شهر يبدأ معسكر الأمن السيبراني؟', q5h: 'سجّل الدخول إلى **صفحة دخول الموظفين** بالبريد الإلكتروني وكلمة السر، ثم اقرأ **الرسائل الداخلية**.',
     /* the two instructions */
-    t_p1: '**التحدي الأول:** عليك أن تخترق موقع `academy.camelcode.qa`، اكتشف **الصفحات السرية** فيه باستخدام **أداة كاشف**، ثم أجب عن أسئلة التحدي على يسار الشاشة. ستجد الملفات التي ستحتاجها داخل مجلدات على سطح المكتب. لعرض قائمة **الأوامر المتاحة** اكتب الأمر `help`.',     /* Moaz 2026-11-14 */
-    t_p2: '**التحدي الثاني:** قم باستخدام **أداة برق** لاختراق **حساب موظف** داخل الموقع. ستجد الملفات المطلوبة داخل مجلدات على سطح المكتب، وأجب عن الأسئلة الجديدة.',     /* Moaz 2026-11-14 */
+    t_p1: '**المرحلة الأولى:** عليك أن تخترق موقع `academy.camelcode.qa`، اكتشف **الصفحات السرية** فيه باستخدام **أداة كاشف**، ثم أجب عن أسئلة التحدي على يسار الشاشة. ستجد الملفات التي ستحتاجها داخل مجلدات على سطح المكتب. لعرض قائمة **الأوامر المتاحة** اكتب الأمر `help`.',     /* Moaz 2026-11-14 */
+    t_p2: '**المرحلة الثانية:** قم باستخدام **أداة برق** لاختراق **حساب موظف** داخل الموقع. ستجد الملفات المطلوبة داخل مجلدات على سطح المكتب، وأجب عن الأسئلة الجديدة.',     /* Moaz 2026-11-14 */
     t_done: 'أحسنت! أنهيت التحدي النهائي.',
     e_k_run: 'أداة كاشف تجرّب الأسماء الآن...', e_b_run: 'أداة برق تجرّب كلمات السر الآن...',
     /* tokens explained under the command */
@@ -5732,7 +5732,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 
 </script>
 <script id="cc-addon">
-window.CC_MISSION = {"plain":true,"openBrowserTip":"افتح المتصفح لتصل إلى موقع الأكاديمية","stages":[{"label":"التحدي الأول: الصفحات السرية","keys":["t_p1"]},{"label":"التحدي الثاني: دخول الموظفين","keys":["t_p2"]}],"doneKey":"t_done","doneLabel":"أكملت جميع المهام","ordinals":[],"coach":[],"cmdTip":"اكتب الأمر هنا ليتم تنفيذه على الحاسوب"};
+window.CC_MISSION = {"plain":true,"openBrowserTip":"افتح المتصفح لتصل إلى موقع الأكاديمية","stages":[{"label":"المرحلة الأولى: الصفحات السرية","keys":["t_p1"]},{"label":"المرحلة الثانية: دخول الموظفين","keys":["t_p2"]}],"doneKey":"t_done","doneLabel":"أكملت جميع المهام","ordinals":[],"coach":[],"cmdTip":"اكتب الأمر هنا ليتم تنفيذه على الحاسوب"};
 /* CamelCode brand add-on (goes with engine/skin-brand.css; inserted by tools/skin.js).
    1. The lab title moves into the top bar, so the page fits a 16:9 window.
    2. Instructions get their own column («خطوات المهمة») on the reading-start side, away from the questions: every
@@ -7862,6 +7862,9 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
     if (nv == null || nv === v) return;
     i.value = nv; try { i.setSelectionRange(nv.length, nv.length); } catch (x) { }
     i.dispatchEvent(new Event('input', { bubbles: true }));
+    /* Moaz 2026-12-10: after Tab the text cursor sits at the end of the completed word (again after the input handlers and a frame, in case one moved it) */
+    var toEnd = function () { try { var n = i.value.length; i.setSelectionRange(n, n); } catch (x) { } };
+    toEnd(); setTimeout(toEnd, 0); if (window.requestAnimationFrame) requestAnimationFrame(toEnd);
   }, true);
 })();
 

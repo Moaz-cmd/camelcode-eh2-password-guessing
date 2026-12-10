@@ -2727,7 +2727,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
           hpos++; inp.value = hpos === hist.length ? draft : hist[hpos]; ghostRender();
         } else if (e.key === 'Tab') {
           e.preventDefault();
-          if (L.tabFn) { var nv = L.tabFn(inp.value); if (nv != null) { inp.value = nv; ghostRender(); } }
+          if (L.tabFn) { var nv = L.tabFn(inp.value); if (nv != null) { inp.value = nv; ghostRender(); var n = nv.length; try { inp.setSelectionRange(n, n); } catch (x) { } setTimeout(function () { try { inp.setSelectionRange(n, n); } catch (x) { } }, 0); } }
         }
       });
     }
@@ -4547,8 +4547,8 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
     gui_lock: 'أجب عن السؤال باستخدام شاشة الأوامر فقط',
     gui_no_write: 'للكتابة داخل الملف في هذا التحدي استخدم شاشة الأوامر.',
     /* the two instructions */
-    t_p1: '**التحدي الأول:** لديك هاتف مقفل بكلمة سر من 5 أرقام. اخترقه عن طريق إيجاد **كلمة السر الصحيحة** ثم أجب عن أسئلة التحدي على يسار الشاشة. لعرض قائمة **الأوامر المتاحة** اكتب الأمر `help`.',
-    t_p2: '**التحدي الثاني:** عليك أن تستكشف ملفات ومجلدات الحاسوب وتجيب عن الأسئلة الجديدة عن طريق استخدام **شاشة الأوامر فقط**. لعرض قائمة **الأوامر المتاحة** اكتب الأمر `help`.',
+    t_p1: '**المرحلة الأولى:** لديك هاتف مقفل بكلمة سر من 5 أرقام. اخترقه عن طريق إيجاد **كلمة السر الصحيحة** ثم أجب عن أسئلة التحدي على يسار الشاشة. لعرض قائمة **الأوامر المتاحة** اكتب الأمر `help`.',
+    t_p2: '**المرحلة الثانية:** عليك أن تستكشف ملفات ومجلدات الحاسوب وتجيب عن الأسئلة الجديدة عن طريق استخدام **شاشة الأوامر فقط**. لعرض قائمة **الأوامر المتاحة** اكتب الأمر `help`.',
     t_done: 'أحسنت! أنهيت التحدي المصغّر.',
     /* the guess tool */
     tk_guess: 'خمّن', tk_password: 'كلمة السر', tk_len: 'عدد خانات كلمة السر', tk_clear: 'امسح الشاشة',
@@ -4887,7 +4887,7 @@ window.CC_GALLERY=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGB
 
 </script>
 <script id="cc-addon">
-window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي الأول: اختراق الهاتف","keys":["t_p1"]},{"label":"التحدي الثاني: ملفات الحاسوب","keys":["t_p2"]}],"doneKey":"t_done","doneLabel":"أكملت جميع المهام","ordinals":[],"coach":[],"cmdTip":"اكتب الأمر هنا ليتم تنفيذه على الحاسوب"};
+window.CC_MISSION = {"plain":true,"stages":[{"label":"المرحلة الأولى: اختراق الهاتف","keys":["t_p1"]},{"label":"المرحلة الثانية: ملفات الحاسوب","keys":["t_p2"]}],"doneKey":"t_done","doneLabel":"أكملت جميع المهام","ordinals":[],"coach":[],"cmdTip":"اكتب الأمر هنا ليتم تنفيذه على الحاسوب"};
 /* CamelCode brand add-on (goes with engine/skin-brand.css; inserted by tools/skin.js).
    1. The lab title moves into the top bar, so the page fits a 16:9 window.
    2. Instructions get their own column («خطوات المهمة») on the reading-start side, away from the questions: every
@@ -6972,6 +6972,9 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
     if (nv == null || nv === v) return;
     i.value = nv; try { i.setSelectionRange(nv.length, nv.length); } catch (x) { }
     i.dispatchEvent(new Event('input', { bubbles: true }));
+    /* Moaz 2026-12-10: after Tab the text cursor sits at the end of the completed word (again after the input handlers and a frame, in case one moved it) */
+    var toEnd = function () { try { var n = i.value.length; i.setSelectionRange(n, n); } catch (x) { } };
+    toEnd(); setTimeout(toEnd, 0); if (window.requestAnimationFrame) requestAnimationFrame(toEnd);
   }, true);
 })();
 

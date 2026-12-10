@@ -2727,7 +2727,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
           hpos++; inp.value = hpos === hist.length ? draft : hist[hpos]; ghostRender();
         } else if (e.key === 'Tab') {
           e.preventDefault();
-          if (L.tabFn) { var nv = L.tabFn(inp.value); if (nv != null) { inp.value = nv; ghostRender(); } }
+          if (L.tabFn) { var nv = L.tabFn(inp.value); if (nv != null) { inp.value = nv; ghostRender(); var n = nv.length; try { inp.setSelectionRange(n, n); } catch (x) { } setTimeout(function () { try { inp.setSelectionRange(n, n); } catch (x) { } }, 0); } }
         }
       });
     }
@@ -5757,7 +5757,7 @@ window.CC_MISSION = {"stages":[{"label":"واجهة المستخدم","keys":["t
     bot.innerHTML = '<span class="cc-qbot-arr"></span><span class="cc-qbot-av"><span class="cc-qbot-img"></span></span><span class="cc-qbot-say"></span>';
     var sayEl = bot.querySelector('.cc-qbot-say'), arrEl = bot.querySelector('.cc-qbot-arr'), timer = null;
     function react(pose, row, ms) {
-      if (!row || document.body.classList.contains('cc-plain')) return;     /* no «أحسنت» / «اقتربت!» / «فكّر معي» in a challenge (D1) */
+      if (!row || (document.body.classList.contains('cc-plain') && pose !== 'yes' && pose !== 'oops')) return;     /* a challenge: only the right / wrong answer character shows (Moaz 2026-12-09), never «فكّر معي» */
       if (bot.parentNode !== wrapEl) wrapEl.appendChild(bot);
       bot.__row = row;
       var k = wrapEl.clientWidth / Math.max(1, wrapEl.getBoundingClientRect().width);      /* screen px -> page px (the page is zoomed) */
@@ -6700,6 +6700,9 @@ body.cc-one-dev .laptop.cc-os.fx-term-full .lscreen .cs{left:1.4cqw!important}
     if (nv == null || nv === v) return;
     i.value = nv; try { i.setSelectionRange(nv.length, nv.length); } catch (x) { }
     i.dispatchEvent(new Event('input', { bubbles: true }));
+    /* Moaz 2026-12-10: after Tab the text cursor sits at the end of the completed word (again after the input handlers and a frame, in case one moved it) */
+    var toEnd = function () { try { var n = i.value.length; i.setSelectionRange(n, n); } catch (x) { } };
+    toEnd(); setTimeout(toEnd, 0); if (window.requestAnimationFrame) requestAnimationFrame(toEnd);
   }, true);
 })();
 
@@ -6727,6 +6730,24 @@ body.cc-one-dev .laptop.cc-os.fx-term-full .lscreen .cs{left:1.4cqw!important}
     if (!bag.length) refill();
     var p = bag.pop(); if (id != null) given[id] = p; return p;
   };
+})();
+
+/* the form line in `help` («الصيغة: kashif website pages.txt», «الصيغة: barq ...») is a command: it gets the same gold command frame as the examples
+   of the other commands (Moaz 2026-12-09, every lab with Kashif or Barq) */
+(function () {
+  function fix(root) {
+    if (!root || !root.querySelectorAll) return;
+    [].forEach.call(root.querySelectorAll('.hlp .hl-x'), function (x) {
+      if (x.querySelector('code') || x.dataset.ccForm) return;
+      var m = x.textContent.match(/^(الصيغة:\s*)([\u2066-\u2069]*[A-Za-z][^\u0600-\u06FF]*)$/);
+      if (!m) return;
+      x.dataset.ccForm = '1'; x.textContent = '';
+      var c = document.createElement('code'); c.textContent = m[2].replace(/[\u2066-\u2069]/g, '').trim();
+      x.appendChild(document.createTextNode(m[1])); x.appendChild(c);
+    });
+  }
+  new MutationObserver(function (ms) { ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) fix(n.classList && n.classList.contains('hlp') ? n.parentNode : n); }); }); })
+    .observe(document.body, { childList: true, subtree: true });
 })();
 
 /* Farhan 2026-11-20 (EH1 lab 2): `create file.txt 10` used to put all the files on the desktop at once.

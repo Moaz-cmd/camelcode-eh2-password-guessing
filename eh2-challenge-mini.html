@@ -2727,7 +2727,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
           hpos++; inp.value = hpos === hist.length ? draft : hist[hpos]; ghostRender();
         } else if (e.key === 'Tab') {
           e.preventDefault();
-          if (L.tabFn) { var nv = L.tabFn(inp.value); if (nv != null) { inp.value = nv; ghostRender(); } }
+          if (L.tabFn) { var nv = L.tabFn(inp.value); if (nv != null) { inp.value = nv; ghostRender(); var n = nv.length; try { inp.setSelectionRange(n, n); } catch (x) { } setTimeout(function () { try { inp.setSelectionRange(n, n); } catch (x) { } }, 0); } }
         }
       });
     }
@@ -8072,6 +8072,9 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
     if (nv == null || nv === v) return;
     i.value = nv; try { i.setSelectionRange(nv.length, nv.length); } catch (x) { }
     i.dispatchEvent(new Event('input', { bubbles: true }));
+    /* Moaz 2026-12-10: after Tab the text cursor sits at the end of the completed word (again after the input handlers and a frame, in case one moved it) */
+    var toEnd = function () { try { var n = i.value.length; i.setSelectionRange(n, n); } catch (x) { } };
+    toEnd(); setTimeout(toEnd, 0); if (window.requestAnimationFrame) requestAnimationFrame(toEnd);
   }, true);
 })();
 
