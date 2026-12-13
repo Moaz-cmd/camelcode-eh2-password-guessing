@@ -5410,6 +5410,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     q_h: 'أسئلة التحدي', q_prog: '{n} من {t}', q_ph: 'اكتب إجابتك هنا', q_send: 'تحقق', q_hint: 'تلميح',
     q_ok: 'إجابة صحيحة', q_no: 'إجابة غير صحيحة، حاول مرة أخرى', q_empty: 'اكتب إجابتك أولاً، ثم اضغط «تحقق»',
     q1: 'ما هو رابط الصفحة المزيفة الذي صنعته أداة صنّارة؟', q1h: '• افتح **شاشة الأوامر** [[term]].\n• انظر إلى السطر «الرابط» في نتيجة أداة صنّارة.\n• اكتب الرابط هنا للإجابة عن السؤال.',
+    qu: 'ما هو اسم المستخدم الذي كتبه صالح في الصفحة المزيفة؟', quh: '• افتح **شاشة الأوامر** [[term]].\n• انظر إلى السطر «اسم المستخدم» في نتيجة أداة صنّارة.\n• يمكنك أيضاً قراءة الملف `account.txt` على سطح المكتب.\n• اكتب اسم المستخدم هنا للإجابة عن السؤال.',
     q2: 'ما هي كلمة السر التي كتبها صالح في الصفحة المزيفة؟', q2h: '• افتح **شاشة الأوامر** [[term]].\n• انظر إلى السطر «كلمة السر» في نتيجة الأداة.\n• يمكنك أيضاً قراءة الملف `account.txt` على سطح المكتب.\n• اكتب كلمة السر هنا للإجابة عن السؤال.',
     q3: 'ما هو رقم العملية الذي ظهر بعد التحويل؟', q3h: '• افتح **المتصفح** [[web]] بالضغط عليه في أسفل شاشة الحاسوب.\n• انظر إلى «رقم العملية» في الصفحة بعد عملية التحويل.\n• ستجده أيضاً في سجل «آخر العمليات» في الصفحة الرئيسية.\n• اكتب رقم العملية هنا للإجابة عن السؤال.',     /* Moaz 2026-11-24 */
     q4: 'منذ أي سنة وصالح عميل لدى البنك؟', q4h: '• افتح **المتصفح** [[web]] بالضغط عليه في أسفل شاشة الحاسوب.\n• سجّل الدخول إلى حساب صالح.\n• انظر إلى «عميل منذ» في «تفاصيل الحساب».\n• اكتب السنة هنا للإجابة عن السؤال.',     /* Moaz 2026-11-24: replaces the balance question */
@@ -5647,6 +5648,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     var norm = function (v) { return digits(v || '').replace(/\s+/g, '').trim().toLowerCase(); };
     CC.Q.init([
       { id: 'q1', q: iso(CC.t('q1')), answers: [FAKE_URL], check: function (v) { var x = norm(v).replace(/^(https?:\/\/)?(www\.)?/, '').replace(/\/$/, ''); return x === FAKE || x === BANK.fake; }, hint: iso(CC.t('q1h')), hidden: true },
+      { id: 'qu', q: iso(CC.t('qu')), answers: [BANK.user], check: function (v) { return norm(v) === String(BANK.user).toLowerCase(); }, hint: iso(CC.t('quh')), hidden: true },
       { id: 'q2', q: iso(CC.t('q2')), answers: [], check: function (v) { return digits(String(v || '')).trim() === BANK.pass; }, hint: iso(CC.t('q2h')), hidden: true },
       { id: 'q3', q: iso(CC.t('q3')), answers: function () { return [BANK.st.ref]; }, check: function (v) { return !!BANK.st.done && norm(v).replace(/[^0-9]/g, '') === BANK.st.ref; }, hint: iso(CC.t('q3h')), hidden: true },
       { id: 'q4', q: iso(CC.t('q4')), answers: [BANK.acc.since], check: function (v) { return norm(v).replace(/[^0-9]/g, '') === BANK.acc.since; }, hint: iso(CC.t('q4h')), hidden: true }
@@ -5950,11 +5952,11 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       L.task(CC.t('t_watch'));
     }
     L.task(CC.t('t_caught'));
-    CC.Q.reveal('q1'); CC.Q.reveal('q2');
+    CC.Q.reveal('q1'); CC.Q.reveal('qu'); CC.Q.reveal('q2');
     if (!(await CC.stepWait(g))) return;
     await CC.say('caught'); if (!ok()) return;
     /* answer the two questions that just appeared before going on to the bank (Moaz 2026-11-24) */
-    var two = function () { return !!(CC.Q.done.q1 && CC.Q.done.q2); };
+    var two = function () { return !!(CC.Q.done.q1 && CC.Q.done.qu && CC.Q.done.q2); };
     if (!two()) { L.task(CC.t('t_ans1')); if (!(await until(two))) return; }
 
     /* 5. sign in to the real bank, then transfer */
