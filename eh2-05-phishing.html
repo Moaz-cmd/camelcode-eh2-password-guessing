@@ -5399,7 +5399,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     vl_mail: 'البريد', vl_to: 'إلى:', vl_now: 'الآن', vl_inbox: 'البريد الوارد', vl_back: 'رجوع',
     /* the mail app on the hacker's laptop */
     ml_name: 'البريد', ml_from: 'من:', ml_to: 'إلى:', ml_subj: 'الموضوع:', ml_body: 'نص الرسالة', ml_send: 'إرسال', ml_sent: 'تم إرسال الرسالة إلى',
-    ml_lk: 'إدراج رابط', ml_lk_l: 'الرابط:', ml_lk_ok: 'إدراج', ml_lk_x: 'حذف الرابط',
+    ml_lk: 'إدراج رابط', ml_lk_l: 'الرابط:', ml_lk_ok: 'إدراج',
     ml_e_badlink: 'هذا ليس رابط الصفحة المزيفة. الرابط الصحيح هو ' + FAKE_URL,
     ml_e_to: 'اكتب البريد الإلكتروني لصالح في خانة «إلى».',
     ml_e_who: 'هذا ليس البريد الإلكتروني لصالح التميمي. بريده هو ' + SALEH,
@@ -5508,7 +5508,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       '<label class="ml-r"><span>' + CC.S.ar.ml_to + '</span><input class="ml-to" dir="ltr" autocomplete="off" spellcheck="false"></label>' +
       '<label class="ml-r"><span>' + CC.S.ar.ml_subj + '</span><input class="ml-subj" autocomplete="off" spellcheck="false"></label>' +
       '<textarea class="ml-body" spellcheck="false" aria-label="' + CC.S.ar.ml_body + '"></textarea>' +
-      '<div class="ml-lk" hidden><a class="ml-a" dir="ltr"></a><button type="button" class="ml-lk-x" aria-label="' + CC.S.ar.ml_lk_x + '" title="' + CC.S.ar.ml_lk_x + '">✕</button></div>' +
+      '<div class="ml-lk" hidden><a class="ml-a" dir="ltr"></a></div>' +
       '<div class="ml-ins" hidden><span>' + CC.S.ar.ml_lk_l + '</span><input class="ml-url" dir="ltr" placeholder="" autocomplete="off" spellcheck="false"><button type="button" class="ml-ok">' + CC.S.ar.ml_lk_ok + '</button></div>' +
       '<div class="ml-foot"><button type="button" class="ml-lkb">' + LKIC + '<span>' + CC.S.ar.ml_lk + '</span></button><span class="ml-err" role="alert"></span><button type="button" class="ml-send">' + CC.S.ar.ml_send + '</button></div></div>',
     init: function (w) { MAIL.win = w; if (MAIL.bind) MAIL.bind(w); }
@@ -5705,7 +5705,6 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       w.querySelector('.ml-lkb').onclick = function () { if (st.sent) return; ins.hidden = false; setTimeout(function () { ur.focus(); }, 30); };
       w.querySelector('.ml-ok').onclick = insert;
       ur.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); insert(); } });
-      w.querySelector('.ml-lk-x').onclick = function () { if (st.sent) return; MAIL.link = ''; showLink(); };
       showLink();
       if (st.sent) { to.value = SALEH; su.value = MAIL.subj || ''; bo.value = MAIL.body || ''; sentState(w); return; }
       w.querySelector('.ml-send').onclick = function () {
@@ -5728,7 +5727,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       w.classList.add('ml-done');
       w.querySelectorAll('input,textarea').forEach(function (x) { x.readOnly = true; });
       var b = w.querySelector('.ml-send'); b.disabled = true;
-      w.querySelectorAll('.ml-lkb,.ml-lk-x,.ml-ok').forEach(function (x) { x.disabled = true; });
+      w.querySelectorAll('.ml-lkb,.ml-ok').forEach(function (x) { x.disabled = true; });
       w.querySelector('.ml-err').textContent = CC.t('ml_sent') + ' ' + SALEH;
     }
     /* the mail window outlives a restart or mode switch: a new run empties it (no old link row, every field writable again) */
@@ -5930,7 +5929,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       /* the link on its own line: «إدراج رابط», paste, «إدراج» (Farhan's comment 7, Moaz 2026-11-28) */
       if (!lkOk()) {
         copyBtn = { text: FAKE_URL, label: 'نسخ الرابط', field: '.ml-url' }; L.task(CC.t('t_ins'));
-        CC.guide.show(function () { return mailOpen() ? (insOpen() ? fld('.ml-url') : fld('.ml-lkb')) : null; }, { force: true, until: lkOk, center: true });
+        CC.guide.show(function () { return mailOpen() ? (insOpen() ? (((fld('.ml-url') || {}).value || '').trim() ? fld('.ml-ok') : fld('.ml-url')) : fld('.ml-lkb')) : null; }, { force: true, until: lkOk, center: true });
         if (!(await until(lkOk))) return;
       }
       copyBtn = null;
@@ -8113,8 +8112,6 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
 .ml-lk{display:flex;align-items:center;gap:1cqw;padding:.2cqw 1.6cqw 1cqw;background:#fff}
 .ml-lk[hidden],.ml-ins[hidden]{display:none}
 .ml-a{color:#1A5FD0;text-decoration:underline;font-weight:600;unicode-bidi:isolate;direction:ltr;cursor:default;word-break:break-all}
-.ml-lk-x{flex:none;border:0;background:#EEF1F4;color:#4B5563;border-radius:50%;width:2.2cqw;height:2.2cqw;font-size:1.1cqw;line-height:1;cursor:pointer;display:grid;place-items:center}
-.ml-lk-x:disabled{display:none}
 .ml-ins{display:flex;align-items:center;gap:1cqw;padding:.8cqw 1.6cqw;background:#F7FAFF;border-top:1px solid #E6EBEC}
 .ml-ins>span{flex:none;color:#667589;font-weight:700}
 .ml-url{flex:1;min-width:0;border:1px solid #C9D5E6;border-radius:.6cqw;outline:none;font:inherit;font-size:1.4cqw;padding:.4cqw .8cqw;background:#fff;color:#111;text-align:left}
