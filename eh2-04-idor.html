@@ -5313,12 +5313,12 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 
     var money = function (n) { var f = BANK.fmt(n); return [String(n), f, n + ' ر.ق', f + ' ر.ق', f + '.00']; };
     var norm = function (v) { return digits(v || '').replace(/\s+/g, ' ').trim(); };
-    window.__ccQGroups = [['q1', 'q2']];     /* questions 1 and 2 appear together, after the «another account» step (Moaz 2026-12-13) */
+    window.__ccAllQ = true;     /* the questions are in the panel from the start; the panel slides open only after the instruction that says «answer questions 1 and 2» has finished typing (like EH2 lab 1, Moaz 2026-12-13) */
     window.__ccQAfterTyping = true;          /* the panel slides open only after the instruction has finished typing */
     CC.Q.init([
-      { id: 'q1', q: iso(CC.t('q1')), answers: [BANK.q.owner1002, BANK.acc[1002].first], check: function (v) { var t = norm(v).replace(/[أإآ]/g, 'ا').toLowerCase(); return t === 'احمد يوسف' || t === 'احمد' || /^ahm[ae]d( y[ou]{1,2}s{1,2}[eiu]f)?$/.test(t); }, hint: iso(CC.t('q1h')), hidden: true },
-      { id: 'q2', q: iso(CC.t('q2')), answers: money(BANK.q.bal), check: function (v) { return CC.numMatch(v, BANK.q.bal) || CC.numMatch(v, BANK.acc[1012].bal); }, hint: iso(CC.t('q2h')), hidden: true },
-      { id: 'q3', q: iso(CC.t('q3')), answers: [String(FOUND)], check: function (v) { return CC.numMatch(v, FOUND) || digits(v).replace(/[^0-9]/g, '') === String(FOUND); }, hint: iso(CC.t('q3h')), hidden: true },
+      { id: 'q1', q: iso(CC.t('q1')), answers: [BANK.q.owner1002, BANK.acc[1002].first], check: function (v) { var t = norm(v).replace(/[أإآ]/g, 'ا').toLowerCase(); return t === 'احمد يوسف' || t === 'احمد' || /^ahm[ae]d( y[ou]{1,2}s{1,2}[eiu]f)?$/.test(t); }, hint: iso(CC.t('q1h')) },
+      { id: 'q2', q: iso(CC.t('q2')), answers: money(BANK.q.bal), check: function (v) { return CC.numMatch(v, BANK.q.bal) || CC.numMatch(v, BANK.acc[1012].bal); }, hint: iso(CC.t('q2h')) },
+      { id: 'q3', q: iso(CC.t('q3')), answers: [String(FOUND)], check: function (v) { return CC.numMatch(v, FOUND) || digits(v).replace(/[^0-9]/g, '') === String(FOUND); }, hint: iso(CC.t('q3h')) },
       /* the transfer task (Moaz 2026-11-27): appears once question 3 is answered; finished by the lab when money from another account reaches 1001 */
       { id: 'q4', task: true, q: iso(CC.t('q4')), hint: iso(CC.t('q4h')), gate: false, hidden: true }
     ]);
@@ -5560,7 +5560,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     CC.guide.hide();
     await CC.say('idor'); if (!ok()) return;
     /* questions 1 and 2 (about accounts 1002 and 1012) appear now, together (Moaz 2026-12-13) */
-    idleQ(false); st.phase = 'q12'; CC.Q.reveal('q1'); CC.Q.reveal('q2'); L.task(CC.t('t_q12'));
+    idleQ(false); st.phase = 'q12'; L.task(CC.t('t_q12'));
     if (!(await waitFor(function () { return !!(CC.Q.done.q1 && CC.Q.done.q2); }))) return;
 
     /* 5. one minute by hand (comment 3), then why a tool */
@@ -5591,7 +5591,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 
     /* 6. open the accounts the tool found, and answer the questions */
     L.el.classList.remove('off', 'glow'); idleQ(false);
-    st.phase = 'questions'; CC.free = true; CC.Q.reveal('q3'); L.task(CC.t('t_q')); L.expl(''); L.enable(true);
+    st.phase = 'questions'; CC.free = true; L.task(CC.t('t_q')); L.expl(''); L.enable(true);
     var stolenT = function () { var m = BANK.moves.filter(function (x) { return x.from !== ME && x.to === ME; }); return m.length ? m[m.length - 1] : null; };
     if (!(await waitFor(function () { return !!CC.Q.done.q3; }))) return;
     if (!(await CC.sleep(700, g))) return;
@@ -6953,6 +6953,7 @@ window.CC_MISSION = {"stages":[{"label":"تسجيل الدخول والحساب"
      our «data-1x1» marker (a lab-hidden row has «qhidden» but no marker), so we never reveal a question the lab is keeping
      hidden for its own flow, and we only ever hide a question that is currently visible. */
   setInterval(function () {
+    if (window.__ccAllQ) return;     /* a lab that wants every question visible at once sets this */
     var rows = [].slice.call(document.querySelectorAll('.qrow[data-id]'));
     var activePassed = false, activeG = -1, groups = window.__ccQGroups || [], grp = function (id) { for (var k = 0; k < groups.length; k++) if (groups[k].indexOf(id) > -1) return k; return -1; };     /* questions of one group show together (a lab sets window.__ccQGroups) */
     rows.forEach(function (r) {
