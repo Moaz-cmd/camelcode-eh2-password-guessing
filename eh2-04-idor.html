@@ -5210,6 +5210,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     t_slow0: '**انتهت الدقيقة!** لم تجد أي حساب. أرقام الحسابات قد تكون بالآلاف، وتجربتها يدوياً بطيئة، وكثير من الأرقام لا يوجد لها حساب. لذلك يستخدم الهاكر أداة تجرّب الأرقام بسرعة.',
     t_openterm: 'افتح **شاشة الأوامر** [[term]] في أسفل شاشة الحاسوب، لنشغّل أداة عدّاد.',     /* the same text is lab-settings mission.openTerminal */
     t_addad: 'شغّل **أداة عدّاد** في شاشة الأوامر [[term]] لتجرّب أرقام الحسابات من `1000` إلى `2000`، اكتب الأمر:\n`' + EX + '`',
+    t_q12: 'الآن أجب عن السؤال الأول والثاني في **أسئلة التحدي** على يسار الشاشة.',
     t_q: 'افتح الحسابات التي وجدتها الأداة في الموقع، ثم أجب عن **أسئلة التحدي** على يسار الشاشة.',
     t_tr: 'ظهرت **مهمة جديدة** في الأسئلة: حوّل 2,000 ر.ق من أحد الحسابات التي وجدتها إلى حسابك. افتح الحساب في المتصفح [[web]]، ثم استخدم قسم «تحويل الأموال» في صفحته.',     /* Moaz 2026-11-27 */
     t_tr4: 'لاحظ: الموقع نقل {amt} ر.ق من حساب {who} إلى حسابك، لأنه لم يتأكد أن الحساب الذي خرج منه المال يخصّك. في الحقيقة هذا يُعدّ سرقة يعاقب عليها القانون، ونحن هنا في بيئة تدريب فقط.',
@@ -5312,10 +5313,12 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 
     var money = function (n) { var f = BANK.fmt(n); return [String(n), f, n + ' ر.ق', f + ' ر.ق', f + '.00']; };
     var norm = function (v) { return digits(v || '').replace(/\s+/g, ' ').trim(); };
+    window.__ccQGroups = [['q1', 'q2']];     /* questions 1 and 2 appear together, after the «another account» step (Moaz 2026-12-13) */
+    window.__ccQAfterTyping = true;          /* the panel slides open only after the instruction has finished typing */
     CC.Q.init([
-      { id: 'q1', q: iso(CC.t('q1')), answers: [BANK.q.owner1002, BANK.acc[1002].first], check: function (v) { var t = norm(v).replace(/[أإآ]/g, 'ا').toLowerCase(); return t === 'احمد يوسف' || t === 'احمد' || /^ahm[ae]d( y[ou]{1,2}s{1,2}[eiu]f)?$/.test(t); }, hint: iso(CC.t('q1h')) },
-      { id: 'q2', q: iso(CC.t('q2')), answers: money(BANK.q.bal), check: function (v) { return CC.numMatch(v, BANK.q.bal) || CC.numMatch(v, BANK.acc[1012].bal); }, hint: iso(CC.t('q2h')) },
-      { id: 'q3', q: iso(CC.t('q3')), answers: [String(FOUND)], check: function (v) { return CC.numMatch(v, FOUND) || digits(v).replace(/[^0-9]/g, '') === String(FOUND); }, hint: iso(CC.t('q3h')) },
+      { id: 'q1', q: iso(CC.t('q1')), answers: [BANK.q.owner1002, BANK.acc[1002].first], check: function (v) { var t = norm(v).replace(/[أإآ]/g, 'ا').toLowerCase(); return t === 'احمد يوسف' || t === 'احمد' || /^ahm[ae]d( y[ou]{1,2}s{1,2}[eiu]f)?$/.test(t); }, hint: iso(CC.t('q1h')), hidden: true },
+      { id: 'q2', q: iso(CC.t('q2')), answers: money(BANK.q.bal), check: function (v) { return CC.numMatch(v, BANK.q.bal) || CC.numMatch(v, BANK.acc[1012].bal); }, hint: iso(CC.t('q2h')), hidden: true },
+      { id: 'q3', q: iso(CC.t('q3')), answers: [String(FOUND)], check: function (v) { return CC.numMatch(v, FOUND) || digits(v).replace(/[^0-9]/g, '') === String(FOUND); }, hint: iso(CC.t('q3h')), hidden: true },
       /* the transfer task (Moaz 2026-11-27): appears once question 3 is answered; finished by the lab when money from another account reaches 1001 */
       { id: 'q4', task: true, q: iso(CC.t('q4')), hint: iso(CC.t('q4h')), gate: false, hidden: true }
     ]);
@@ -5556,6 +5559,9 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     if (!(await CC.stepWait(g))) return;
     CC.guide.hide();
     await CC.say('idor'); if (!ok()) return;
+    /* questions 1 and 2 (about accounts 1002 and 1012) appear now, together (Moaz 2026-12-13) */
+    idleQ(false); st.phase = 'q12'; CC.Q.reveal('q1'); CC.Q.reveal('q2'); L.task(CC.t('t_q12'));
+    if (!(await waitFor(function () { return !!(CC.Q.done.q1 && CC.Q.done.q2); }))) return;
 
     /* 5. one minute by hand (comment 3), then why a tool */
     st.phase = 'hand'; L.task(CC.t('t_hand'));
@@ -5585,7 +5591,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 
     /* 6. open the accounts the tool found, and answer the questions */
     L.el.classList.remove('off', 'glow'); idleQ(false);
-    st.phase = 'questions'; CC.free = true; L.task(CC.t('t_q')); L.expl(''); L.enable(true);
+    st.phase = 'questions'; CC.free = true; CC.Q.reveal('q3'); L.task(CC.t('t_q')); L.expl(''); L.enable(true);
     var stolenT = function () { var m = BANK.moves.filter(function (x) { return x.from !== ME && x.to === ME; }); return m.length ? m[m.length - 1] : null; };
     if (!(await waitFor(function () { return !!CC.Q.done.q3; }))) return;
     if (!(await CC.sleep(700, g))) return;
@@ -6948,7 +6954,7 @@ window.CC_MISSION = {"stages":[{"label":"تسجيل الدخول والحساب"
      hidden for its own flow, and we only ever hide a question that is currently visible. */
   setInterval(function () {
     var rows = [].slice.call(document.querySelectorAll('.qrow[data-id]'));
-    var activePassed = false;
+    var activePassed = false, activeG = -1, groups = window.__ccQGroups || [], grp = function (id) { for (var k = 0; k < groups.length; k++) if (groups[k].indexOf(id) > -1) return k; return -1; };     /* questions of one group show together (a lab sets window.__ccQGroups) */
     rows.forEach(function (r) {
       if (r.classList.contains('locked')) return;                              /* a gated/locked row: leave it to the lab */
       var done = r.classList.contains('done');
@@ -6957,8 +6963,10 @@ window.CC_MISSION = {"stages":[{"label":"تسجيل الدخول والحساب"
       if (hiddenNow && !mine) return;                                          /* the lab hid it (no marker): leave it to the lab */
       if (!activePassed) {
         if (mine) { r.removeAttribute('data-1x1'); r.classList.remove('qhidden'); r.hidden = false; r.style.display = ''; }   /* our turn has come: reveal it */
-        if (!done) activePassed = true;                                        /* this is the current question; everything after it waits */
-      } else if (!done && !hiddenNow) {
+        if (!done) { activePassed = true; activeG = grp(r.getAttribute('data-id')); }                                        /* this is the current question; everything after it waits */
+      } else if (mine && activeG >= 0 && grp(r.getAttribute('data-id')) === activeG) {
+        r.removeAttribute('data-1x1'); r.classList.remove('qhidden'); r.hidden = false; r.style.display = '';   /* same group as the current question: it shows with it */
+      } else if (!done && !hiddenNow && !(activeG >= 0 && grp(r.getAttribute('data-id')) === activeG)) {
         r.setAttribute('data-1x1', '1'); r.classList.add('qhidden'); r.hidden = true;   /* a visible later question: hide it until its turn */
       }
     });
@@ -7305,8 +7313,8 @@ window.CC_MISSION = {"stages":[{"label":"تسجيل الدخول والحساب"
     }
     h.addEventListener('mouseenter', function(){ setOpen(true); });   /* hover opens and keeps it open; click the tab to close (Farhan 2026-11-10) */
     qp.addEventListener('mouseenter', function(){ setOpen(true); });
-    var toQ = function () { if (CC.panelTab) CC.panelTab('q'); setOpen(true); };
-    if (curT) new MutationObserver(function () { var t = curT.textContent; if (t.indexOf(CC.t('q_h')) !== -1 || /أجب عن/.test(t)) toQ(); }).observe(curT, { childList: true, subtree: true, characterData: true });   /* open the panel only when the step says «أجب عن (السؤال)», not a bare «أجب عليها» about the tool's own prompts (Moaz 2026-11-21) */
+    var qWait = null; var toQ = function () { if (CC.panelTab) CC.panelTab('q'); setOpen(true); };
+    if (curT) new MutationObserver(function () { var t = curT.textContent; if (t.indexOf(CC.t('q_h')) !== -1 || /أجب عن/.test(t)) { if (window.__ccQAfterTyping) { clearTimeout(qWait); qWait = setTimeout(function wait() { if (CC.stepTyping && CC.stepTyping()) { qWait = setTimeout(wait, 150); return; } toQ(); }, 150); } else toQ(); } }).observe(curT, { childList: true, subtree: true, characterData: true });   /* open the panel only when the step says «أجب عن (السؤال)», not a bare «أجب عليها» about the tool's own prompts (Moaz 2026-11-21) */
     /* a new question scrolls into view inside the panel (Moaz 2026-11-12): after the panel has opened, its top sits 13px below the panel's top */
     var scrollT = null;
     function scrollToRow(r) {
