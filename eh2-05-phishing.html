@@ -5474,9 +5474,10 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     /* congratulations card */
     cele_h: 'أحسنت! أجبت عن كل الأسئلة',
     cele_i: 'أهم ما تعلمته في هذا الدرس:',
-    cele_0: 'يصنع الهاكر **صفحة تسجيل دخول مزيفة** تشبه الحقيقية تماماً، ورابطها يشبه رابط الموقع الحقيقي لكن اسم الموقع مختلف.',
-    cele_1: 'يرسل الهاكر الرابط في رسالة يتظاهر فيها أنه البنك، ويجعل الضحية يخاف ويستعجل. ما يكتبه الضحية في الصفحة المزيفة يصل إلى الهاكر.',
-    cele_2: 'بكلمة سر واحدة مسروقة يدخل الهاكر إلى الحساب الحقيقي ويحوّل الأموال. لذلك لا نضغط على الروابط في الرسائل، بل نفتح موقع البنك بأنفسنا.',
+    cele_0: 'يستخدم الهاكر أداة صنّارة لصنع **صفحة تسجيل دخول مزيفة** تشبه الحقيقية تماماً، لخداع الضحية ليكتب معلومات حسابه.',
+    cele_1: 'يرسل الهاكر الرابط في رسالة يتظاهر فيها أنه البنك، ويستخدم مشاعر الخوف والاستعجال لخداع الضحية.',
+    cele_2: 'ما يكتبه الضحية في الصفحة المزيفة من معلومات يصل إلى الهاكر.',
+    cele_3: 'لحماية أنفسنا، يجب ألا نضغط على أي روابط مشبوهة تُرسل إلينا، ولا نُدخل أي معلومات لحساباتنا الإلكترونية في هذه الصفحات المزيفة.',
     cele_b: 'متابعة',
     /* first-run walkthrough: interface only */
     w1: 'هنا تبدّل بين «تعلم ذاتي» و«تعلم بإشراف مدرب».', w2: 'هذا حاسوب الهاكر (حاسوبك): فيه المتصفح [[web]] وشاشة الأوامر [[term]] والبريد.',
@@ -5676,7 +5677,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
           if (!st.finished || document.querySelector('.overlay')) return;
           clearInterval(iv);
           CC.emit('step', { id: 'celebrate' });
-          Promise.resolve(CC.celebrate(CC.t('cele_h'), CC.t('cele_i'), [CC.t('cele_0'), CC.t('cele_1'), CC.t('cele_2')], CC.t('cele_b'))).then(function () { if (CC.Q.items === items) L.task(CC.t('t_done')); });
+          Promise.resolve(CC.celebrate(CC.t('cele_h'), CC.t('cele_i'), [CC.t('cele_0'), CC.t('cele_1'), CC.t('cele_2'), CC.t('cele_3')], CC.t('cele_b'))).then(function () { if (CC.Q.items === items) L.task(CC.t('t_done')); });
         }, 400);
       };
     })();
