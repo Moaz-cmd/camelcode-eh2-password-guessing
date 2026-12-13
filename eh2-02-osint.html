@@ -5395,6 +5395,7 @@ window.CC.osintPhotos = {"desert":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
     var st = { phase: 'team', busy: false, ending: false, seen: {} }, cue = true;
     CC.free = false;
 
+    window.__ccQGroups = [['q2', 'q3']];     /* questions 2 and 3 (both in his account's description) show together (Moaz 2026-12-13, OSINT lab only) */
     CC.Q.init([
       { id: 'q1', q: CC.t('q1'), answers: [T.name, T.short], hint: CC.t('q1h'), hidden: true },
       { id: 'q2', q: iso(CC.t('q2')), answers: [], check: isBirthday, hint: iso(CC.t('q2h')), hidden: true },
@@ -6899,7 +6900,7 @@ window.CC_MISSION = {"stages":[{"label":"تحديد الهدف","keys":["t_team"
      hidden for its own flow, and we only ever hide a question that is currently visible. */
   setInterval(function () {
     var rows = [].slice.call(document.querySelectorAll('.qrow[data-id]'));
-    var activePassed = false;
+    var activePassed = false, activeG = -1, groups = window.__ccQGroups || [], grp = function (id) { for (var k = 0; k < groups.length; k++) if (groups[k].indexOf(id) > -1) return k; return -1; };     /* questions of one group show together (a lab sets window.__ccQGroups) */
     rows.forEach(function (r) {
       if (r.classList.contains('locked')) return;                              /* a gated/locked row: leave it to the lab */
       var done = r.classList.contains('done');
@@ -6908,8 +6909,10 @@ window.CC_MISSION = {"stages":[{"label":"تحديد الهدف","keys":["t_team"
       if (hiddenNow && !mine) return;                                          /* the lab hid it (no marker): leave it to the lab */
       if (!activePassed) {
         if (mine) { r.removeAttribute('data-1x1'); r.classList.remove('qhidden'); r.hidden = false; r.style.display = ''; }   /* our turn has come: reveal it */
-        if (!done) activePassed = true;                                        /* this is the current question; everything after it waits */
-      } else if (!done && !hiddenNow) {
+        if (!done) { activePassed = true; activeG = grp(r.getAttribute('data-id')); }                                        /* this is the current question; everything after it waits */
+      } else if (mine && activeG >= 0 && grp(r.getAttribute('data-id')) === activeG) {
+        r.removeAttribute('data-1x1'); r.classList.remove('qhidden'); r.hidden = false; r.style.display = '';   /* same group as the current question: it shows with it */
+      } else if (!done && !hiddenNow && !(activeG >= 0 && grp(r.getAttribute('data-id')) === activeG)) {
         r.setAttribute('data-1x1', '1'); r.classList.add('qhidden'); r.hidden = true;   /* a visible later question: hide it until its turn */
       }
     });
