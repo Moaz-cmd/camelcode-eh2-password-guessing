@@ -4878,7 +4878,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     /* the accounts (all invented, first and father name only; every amount pending).
        Twelve accounts spread over 1000 to 2000 (Farhan's comment 3, 2026-11-25), not one after another, like a real bank where accounts get closed (Moaz 2026-11-22) */
     acc: {
-      1001: { name: 'خالد سالم', first: 'خالد', bal: 2350, card: '4821', since: '2021', branch: 'فرع الدفنة',
+      1001: { name: 'أحمد سالم', first: 'أحمد', bal: 2350, card: '4821', since: '2021', branch: 'فرع الدفنة',
         tx: [['20 أكتوبر 2026', 'مصروف شهري من الوالد', 'income', 500], ['18 أكتوبر 2026', 'سوبرماركت', 'food', -186], ['11 أكتوبر 2026', 'متجر ألعاب إلكترونية', 'shop', -219], ['6 أكتوبر 2026', 'مطعم', 'food', -74]] },
       1002: { name: 'أحمد يوسف', first: 'أحمد', bal: 8740, card: '7316', since: '2017', branch: 'الفرع الرئيسي',
         tx: [['20 أكتوبر 2026', 'راتب شهري', 'income', 9200], ['17 أكتوبر 2026', 'فاتورة الكهرباء والماء', 'bills', -410], ['12 أكتوبر 2026', 'محطة وقود', 'fuel', -95], ['8 أكتوبر 2026', 'صيدلية', 'health', -63]] },
@@ -4936,7 +4936,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   /* the answers of the questions (single source) */
   BANK.q = { owner1002: BANK.acc[1002].name, balNum: 1012, bal: BANK.acc[1012].bal, nasser: 1018 };     /* Moaz 2026-11-27 */
   /* the sign-in (pending values) */
-  BANK.login = { user: 'ksalem', pass: 'Khaled2026' };     /* a username, not an email (Moaz 2026-11-27); values pending */
+  BANK.login = { user: 'asalem', pass: 'Ahmad2026' };     /* a username, not an email (Moaz 2026-11-27); values pending */
   /* the starting balances and transactions, so a restart undoes every transfer */
   var ORIG = JSON.stringify(BANK.acc);
   BANK.reset = function () { var o = JSON.parse(ORIG); Object.keys(o).forEach(function (k) { BANK.acc[k] = o[k]; }); };
@@ -5160,7 +5160,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
    Farhan's review (all 13 comments, Moaz 2026-11-25 «go ahead»):
    1. the student signs in (comment 8) and the lab points at his name in the header;
    2. he looks at HIS account first (comment 2), then at id=1001 in «رابط الموقع» (comment 1: bank.example/account?id=1001);
-   3. he changes the number, another person's account opens while the header still says خالد, and the lab says plainly that this is wrong (comments 8, 9);
+   3. he changes the number, another person's account opens while the header still says أحمد, and the lab says plainly that this is wrong (comments 8, 9);
    4. one minute to find accounts by hand among 1000 to 2000 (comment 3), then the tool «عدّاد» (`addad bank.example/account?id= 1000 2000`);
    5. three questions, then a task (comment 7, Moaz 2026-11-27): move money from a found account to his own with the «تحويل الأموال» box on that account's page (no /transfer address; the only flaw is ?id=).
    Wording «الحسابات التي تم العثور عليها» (comment 5); every addad error names the wrong part and lists each part with its reason (comment 13).
@@ -5204,7 +5204,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     t_explore: 'هذه صفحة حسابك التي تُظهر معلوماتك البنكية مثل اسمك، والرصيد المتاح، وآخر العمليات.',     /* Moaz 2026-11-27 */
     t_look: 'لاحظ `id=1001` في **رابط الموقع**: الرقم `1001` هو الرقم الخاص بحسابك، وبه يعرف الموقع أي حساب سيعرضه في الصفحة.',     /* Farhan's comment 2; wording Moaz 2026-11-27 */
     t_change: 'ماذا يحدث لو غيّرنا الرقم؟ اضغط على رقم الحساب `1001` في رابط الموقع، ثم احذفه واكتب الرقم `1002`، واضغط `Enter`.',
-    t_other: 'لاحظ: ظهرت معلومات حساب شخص آخر، باسمه ورصيده وعملياته!\nوهذا خطأ: أنت لم تسجّل الدخول بحسابه، ولا يحق لك رؤية حسابه، لكن الموقع عرضه لك لأنه لم يتأكد أن الحساب يخصّك. ولاحظ أن صاحب الحساب في بطاقة الرصيد تغيّر، بينما اسم صاحب تسجيل الدخول في أعلى الموقع ما زال خالد.',     /* Farhan's comments 8 and 9 */
+    t_other: 'لاحظ: ظهرت معلومات حساب شخص آخر، باسمه ورصيده وعملياته!\nوهذا خطأ: أنت لم تسجّل الدخول بحسابه، ولا يحق لك رؤية حسابه، لكن الموقع عرضه لك لأنه لم يتأكد أن الحساب يخصّك. ولاحظ أن صاحب الحساب في بطاقة الرصيد تغيّر، بينما اسم صاحب تسجيل الدخول في أعلى الموقع ما زال أحمد.',     /* Farhan's comments 8 and 9 */
     t_hand: 'جرّب بنفسك: لديك دقيقة واحدة. غيّر رقم الحساب في رابط الموقع، وابحث عن أكبر عدد من الحسابات. أرقام الحسابات في هذا البنك من `1000` إلى `2000`.',     /* Farhan's comment 3 */
     t_slow: '**انتهت الدقيقة!** وجدت {n} فقط. أرقام الحسابات قد تكون بالآلاف، وتجربتها يدوياً بطيئة، وكثير من الأرقام لا يوجد لها حساب. لذلك يستخدم الهاكر أداة تجرّب الأرقام بسرعة.',
     t_slow0: '**انتهت الدقيقة!** لم تجد أي حساب. أرقام الحسابات قد تكون بالآلاف، وتجربتها يدوياً بطيئة، وكثير من الأرقام لا يوجد لها حساب. لذلك يستخدم الهاكر أداة تجرّب الأرقام بسرعة.',
@@ -5534,7 +5534,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     CC.copyVals = null; CC.guide.hide();
     if (!(await CC.sleep(700, g))) return;
 
-    /* 2. his own account (comment 2); the «مرحباً، خالد» step was taken out (Moaz 2026-11-27) */
+    /* 2. his own account (comment 2); the «مرحباً، أحمد» step was taken out (Moaz 2026-11-27) */
     st.phase = 'explore'; L.task(CC.t('t_explore'));
     if (!(await CC.stepWait(g))) return;
     await CC.say('acc'); if (!ok()) return;
