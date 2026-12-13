@@ -115,10 +115,10 @@ body.inst #helpBtn{display:none}
 .cs-in{display:flex;align-items:center;gap:8px;padding:10px 12px 4px;background:#050a14;direction:ltr}
 .prompt{color:#4ade80;font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:nowrap;font-weight:700}
 .inwrap{position:relative;flex:1;min-width:0}
-.inwrap input,.ghost{font-family:ui-monospace,'Cascadia Code',Consolas,monospace;font-size:14px;padding:4px 2px;letter-spacing:0;line-height:22px;height:30px}
-.inwrap input{position:relative;width:100%;background:transparent;border:0;border-bottom:1.5px solid #1d2c49;color:#fff;outline:0;caret-color:var(--gold);caret-shape:block;direction:ltr;text-align:left;z-index:2}
-.inwrap input:focus{border-bottom-color:var(--gold)}
-.inwrap input:disabled{opacity:.7}
+.inwrap textarea,.ghost{font-family:ui-monospace,'Cascadia Code',Consolas,monospace;font-size:14px;padding:4px 2px;letter-spacing:0;line-height:22px;height:30px}
+.inwrap textarea{position:relative;width:100%;background:transparent;border:0;border-bottom:1.5px solid #1d2c49;color:#fff;outline:0;caret-color:var(--gold);caret-shape:block;direction:ltr;text-align:left;z-index:2}
+.inwrap textarea:focus{border-bottom-color:var(--gold)}
+.inwrap textarea:disabled{opacity:.7}
 .ghost{position:absolute;inset:0;pointer-events:none;border:0;border-bottom:1.5px solid transparent;white-space:pre;overflow:hidden;z-index:1;color:rgba(255,255,255,.3)}
 .ghost .hid{visibility:hidden}
 .btn{border:0;border-radius:10px;padding:9px 16px;font-weight:800;font-size:14px;transition:.15s}
@@ -525,7 +525,7 @@ body .qrow.qnew .qtxt::before{content:"سؤال جديد";display:inline-block;m
 .cs-task,.cs-log,.cs-log .row.ar,.cs-expl,.cs-err,.cs-task code,.cs-err code,.cs .tk b,.cs .prompt,.cs-prog,.cs-prog .mid,.cs .btn,.cs .chip,.ed-bar,.ed-ta,.ed-msg,.ed-ask .btn,.ed-foot .btn{font-size:var(--t)}
 .cs .tk small{font-size:calc(var(--t) * .85)}
 .cs-title{font-size:calc(var(--t) * 1.1)}
-.cs .inwrap input,.cs .ghost{font-size:var(--t);line-height:calc(var(--t) * 1.45);height:calc(var(--t) * 1.9)}
+.cs .inwrap textarea,.cs .ghost{font-size:var(--t);line-height:calc(var(--t) * 1.45);height:calc(var(--t) * 1.9)}
 .win-t,.win-path,.fm-i,.fv-bar,.fv-txt{font-size:var(--t)}
 .dk-i{font-size:calc(var(--t) * .88 * var(--dkz,1))}
 .tag{font-size:var(--t);padding:5px 18px;top:-40px}
@@ -1055,7 +1055,7 @@ body:not(.inst) .br-code .ln.sel .nt.tip{display:block}
 /* ---------- page and type ---------- */
 body{font-family:var(--f-ui);background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .cs-log .row.ar,.tk small,.cs-prog .mid,.pf-txt .ph,.tbox input::placeholder,.kk.space,.fv-txt{font-family:var(--f-ui)}
-code,.mono,.prompt,.inwrap input,.ghost,.cs-log,.tk b,.ed-ta,.qopt.pk .cl{font-family:var(--f-mono)}
+code,.mono,.prompt,.inwrap textarea,.ghost,.cs-log,.tk b,.ed-ta,.qopt.pk .cl{font-family:var(--f-mono)}
 :focus-visible{outline:3px solid var(--brand-blue);outline-offset:3px}
 button,input{transition:background-color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
 
@@ -1093,7 +1093,7 @@ button,input{transition:background-color var(--t-fast) var(--ease),border-color 
 .cs-title{font-weight:700}
 .cs-in,.cs-log,.cs-chips:not(:empty){background:#0A1426}
 .prompt{color:#4ade80}     /* the prompt (student@pc:folder) is always green, like the lines above it (Moaz 2026-11-12; was gold) */
-.inwrap input{border-bottom-color:#2A3953}
+.inwrap textarea{border-bottom-color:#2A3953}
 .cs-log .row.bad{color:#F28B8B}
 .cs-log .row.ok{color:#5EE08F}
 .cs-log .row.info{color:#9FB7DD}
@@ -1723,7 +1723,7 @@ body.cc-has-feed:not(.cc-q-open) .cc-qbot{display:none!important}
 .cc-cur,.cc-coach,.cc-step,.qrow,.qfb,.qhint{border-radius:var(--r-m)}
 .tag,.cc-tip,.cc-bubble,.cc-cmdtip{border-radius:var(--r-m)}
 .btn,.ibtn,.qin input{border-radius:var(--r-s)}
-.inwrap input,.cs .inwrap,.cs .ghost{border-radius:0}      /* the terminal prompt keeps its straight underline */
+.inwrap textarea,.cs .inwrap,.cs .ghost{border-radius:0}      /* the terminal prompt keeps its straight underline */
 .lid,.lbase{border-radius:18px 18px 0 0}
 .cs{border-radius:14px}
 
@@ -2102,12 +2102,12 @@ body .laptop.cc-os .cc-app.cue .cc-tip::before{left:50%;top:auto;bottom:-.35cqw;
 .cc-app span{font-size:1.08cqw}
 .laptop.cc-os .lscreen .cs,.cc-embedded .pc-screen,.lscreen > .br.cc-embedded{bottom:8.9cqw}
 .cc-wins{padding-bottom:8.9cqw}
-body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs{font-size:max(11px,1.25cqw)}
-body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .cs-log{font-size:max(11px,1.3cqw);line-height:1.5;padding:.5cqw 1cqw .7cqw}
-body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .cs-in,body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .prompt,body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .inwrap input,body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .ghost{font-size:max(11px,1.3cqw)}
+body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs{}
+body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .cs-log{line-height:1.5;padding:.5cqw 1cqw .7cqw}
+body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .cs-in,body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .prompt,body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .inwrap textarea,body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .ghost{}
 body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .cs-chips{flex-wrap:wrap;justify-content:flex-start;gap:.6cqw 1.6cqw;padding:.5cqw 1cqw}
-body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .cs-chips .tk b{font-size:max(10px,1.2cqw)}
-body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .cs-chips .tk small{font-size:max(9.5px,1.05cqw)}
+body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .cs-chips .tk b{}
+body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .cs-chips .tk small{}
 body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded{font-size:max(9.5px,1.05cqw)}
 
 .br.cc-embedded .br-view{overflow:hidden}     /* the page frame is laid out wider and scaled down (70% / 50%): the view clips it (Moaz 2026-11-13) */
@@ -2193,7 +2193,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 <div class="wrap"><div class="stage" id="stage"></div><div class="qpanel" id="qpanel"></div></div>
 <div class="ethics"><span data-t="ethics"></span></div>
 <div class="drawer" id="drawer"></div>
-<script>
+<script type="text/plain" id="cc-lab-src">
 /* CamelCode Labs shared engine: core, text, overlays */
 (function () {
   'use strict';
@@ -2382,9 +2382,10 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   CC.choose = function (title, text, options) {
     var g = CC.gen;
     return new Promise(function (resolve) {
-      var ov = CC.el('div', 'overlay'), card = CC.el('div', 'pcard');
-      card.innerHTML = '<div class="pc-head"><span class="pc-ic">' + ICON_INFO + '</span><b></b></div><div class="pc-body" style="cursor:default;min-height:0;font-weight:800"></div><div class="opts"></div>';
-      card.querySelector('b').textContent = title; card.querySelector('.pc-body').textContent = text;
+      var ov = CC.el('div', 'overlay'), card = CC.el('div', 'pcard cc-ask');
+      /* the question on top; below it the character thinks and says the title in a speech bubble, next to the choices (Farhan 2026-12-11) */
+      card.innerHTML = '<b class="ask-q"></b><div class="ask-row"><div class="opts"></div><div class="ask-who"><span class="ask-say"></span><i class="ask-bot" aria-hidden="true"></i></div></div>';
+      card.querySelector('.ask-say').textContent = title; card.querySelector('.ask-q').textContent = text;
       var box = card.querySelector('.opts');
       options.forEach(function (o, i) {
         var b = CC.el('button', 'qopt pk'); b.innerHTML = '<span class="cl"></span><span class="cs2"></span>';
@@ -2452,7 +2453,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
         if (!tgt) { next(); return; }
         tgt.scrollIntoView({ block: 'center', behavior: 'auto' });
         bub.innerHTML = '<div></div><div class="row"><small>' + (i + 1) + ' / ' + steps.length + '</small><span><button class="skip">' + CC.t('skip') + '</button> <button class="btn gold">' + (i === steps.length - 1 ? CC.t('done') : CC.t('next')) + '</button></span></div>';
-        bub.firstChild.textContent = CC.t(s.key);
+        if (CC.rich) CC.rich(bub.firstChild, CC.t(s.key)); else bub.firstChild.textContent = CC.t(s.key);   /* the tour shows the app icons too (2026-12-11) */
         bub.querySelector('.gold').onclick = next; bub.querySelector('.skip').onclick = done;
         CC.sleep(120, g).then(function (ok) { if (ok) place(); });
       }
@@ -2484,6 +2485,8 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
           });
           b.appendChild(ul); return;
         }
+        var mn = /^(\d+)\.\s+/.exec(para);   /* «1. » starts a numbered step: an orange number like the step cards (Farhan 2026-12-12) */
+        if (mn) { var np = CC.el('p', 'cc-np'), nb = CC.el('span', 'cc-onum'), nt = CC.el('span', 'cc-npt'); nb.textContent = mn[1]; CC.rich(nt, para.slice(mn[0].length)); np.appendChild(nb); np.appendChild(nt); b.appendChild(np); return; }
         var p = CC.el('p'); CC.rich(p, para); b.appendChild(p);
       });
     });
@@ -2632,10 +2635,10 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       '<div class="cs">' +
       '<div class="cs-bar"><span class="cs-title"><svg viewBox="0 0 24 24" fill="none" stroke="#FCAD0F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l6 6-6 6M12 18h8"/></svg>' + CC.t('cs_title') + '</span>' +
         '<span class="cs-tools">' + '' +
-        '<button type="button" class="cs-tb zo" title="' + CC.t('tm_zo') + ' (Ctrl -)" aria-label="' + CC.t('tm_zo') + '">−</button><button type="button" class="cs-tb zi" title="' + CC.t('tm_zi') + ' (Ctrl +)" aria-label="' + CC.t('tm_zi') + '">+</button></span></div>' +
+        '<button type="button" class="cs-tb zo" title="' + CC.t('tm_zo') + ' (Ctrl -)" aria-label="' + CC.t('tm_zo') + '"><svg class="cs-mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.4" cy="10.4" r="6.2"/><path d="M15.2 15.2L20.4 20.4"/><path d="M7.8 10.4h5.2"/></svg></button><button type="button" class="cs-tb zi" title="' + CC.t('tm_zi') + ' (Ctrl +)" aria-label="' + CC.t('tm_zi') + '"><svg class="cs-mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.4" cy="10.4" r="6.2"/><path d="M15.2 15.2L20.4 20.4"/><path d="M10.4 7.8v5.2M7.8 10.4h5.2"/></svg></button></span></div>' +
       (opts.inline ? '<div class="cs-tabs"></div>' : '') +
       '<div class="cs-task" id="task"></div>' +
-      '<div class="cs-in">' + (opts.dynPrompt ? '<span class="prompt dyn"><span class="pu"></span><span class="pp"></span>' + (opts.promptSign || (opts.plainPrompt ? '' : '$')) + '</span>' : '<span class="prompt">student@pc:~$</span>') + '<div class="inwrap"><div class="ghost" id="ghost"></div><input id="cmd" enterkeyhint="go" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="command"></div></div>' +
+      '<div class="cs-in">' + (opts.dynPrompt ? '<span class="prompt dyn"><span class="pu"></span><span class="pp"></span>' + (opts.promptSign || (opts.plainPrompt ? '' : '$')) + '</span>' : '<span class="prompt">student@pc:~$</span>') + '<div class="inwrap"><div class="ghost" id="ghost"></div><textarea id="cmd" rows="1" wrap="soft" enterkeyhint="go" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="command"></textarea></div></div>' +
       '<div class="cs-err" id="err"></div>' +
       '<div class="cs-chips" id="chips"></div>' +
       '<div class="cs-log" id="log"></div>' +
@@ -2643,6 +2646,28 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       '<div class="cs-prog"><span id="pdone">0</span><div class="bar"><i id="pfill"></i></div><span id="prem">0</span></div>' +
       '<div class="cs-act" id="act"></div></div>';
     var log = $('#log', root), inp = $('#cmd', root), ghostEl = $('#ghost', root);
+    /* the typing line wraps: a long command continues on a new line and the box grows (Farhan 2026-12-12). Enter runs the command, never a new line */
+    function hang() {   /* a long command goes on from the terminal's left edge, under the prompt, like a real terminal (Farhan 2026-12-12) */
+      var row = inp.closest('.cs-in'), pr = row && row.querySelector('.prompt'), wr = inp.parentNode; if (!pr || !wr || !row.offsetWidth) return;
+      row.classList.add('cc-hang'); var cs = getComputedStyle(inp);
+      wr.style.setProperty('--pw', (pr.offsetWidth + 8) + 'px');
+      pr.style.top = (wr.offsetTop + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.borderTopWidth) || 0) - (parseFloat(getComputedStyle(pr).paddingTop) || 0)) + 'px';   /* minus the prompt's own padding: «Desktop» and the command on one line (Farhan 2026-12-12) */ pr.style.left = wr.offsetLeft + 'px'; pr.style.lineHeight = cs.lineHeight;
+    }
+    /* a long command gets a smaller font first (down to 78%), so it fits on one line; only longer ones wrap (Farhan 2026-12-12, every lab) */
+    var fitCv = null;
+    function fitFont() {
+      var row = inp.closest('.cs-in'), pr = row && row.querySelector('.prompt'); if (!row) return;
+      [inp, ghostEl, pr].forEach(function (e) { if (e) e.style.fontSize = ''; });
+      var t = inp.value; if (ghostEl && ghostEl.textContent.length > t.length) t = ghostEl.textContent; if (t.length < 20) return;
+      hang(); var cs = getComputedStyle(inp), base = parseFloat(cs.fontSize); fitCv = fitCv || document.createElement('canvas'); var cx = fitCv.getContext('2d'); cx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var need = cx.measureText(t + ' ').width, room = inp.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) - (parseFloat(cs.textIndent) || 0); if (!(need > room) || room <= 0) return;
+      var k = Math.max(0.78, room / need * 0.97), fz = (base * k).toFixed(2) + 'px'; [inp, ghostEl, pr].forEach(function (e) { if (e) e.style.fontSize = fz; });
+    }
+    function fitIn() { if (!inp || !inp.isConnected) return; fitFont(); hang(); var b = inp.offsetHeight - inp.clientHeight; inp.style.height = 'auto'; var gh = ghostEl && ghostEl.textContent ? ghostEl.scrollHeight : 0; inp.style.height = Math.max(inp.scrollHeight + b, gh) + 'px'; var cs1 = getComputedStyle(inp), one = (parseFloat(cs1.lineHeight) || 20) + (parseFloat(cs1.paddingTop) || 0) + (parseFloat(cs1.paddingBottom) || 0) + b; var rw = inp.closest('.cs-in'); if (rw) rw.classList.toggle('cc-ml', inp.offsetHeight > one * 1.4); }   /* room for the typed text and for the hint, whichever is taller */
+    L.fitIn = fitIn;
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
+    inp.addEventListener('input', function () { if (/[\r\n]/.test(inp.value)) inp.value = inp.value.replace(/[\r\n]+/g, ' '); fitIn(); });
+    var fitW = 0, fitV = null, fitF = '', fitG = null; setInterval(function () { if (!inp.isConnected) return; var w = inp.clientWidth, fz = getComputedStyle(inp.closest('.cs-in') || inp).fontSize; var gt = (L.ghostTarget || '') + '|' + ((inp.closest('.cs-in') || inp).querySelector('.prompt') || {}).textContent; if (w !== fitW || inp.value !== fitV || fz !== fitF || gt !== fitG) { fitW = w; fitV = inp.value; fitF = fz; fitG = gt; fitIn(); } }, 200);   /* the magnifiers change only the font size */
     var ghostTimer = null, ghostTarget = null;
     /* a glowing terminal (the cue to click it and type) stops glowing the moment the student clicks it, not only once the whole step is done */
     inp.addEventListener('focus', function () { root.classList.remove('glow'); });
@@ -2735,6 +2760,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     L.task = function (txt) { CC.lastTask = txt; CC.rich($('#task', root), txt); if (CC.panelTask) CC.panelTask(txt); };   /* CC.lastTask: the raw text (with ** and [[ ]]) for the skin when the first step came before it loaded */   /* the same line also shows above the questions (the laptop's own copy is hidden by CSS) */
     L.expl = function (txt) { $('#expl', root).textContent = txt || ''; };
     L.err = function (txt) {
+      if (txt) L._en = (L._en || 0) + 1;
       if (inRow) { if (!txt) return; var er = el('div', 'row bad ar errmsg'); CC.rich(er, txt); L.addEl(er); return; }   /* an error is a line in the log */
       var e = $('#err', root); if (!txt) { e.className = 'cs-err'; return; } CC.rich(e, txt); e.className = 'cs-err show'; };
     /* the lab locks the typing line while its command runs; that lock belongs to the command's tab only: another tab stays usable (basic commands) */
@@ -2748,9 +2774,18 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     inp.addEventListener('input', function () { if (inRow && inRow.getBoundingClientRect().bottom > log.getBoundingClientRect().bottom) log.scrollTop = log.scrollHeight; });
     L.value = function (v) { if (v != null) { inp.value = v; ghostRender(); } return inp.value; };
     L.onRun = function (fn) {
-      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') fn(inp.value); });
+      inp.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        if (/[\u0600-\u06FF]/.test(inp.value)) {   /* a command typed in Arabic: say so instead of «أمر غير معروف» (Farhan 2026-12-12) */
+          L.echo(inp.value); L.err('لا يمكن كتابة الأوامر باللغة العربية، فالحاسوب يفهم الأوامر المكتوبة باللغة الإنجليزية فقط. غيّر لغة لوحة المفاتيح إلى الإنجليزية، ثم اكتب الأمر مرة أخرى.');
+          inp.value = ''; ghostRender(); return;
+        }
+        var t0 = L.ghostTarget, n0 = L._gn || 0, e0 = L._en || 0;   /* a wrong command: the hint of the command to type comes back (Farhan 2026-12-12) */
+        Promise.resolve(fn(inp.value)).then(function () { setTimeout(function () { if (t0 && !L.ghostTarget && (L._gn || 0) === n0 && (L._en || 0) !== e0 && !inp.disabled && !inp.value) L.ghost(t0); }, 300); });
+      });
     };
     L.clearLog = function () {
+      if (L.rdStop) L.rdStop();
       lastEcho = null; liveRow = null;
       if (away()) { W.tabs[W.oi].frag = document.createDocumentFragment(); return; }
       if (!inRow) { log.innerHTML = ''; return; }
@@ -2804,7 +2839,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       var box = el('div', 'cs-chips inl');
       if (anchor && anchor.parentNode === bx0) anchor.parentNode.insertBefore(box, anchor.nextSibling); else put(box);   /* after `clear` there is no command row: above the typing line */
       list.forEach(function (c, i) {
-        var d = el('div', 'tk t' + i); d.innerHTML = '<b></b><small></small>'; d.firstChild.textContent = c[0]; d.lastChild.textContent = c[1]; box.appendChild(d);
+        var d = el('div', 'tk t' + i); d.innerHTML = '<b></b><small></small>'; d.firstChild.textContent = String(c[0]).replace(/\//g, '/\u200b'); d.lastChild.textContent = c[1]; box.appendChild(d);   /* a long path breaks only after «/» */
       });
       fitChips(box);
       if (near) log.scrollTop = log.scrollHeight;
@@ -2820,7 +2855,13 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
        (--ck scales the parts) until it fits; it grows back when the terminal gets wider */
     function fitChips(one) {
       (one ? [one] : [].slice.call(root.querySelectorAll('.cs-chips'))).forEach(function (box) {
-        box.style.setProperty('--ck', '1'); if (!box.children.length) return;
+        box.style.setProperty('--ck', '1'); box.classList.remove('cc-rows'); if (!box.children.length) return;
+        var br = box.getBoundingClientRect(), bs = getComputedStyle(box), lo = br.left + (parseFloat(bs.borderLeftWidth) || 0) + 3, hi = br.right - (parseFloat(bs.borderRightWidth) || 0) - 3;   /* touching the frame counts as not fitting */
+        var out = box.scrollWidth > box.clientWidth + 1 || [].some.call(box.querySelectorAll('.tk b, .tk small'), function (e) { var r = e.getBoundingClientRect(); return r.width && (r.left < lo || r.right > hi); });
+        var fits = function () { return !(box.scrollWidth > box.clientWidth + 1 || [].some.call(box.querySelectorAll('.tk b, .tk small'), function (e) { var r = e.getBoundingClientRect(); return r.width && (r.left < lo || r.right > hi); })); };
+        if (out) { for (var k0 = 1; k0 > .72 && !fits(); ) { k0 = Math.round((k0 - .04) * 100) / 100; box.style.setProperty('--ck', String(k0)); } }   /* a little smaller first, so a short command stays on ONE line (Farhan 2026-12-12) */
+        if (out && !fits()) { box.style.setProperty('--ck', '1'); box.classList.add('cc-rows'); return; }   /* still too long: one row per part, the explanation beside it */
+        if (out) return;
         for (var k = 1, n = 0; n < 18 && box.scrollWidth > box.clientWidth + 1; n++) { k = Math.round((k - .04) * 100) / 100; box.style.setProperty('--ck', String(k)); }
       });
     }
@@ -2838,14 +2879,16 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       var hid = el('span', 'hid'); hid.textContent = v;
       var rest = el('span'); rest.textContent = shown.length > v.length ? shown.slice(v.length) : '';
       ghostEl.innerHTML = ''; ghostEl.appendChild(hid); ghostEl.appendChild(rest);
+      var tail = el('span', 'hid'); tail.textContent = ghostTarget.slice(Math.max(v.length, shown.length)); ghostEl.appendChild(tail);   /* the not yet drawn part keeps its room, so a long hint has its lines from the start */
     }
     inp.addEventListener('input', ghostRender);
     L.ghost = function (target) {
       if (ghostTimer) CC.clearEvery(ghostTimer);
-      ghostTimer = null; ghostTarget = target; L.ghostTarget = target || null; L._gl = 0; ghostRender();   /* L.ghostTarget: the command the student should type next (the «نسخ الأمر» button follows it) */
+      ghostTimer = null; ghostTarget = target; L.ghostTarget = target || null; L._gl = 0; if (target) L._gn = (L._gn || 0) + 1; ghostRender();   /* L.ghostTarget: the command the student should type next (the «نسخ الأمر» button follows it) */
       if (!target) return;
       var pause = 0;
       ghostTimer = CC.every(function () {
+        if (CC.stepTyping && CC.stepTyping()) { if (L._gl) { L._gl = 0; pause = 0; ghostRender(); } return; }   /* the command hint waits for the step to finish typing (Farhan 2026-12-12) */
         if (L._gl < target.length) L._gl++;
         else if (++pause > 16) { L._gl = 0; pause = 0; }
         ghostRender();
@@ -2891,7 +2934,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       function folder(t, i) { var c = i === W.ti ? (fs() ? fs().cwd : null) : t.cwd; var nm = c == null ? '' : (c === '/' || !c ? (CC.fsRootName || '~') : c.split('/').filter(Boolean).pop()); return 'Terminal ' + (i + 1); }
       function drawTabs() {
         if (!tabsEl) return;
-        tabsEl.hidden = false; tabsEl.innerHTML = '';   /* the tab bar is always there, like a real terminal (Moaz 2026-12-09) */
+        tabsEl.hidden = false; tabsEl.innerHTML = '';   /* the tab bar was always there (Moaz 2026-12-09); now it hides while only one terminal is open, see below (Farhan 2026-12-12) */
         W.tabs.forEach(function (t, i) {
           var b = el('div', 'cs-tab' + (i === W.ti ? ' on' : '') + (i === W.oi && W.locked ? ' run' : '')); b.setAttribute('role', 'tab');
           var s = el('span'); s.textContent = folder(t, i); b.appendChild(s);
@@ -2901,7 +2944,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
         });
         var nt = el('button', 'cs-tb nt'); nt.type = 'button'; nt.textContent = '+'; nt.title = CC.t('tm_new') + ' (Ctrl+Shift+T)'; nt.setAttribute('aria-label', CC.t('tm_new'));
         nt.onclick = function (e) { e.stopPropagation(); newTab(); };
-        tabsEl.appendChild(nt);
+        var tl = $('.cs-tools', root); if (tl) { var o0 = tl.querySelector('.cs-tb.nt'); if (o0) tl.removeChild(o0); tl.appendChild(nt); } else tabsEl.appendChild(nt); if (tl && W.tabs.length < 2) tabsEl.style.setProperty('display', 'none', 'important'); else tabsEl.style.removeProperty('display');   /* one terminal: no tab bar; it shows once a second tab is open (Farhan 2026-12-12) */   /* the new-tab «+» sits in the top corner beside the zoom buttons (Farhan 2026-12-12) */
       }
       L.drawTabs = drawTabs; drawTabs();
       function keep(t) {
@@ -2959,6 +3002,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       }
       inp.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter') return;
+        if (L.rdFlush) L.rdFlush();                                    /* a file still being printed by `read` ends first, so no other output mixes into it */
         if (W.ti !== W.oi && W.locked) { e.preventDefault(); e.stopImmediatePropagation(); sideRun(inp.value); return; }
         W.oi = W.ti; W.ghostBefore = L.ghostTarget; L.stopped = false;     /* a new command of the lab: it belongs to the tab it is typed in */
         setTimeout(drawTabs, 60);
@@ -2971,6 +3015,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
         drawTabs();
       }
       L._ctrlC = function () {
+        if (L.rdStop && L.rdStop()) { L.add('^C', 'dim ctlc'); return; }   /* Ctrl+C stops a file that `read` is still printing */
         if (W.ti === W.oi && W.locked) { stopCmd(); return; }
         var save = W.oi; W.oi = W.ti;
         var r = el('div', 'row cmdrow'), p = el('span', 'pe'); p.textContent = L.promptText(); r.appendChild(p); r.appendChild(document.createTextNode(' ' + inp.value + '^C')); L.addEl(r);
@@ -2993,7 +3038,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       var mod = e.ctrlKey || e.metaKey, k = String(e.key || '').toLowerCase();
       if (!mod || e.altKey) return;
       if (!e.shiftKey && (k === 'c' || e.code === 'KeyC')) {
-        var selIn = act && act.tagName === 'INPUT' && act.selectionStart !== act.selectionEnd;     /* selected text (in the page or the typing line) is copied as usual */
+        var selIn = act && (act.tagName === 'INPUT' || act.id === 'cmd') && act.selectionStart !== act.selectionEnd;     /* selected text (in the page or the typing line) is copied as usual */
         if (selIn || String(window.getSelection() || '')) return;
         e.preventDefault(); L._ctrlC(); return;
       }
@@ -3240,6 +3285,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     };
 
     F.children = function (abs) { var r = F.walk(abs); return r.node && r.node.type === 'dir' ? Object.keys(r.node.kids) : []; };
+    CC.fsLive = F;   /* the live file system, for the hints that tell the student to go back to the top folder (Farhan 2026-12-12) */
     return F;
   };
 })();
@@ -3317,7 +3363,14 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       });
     };
 
+    /* a long file is printed line by line (Farhan 2026-12-12): the first lines slowly so the student can read them, then the rest faster to the end */
+    var rd = null;
+    function rdFlush() { if (rd) { clearTimeout(rd.t); var q = rd; rd = null; q.put(q.lns.length); } }
+    T.flush = rdFlush;
+    L.rdFlush = rdFlush;                                                  /* the next command of any kind first prints what is left of the file */
+    L.rdStop = function () { if (!rd) return false; clearTimeout(rd.t); rd = null; return true; };   /* clear and Ctrl+C stop it */
     T.run = function (c, args, viaLinux) {
+      rdFlush();
       if (T.cmds.indexOf(c) < 0) return null;
       var i, a, r;
       for (i = 0; i < args.length; i++) {
@@ -3378,10 +3431,21 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
         if (r.node.bin) return { err: CC.t('m_bin', { w: a, kind: CC.t('k_' + r.node.kind) }) };
         var txt = r.node.text || '';
         var lns = txt === '' ? [] : txt.split('\n');
-        if (lns.length > 300 && L.addText && L.addEl) {           /* a long file (the generator's ~12,000 passwords) is ONE text block, never thousands of rows: the page never freezes (review 2026-11-25) */
-          var bx = L.addEl(CC.el('div', 'row txt')); bx.style.whiteSpace = 'pre'; bx.style.direction = 'ltr'; bx.style.textAlign = 'left';
-          L.addText(bx, lns);
-        } else lns.forEach(function (ln) { L.add(ln, 'txt'); });
+        var SLOW = 5, big = lns.length > 300 && L.addText && L.addEl;   /* a long file (the generator's ~12,000 passwords) goes into ONE text block after its first lines, never thousands of rows: the page never freezes (review 2026-11-25) */
+        var q = { lns: lns, i: 0, bx: null, put: function (k) {
+          var part = q.lns.slice(q.i, Math.min(q.lns.length, q.i + k)); q.i += part.length;
+          var head = [], tail = [];
+          part.forEach(function (ln, j) { (big && q.i - part.length + j >= SLOW ? tail : head).push(ln); });
+          head.forEach(function (ln) { L.add(ln, 'txt'); });
+          if (tail.length) { if (!q.bx) { q.bx = L.addEl(CC.el('div', 'row txt')); q.bx.style.whiteSpace = 'pre'; q.bx.style.direction = 'ltr'; q.bx.style.textAlign = 'left'; } L.addText(q.bx, tail); }
+          if (L.toEnd) L.toEnd();
+        } };
+        if (lns.length <= SLOW + 3 || matchMedia('(prefers-reduced-motion: reduce)').matches) q.put(lns.length);
+        else {
+          var step = Math.max(1, Math.ceil((lns.length - SLOW) / 40));   /* the fast part takes about 2 seconds, whatever the length */
+          rd = q;
+          (function tick() { if (rd !== q) return; var slow = q.i < SLOW; q.put(slow ? 1 : step); if (q.i >= q.lns.length) { rd = null; return; } q.t = setTimeout(tick, slow ? 450 : 50); })();
+        }
         return { info: { cmd: 'read', abs: abs3, rawArg: a }, chips: [['read', CC.t('tk_show')], [a, CC.t('tk_rfile')]] };
       }
       /* create: an empty file, like touch; `create name n` makes n numbered files after the highest one already there */
@@ -4124,6 +4188,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     var gTimer = setInterval(function () {
       if (!root.isConnected && gEl) { clearInterval(gTimer); return; }   /* a restart built a new browser */
       if (!ghost) { if (gEl) gEl.style.display = 'none'; return; }
+      if (window.CC && CC.stepTyping && CC.stepTyping()) { gN = 0; gPause = 0; if (gEl) gEl.style.display = 'none'; return; }   /* the hint waits for the step to finish typing (Farhan 2026-12-12) */
       if (gN < ghost.length) gN++; else if (++gPause > 12) { gN = 0; gPause = 0; }
       ghostDraw();
     }, 110);
@@ -4373,15 +4438,54 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       row.innerHTML = '<div class="qnum">' + (i + 1) + '</div><div class="qbody"><div class="qtxt"></div>' +
         '<div class="qin"><input dir="auto" autocomplete="off" spellcheck="false"><button class="btn gold qsend"></button><button class="qhintb">' + BULB + '<span></span></button></div>' +
         '<div class="qhint" hidden></div><div class="qfb"></div></div>';
-      $('.qtxt', row).textContent = it.q;
+      $('.qtxt', row).textContent = String(it.q).replace(/^([^\s:*`\[]{1,20}):(?=\s)/, '**$1:**')
+        .replace(/(^|[\s(«])(\u2066?(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.[A-Za-z0-9]{1,5}\u2069?)(?=[\s؟?.,،)»:\u200e\u200f\u2069]|$)/g, '$1**$2**')
+        .replace(/((?:المجلد|الملف|مجلد|ملف)\s+(?:[\u0600-\u06FF]+\s+)?)(\u2066?(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\u2069?)(?=[\s؟?.,،)»:\u200e\u200f\u2069]|$)/g, '$1**$2**');   /* file and folder names in a question are bold (Farhan 2026-12-12) */   /* a first word ending in «:» (المهمة:) is bold (Farhan 2026-12-12) */
       var inp = $('input', row), send = $('.qsend', row), hb = $('.qhintb', row), hint = $('.qhint', row), fb = $('.qfb', row);
       inp.placeholder = CC.t('q_ph'); send.textContent = CC.t('q_send'); $('span', hb).textContent = CC.t('q_hint');
       hint.textContent = it.hint;
-      if (it.task) { row.classList.add('task'); fb.className = 'qfb'; fb.textContent = '☐ ' + CC.t('q_task_open'); }   /* a task has no answer box: the lab marks it done when the check passes */
+      (function (h, src) {   /* «if the browser / command screen is not open, open it»: shown only while that app is closed (Farhan 2026-12-12) */
+        var m = /(^|\n)[\u2066-\u2069\u200e\u200f]*•[^\n]*?(?:إذا لم (?:يكن|تكن)[^\n]*|افتح \**)(المتصفح|شاشة الأوامر)\**[^\n]*أسفل شاشة الحاسوب[^\n]*(?:\n|$)/.exec(String(src || '')); if (!m) return;
+        var web = m[2] === 'المتصفح', cut = String(src).replace(m[0], m[1]);
+        function isOpen() {
+          var lap = document.querySelector('#laptop'); if (!lap) return false;
+          var el = lap.querySelector(web ? '.br-f' : '.cs'); if (!el || !el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') return false;
+          return !(web && lap.classList.contains('cc-web-shut'));
+        }
+        var shown = src;
+        setInterval(function () { if (h.hasAttribute('data-dyn')) return; var want = isOpen() ? cut : src; if (want !== shown) { shown = want; h.textContent = want; } }, 300);
+      })(hint, it.hint);
+      if (it.task) { row.classList.add('task'); fb.className = 'qfb'; fb.textContent = '☐ ' + CC.t('q_task_open'); $('.qin', row).appendChild(fb); }   /* the status sits on the line of «تلميح» (Farhan 2026-12-12) */   /* a task has no answer box: the lab marks it done when the check passes */
       hb.onclick = function () {
         hint.hidden = !hint.hidden;
         if (!hint.hidden) CC.emit('hint', { id: it.id });
       };
+      /* a wrong answer says what is wrong with THIS input (Farhan 2026-12-12, every lab): letters where the answer is a number, the number of digits,
+         English or Arabic letters, the @ of an email, the date's form; «اقتربت» only when it really is one or two letters away. [line under the question, the assistant's bubble] */
+      function why(v, good) {
+        var D = function (s) { return String(s).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }); };
+        var s = D(norm(v)), G = (good || []).map(function (a) { return D(norm(a)); }).filter(Boolean);
+        var dig = /^\d+$/, hasAr = /[؀-ۿ]/, hasLat = /[a-z]/i, dateRe = /^\d{1,2}\/\d{1,2}\/\d{4}$/;
+        var no = CC.t('q_no'), tryB = 'ليست هذه الإجابة، جرّب مرة أخرى', close = ['اقتربت! تأكّد من طريقة كتابة الإجابة.', 'اقتربت! جرّب مرة أخرى'];
+        var askDate = G.some(function (a) { return dateRe.test(a); }) || (!G.length && /DD\/MM\/YYYY/.test(String(it.q) + String(it.hint || '')));
+        if (askDate) return dateRe.test(s) ? [no, tryB] : ['اكتب التاريخ بهذه الصيغة: يوم/شهر/سنة، مثل 01/01/2000.', 'انتبه إلى صيغة التاريخ!'];
+        if (!G.length) return [no, tryB];
+        var isNum = function (a) { return /^\d[\d,٬.\s]*$/.test(a); }, digs = function (a) { return a.replace(/\D/g, ''); };   /* «12,356» is a number too */
+        if (G.every(isNum)) {
+          if (!isNum(s)) return ['الإجابة أرقام فقط، وأنت كتبت أحرفاً أو رموزاً. حاول مرة أخرى.', 'الإجابة أرقام فقط!'];
+          var L = G.map(function (a) { return digs(a).length; }), s0 = s; s = digs(s);
+          if (L.indexOf(s.length) === -1) return ['عدد أرقام الإجابة ' + L[0] + '، وعدد الأرقام التي كتبتها ' + s.length + '.', 'انتبه إلى عدد الأرقام!'];
+          G = G.map(digs);
+          var near = G.some(function (a) { if (a.length !== s.length) return false; for (var i = 0, n = 0; i < a.length; i++) if (a[i] !== s[i]) n++; return n <= 1; });
+          return near ? ['اقتربت! راجع الأرقام مرة أخرى.', close[1]] : [no, tryB];
+        }
+        if (isNum(s) && !G.some(isNum)) return G.some(function (a) { return /\d/.test(a); }) ? ['الإجابة ليست أرقاماً فقط. حاول مرة أخرى.', 'الإجابة ليست أرقاماً فقط!'] : ['الإجابة كلمة وليست رقماً. حاول مرة أخرى.', 'الإجابة ليست رقماً!'];
+        if (G.some(function (a) { return a.indexOf('@') !== -1; }) && s.indexOf('@') === -1) return ['البريد الإلكتروني يحتوي على الرمز @، مثل name@example.com.', 'انتبه إلى شكل البريد الإلكتروني!'];
+        if (G.every(function (a) { return hasLat.test(a) && !hasAr.test(a); }) && hasAr.test(s) && !hasLat.test(s)) return ['اكتب الإجابة بالأحرف الإنجليزية.', 'اكتب بالأحرف الإنجليزية!'];
+        if (G.every(function (a) { return hasAr.test(a) && !hasLat.test(a); }) && hasLat.test(s) && !hasAr.test(s)) return ['اكتب الإجابة بالأحرف العربية.', 'اكتب بالأحرف العربية!'];
+        var ed = function (a, b) { var d = [], i, j; for (i = 0; i <= a.length; i++) { d[i] = [i]; for (j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; } return d[a.length][b.length]; };
+        return G.some(function (a) { return ed(a, s) <= (a.length > 6 ? 2 : 1); }) ? close : [no, tryB];
+      }
       function submit() {
         /* invisible direction marks come along when an answer is copied from the terminal (an English value inside an Arabic line): they never count (Moaz 2026-11-28, every lab) */
         var v = inp.value.replace(/[​-‏‪-‮⁦-⁩﻿]/g, ''); if (row.classList.contains('locked')) return;
@@ -4390,6 +4494,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
           row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake'); inp.focus();
           return;
         }
+        v = v.replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; });   /* an answer typed in Arabic digits counts (Farhan 2026-12-12) */
         var good = typeof it.answers === 'function' ? it.answers() : it.answers;      /* a function lets an answer depend on what the student did */
         var ok = good.some(function (a) { return norm(a) === norm(v); }) || !!(it.check && it.check(v));
         if (ok) {
@@ -4401,7 +4506,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
           if (gatedDone() && Q.onAll) Q.onAll();
           if (Q.items.length && count() === Q.items.length && Q.onFull) Q.onFull();
         } else {
-          fb.className = 'qfb no'; fb.textContent = '✗ ' + CC.t('q_no');
+          var wy = why(v, good); row.setAttribute('data-why', wy[1]); fb.className = 'qfb no'; fb.textContent = '✗ ' + wy[0];
           row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake');
           CC.emit('score', { id: it.id, correct: false });
         }
@@ -4479,7 +4584,11 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       if (CC.toast) CC.toast(msg, 4200);
     }
     /* the side panel scrolls inside itself when it is full: bring the new question into view */
-    var box = $('#qpanel'); if (box && box.scrollHeight > box.clientHeight + 1) box.scrollTop = Math.max(0, row.offsetTop + row.offsetHeight - box.clientHeight + 8);
+    /* measured on the screen (offsetTop counted from another box and gave 0): the box that really scrolls slides so the new question's top shows (Farhan 2026-12-12) */
+    var toRow = function () { if (!row.isConnected || row.classList.contains('qhidden')) return; var s = row.parentNode; while (s && s !== document.body) { var o = getComputedStyle(s).overflowY; if ((o === 'auto' || o === 'scroll') && s.scrollHeight > s.clientHeight + 1) break; s = s.parentNode; } if (!s || s === document.body) return;
+      var r = row.getBoundingClientRect(), b = s.getBoundingClientRect(), k = s.clientHeight / Math.max(1, b.height); if (r.top >= b.top && r.bottom <= b.bottom) return;
+      var top = Math.max(0, s.scrollTop + (r.top - b.top) * k - 13); try { s.scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) { s.scrollTop = top; } };
+    toRow(); setTimeout(toRow, 400);
     return true;
   };
 
@@ -4578,7 +4687,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   /* ---------- typing line ---------- */
   function tick() {
     if (lastGen !== CC.gen && last) { last = null; syncBtn(); }                  /* a restart or a mode switch starts a new run */
-    var inp = $('.cs-in input'), wrap = inp && inp.closest('.inwrap');
+    var inp = $('.cs-in #cmd'), wrap = inp && inp.closest('.inwrap');
     if (!inp || !wrap) return;
     var typed = inp.value.trim() !== '', ready = !inp.disabled;
     wrap.classList.toggle('cue', ready && !typed && !CC.free);   /* CC.free: the question stage, where the student works with no cues */
@@ -4652,8 +4761,9 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     var ring = document.createElement('div'), ptr = document.createElement('div'), rip = document.createElement('div'), lab = document.createElement('div');
     ring.className = 'gd-ring'; ptr.className = 'gd-ptr'; rip.className = 'gd-rip'; lab.className = 'gd-lab';
     ptr.innerHTML = CURSOR;
-    document.body.appendChild(ring); document.body.appendChild(rip); document.body.appendChild(ptr); document.body.appendChild(lab);
-    gEls = { ring: ring, ptr: ptr, rip: rip, lab: lab, right: false };
+    var box = document.createElement('div'); box.className = 'gd-box'; box.style.cssText = 'position:fixed;inset:0;z-index:60;pointer-events:none';
+    [ring, rip, ptr, lab].forEach(function (n) { box.appendChild(n); }); document.body.appendChild(box);
+    gEls = { box: box, ring: ring, ptr: ptr, rip: rip, lab: lab, right: false };
     /* the student clicked the thing the guide points at: the guide has done its job for that target and goes away */
     document.addEventListener('pointerdown', function (ev) {
       if (G.on && gCfg && gCfg.cur && gCfg.cur.contains(ev.target)) gCfg.doneEl = gCfg.cur;
@@ -4663,11 +4773,29 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     G.on = false; gCfg = null; cancelAnimationFrame(gRaf);
     if (gEls) { gEls.ring.style.display = 'none'; gEls.ptr.style.display = 'none'; gEls.rip.style.display = 'none'; gEls.lab.style.display = 'none'; }
   }
+  /* an app open over the target (the calculator over the terminal): the ring, the pointer and their label pass BEHIND it (Farhan 2026-12-11, every lab).
+     The part of the guide that the app covers is cut away; all of it when the app covers the whole target. Returns true when nothing is left to show. */
+  function gBehind(e, q, Z) {
+    var own = e.ccSite || !e.closest ? document.querySelector('#laptop .br') : e.closest('.cc-win,.cs,.br,.pc'), cut = null;
+    document.querySelectorAll('#laptop .cc-win,#laptop .cs,#laptop .br').forEach(function (w) {
+      if (w === own || (e.nodeType && w.contains(e)) || !w.getClientRects().length) return;
+      var b = w.getBoundingClientRect(), x0 = Math.max(b.left, q.left - 24), x1 = Math.min(b.right, q.right + 24), y0 = Math.max(b.top, q.top - 24), y1 = Math.min(b.bottom, q.bottom + 24);
+      if (x1 - x0 < 3 || y1 - y0 < 3) return;
+      var over = [[.5, .5], [.1, .1], [.9, .1], [.1, .9], [.9, .9]].some(function (k) { var t = document.elementFromPoint(x0 + (x1 - x0) * k[0], y0 + (y1 - y0) * k[1]); return t && w.contains(t); });
+      if (over) cut = cut ? { l: Math.min(cut.l, b.left), t: Math.min(cut.t, b.top), r: Math.max(cut.r, b.right), b: Math.max(cut.b, b.bottom) } : { l: b.left, t: b.top, r: b.right, b: b.bottom };
+    });
+    if (!cut) { gEls.box.style.clipPath = ''; return false; }
+    if (cut.l <= q.left && cut.t <= q.top && cut.r >= q.right && cut.b >= q.bottom) return true;
+    var c = [cut.l / Z, cut.t / Z, cut.r / Z, cut.b / Z].map(Math.round);
+    gEls.box.style.clipPath = 'path(evenodd,"M-99 -99H9999V9999H-99Z M' + c[0] + ' ' + c[1] + 'H' + c[2] + 'V' + c[3] + 'H' + c[0] + 'Z")';
+    return false;
+  }
   var ease = function (p) { return p < 0 ? 0 : p > 1 ? 1 : p * p * (3 - 2 * p); };
   function gFrame(now) {
     if (!G.on) return;
     gRaf = requestAnimationFrame(gFrame);
     if (gGen !== CC.gen || (document.body.classList.contains('inst') && !gCfg.force)) { gHide(); return; }
+    if (CC.stepTyping && CC.stepTyping()) { gT0 = 0; if (gEls) { gEls.ring.style.display = 'none'; gEls.ptr.style.display = 'none'; gEls.rip.style.display = 'none'; gEls.lab.style.display = 'none'; } return; }   /* nothing moves until the step has finished typing (Farhan 2026-12-12, every lab) */
     var e = null;
     try { e = gCfg.get(); } catch (x) { e = null; }
     if (gCfg) gCfg.cur = e;
@@ -4680,6 +4808,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     if (!hide && document.body.classList.contains('cc-has-feed') && !document.body.classList.contains('cc-q-open') && e.closest && e.closest('#qpanel')) hide = true;
     /* a target scrolled out of sight inside a box (the typing line pushed below a long command's output): its ring would float over whatever is under the box, like the keyboard (Moaz 2026-12-08, every lab) */
     if (!hide) { var tq0 = e.getBoundingClientRect(); for (var pe = e.parentElement; pe && pe !== document.body; pe = pe.parentElement) { var ps0 = getComputedStyle(pe); if (/auto|scroll|hidden|clip/.test(ps0.overflowY + ps0.overflowX)) { var pq0 = pe.getBoundingClientRect(); if (tq0.bottom <= pq0.top + 1 || tq0.top >= pq0.bottom - 1 || tq0.right <= pq0.left + 1 || tq0.left >= pq0.right - 1) { hide = true; break; } } } }
+    if (!hide) { var bq = e.getBoundingClientRect(); if (gBehind(e, { left: bq.left, top: bq.top, right: bq.left + bq.width, bottom: bq.top + bq.height }, CC.Z || 1)) hide = true; }   /* a target inside the lab's website gives only left, top, width and height */
     if (hide) { gEls.ring.style.display = 'none'; gEls.ptr.style.display = 'none'; gEls.rip.style.display = 'none'; gEls.lab.style.display = 'none'; gT0 = 0; return; }
     /* the page is shown zoomed (html zoom, CC.Z): rectangles come back zoomed, fixed boxes are laid out unzoomed, so divide */
     var Z = CC.Z || 1, q = e.getBoundingClientRect(), r = { left: q.left / Z, top: q.top / Z, width: q.width / Z, height: q.height / Z }, pad = 6;
@@ -4822,7 +4951,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 
   /* ---------- the page code: real, indented HTML lines (the student reads exactly this in «عرض مصدر الصفحة») ---------- */
   function ind(n, s) { return new Array(n + 1).join('  ') + s; }
-  var NAV = [['/home', 'الرئيسية'], ['/table', 'الجدول'], ['/matches', 'المباريات'], [C.pPath(C.me), 'حسابي'], ['/contact', 'تواصل']];
+  var NAV = [['/home', 'الرئيسية'], ['/table', 'الجدول'], ['/matches', 'المباريات'], [C.pPath(C.me), 'حسابي'], ['/contact', 'تواصل معنا']];
   function header(active, user) {
     var L = [ind(1, '<header class="top">'), ind(2, '<div class="wrap">'),
       ind(3, '<a class="logo" href="/home"><span class="kn">♞</span><span class="lt">' + C.name + '</span></a>')];
@@ -4882,7 +5011,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     ind(1, '</div>'), '</section>']) };
 
   /* /contact */
-  pages['/contact'] = { title: 'تواصل | ' + C.name, src: srcPage('تواصل', '/contact', ['<section class="sec">', ind(1, '<h2>تواصل معنا</h2>'), ind(1, '<p class="lead">لأي سؤال عن البطولة أو حسابك.</p>'), ind(1, '<div class="cards c3">'),
+  pages['/contact'] = { title: 'تواصل معنا | ' + C.name, src: srcPage('تواصل معنا', '/contact', ['<section class="sec">', ind(1, '<h2>تواصل معنا</h2>'), ind(1, '<p class="lead">لأي سؤال عن البطولة أو حسابك.</p>'), ind(1, '<div class="cards c3">'),
     ind(2, '<div class="card"><b>البريد الإلكتروني</b><p><bdi dir="ltr">' + C.email + '</bdi></p></div>'), ind(2, '<div class="card"><b>الهاتف</b><p><bdi dir="ltr">' + C.phone + '</bdi></p></div>'),
     ind(2, '<div class="card"><b>أوقات الرد</b><p>من الأحد إلى الخميس، من 9 صباحاً إلى 5 مساءً</p></div>'), ind(1, '</div>'), '</section>']) };
 
@@ -5255,17 +5384,17 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
     /* questions panel */
     q_h: 'أسئلة التحدي', q_prog: '{n} من {t}', q_ph: 'اكتب إجابتك هنا', q_send: 'تحقق', q_hint: 'تلميح',
     q_ok: 'إجابة رائعة! أحسنت', q_no: 'إجابة غير صحيحة، حاول مرة أخرى.', q_empty: 'اكتب إجابتك أولاً، ثم اضغط «تحقق»',
-    q1: 'كم حساباً وجدت أداة عدّاد بين 3000 و4000؟', q1h: 'شغّل **أداة عدّاد** على عنوان صفحة المشارك من الرقم `3000` إلى الرقم `4000`، واقرأ آخر سطر في النتيجة.',
-    q2: 'ما رقم حساب مشرف البطولة؟', q2h: 'افتح الحسابات التي وجدتها أداة عدّاد في **المتصفح**، وابحث عن حساب مشرف البطولة.',
-    q4: 'ما البريد الإلكتروني لمشرف البطولة؟', q4h: 'تجده في **صفحة مشرف البطولة** في موقع البطولة.',
-    q3: 'ما عنوان الصفحة المخفية لتسجيل الدخول التي وجدتها في الكود البرمجي لصفحة مشرف البطولة؟', q3h: 'ابحث في الكود البرمجي لصفحة مشرف البطولة عن **تعليق مخفي** لا يظهر في الصفحة.',
-    q5: 'ما اسم صقر مشرف البطولة؟', q5h: 'ابحث عن اسم مشرف البطولة في **الإنترنت**، وافتح حسابه في منصة التواصل الاجتماعي، وابحث في **منشوراته**.',
-    q6: 'ما هي سنة ميلاد مشرف البطولة؟', q6h: 'ابحث عن منشور عيد ميلاده: كم عمره، وفي أي سنة كتب المنشور؟ قم بطرح **عمره** من **سنة النشر** لإيجاد سنة ميلاده.',
-    q7: 'ما كلمة السر لحساب مشرف البطولة؟', q7h: 'استخدم **أداة برق** على صفحة التحكم بالموقع مع بريده والقائمة التي صنعها **مولّد كلمات السر**. إذا لم تجد الأداة كلمة السر، تأكد من المعلومات التي أدخلتها في المولّد.',
-    q8: 'مهمة: اجعل نفسك بطل البطولة من صفحة التحكم بالموقع. تذكّر أن رقمك هو 3105.', q8h: 'في صفحة التحكم بالموقع اكتب **رقم حسابك** في قسم «تغيير البطل»، ثم اضغط «اعتماد البطل». رقم حسابك في الملف `my-account.txt`.',
+    q1: 'كم حساباً وجدت أداة عدّاد بين 3000 و4000؟', q1h: '• شغّل **أداة عدّاد** في شاشة الأوامر [[term]] على عنوان صفحة المشارك، من الرقم `3000` إلى الرقم `4000`.\n• اقرأ آخر سطر في النتيجة.\n• اكتب عدد الحسابات هنا للإجابة عن السؤال.',
+    q2: 'ما هو رقم حساب مشرف البطولة؟', q2h: '• افتح الحسابات التي وجدتها أداة عدّاد في **المتصفح** [[web]].\n• ابحث عن حساب **مشرف البطولة**.\n• اكتب رقم حسابه هنا للإجابة عن السؤال.',
+    q4: 'ما هو البريد الإلكتروني لمشرف البطولة؟', q4h: '• افتح **المتصفح** [[web]] بالضغط عليه في أسفل شاشة الحاسوب.\n• افتح **صفحة مشرف البطولة** في موقع البطولة.\n• ستجد بريده الإلكتروني فيها، اكتبه هنا للإجابة عن السؤال.',
+    q3: 'ما هو عنوان الصفحة المخفية لتسجيل الدخول التي وجدتها في الكود البرمجي لصفحة مشرف البطولة؟', q3h: '• افتح **المتصفح** [[web]] بالضغط عليه في أسفل شاشة الحاسوب.\n• افتح الكود البرمجي لصفحة مشرف البطولة.\n• ابحث عن **تعليق مخفي** لا يظهر في الصفحة.\n• اكتب عنوان الصفحة المخفية هنا للإجابة عن السؤال.',
+    q5: 'ما هو اسم صقر مشرف البطولة؟', q5h: '• افتح **المتصفح** [[web]] بالضغط عليه في أسفل شاشة الحاسوب.\n• ابحث عن اسم مشرف البطولة في **الإنترنت**.\n• افتح حسابه في منصة التواصل الاجتماعي، وابحث في **منشوراته**.\n• اكتب اسم الصقر هنا للإجابة عن السؤال.',
+    q6: 'ما هي سنة ميلاد مشرف البطولة؟', q6h: '• افتح **المتصفح** [[web]] بالضغط عليه في أسفل شاشة الحاسوب.\n• ابحث عن منشور عيد ميلاده: كم عمره، وفي أي سنة كتب المنشور؟\n• اطرح **عمره** من **سنة النشر** لتجد سنة ميلاده.\n• اكتب سنة الميلاد هنا للإجابة عن السؤال.',
+    q7: 'ما هي كلمة السر لحساب مشرف البطولة؟', q7h: '• استخدم **أداة برق** في شاشة الأوامر [[term]] على صفحة التحكم بالموقع، مع بريده والقائمة التي صنعها **مولّد كلمات السر**.\n• إذا لم تجد الأداة كلمة السر، فتأكد من المعلومات التي أدخلتها في المولّد.\n• اكتب كلمة السر هنا للإجابة عن السؤال.',
+    q8: 'مهمة: اجعل نفسك بطل البطولة من صفحة التحكم بالموقع. تذكّر أن رقمك هو 3105.', q8h: '• افتح **المتصفح** [[web]] بالضغط عليه في أسفل شاشة الحاسوب.\n• في صفحة التحكم بالموقع، اكتب **رقم حسابك** في قسم «تغيير البطل». رقم حسابك في الملف `my-account.txt`.\n• اضغط «اعتماد البطل».',
     q_task_open: 'لم تُنجز بعد', q_task_ok: 'تمت المهمة',
     /* the instruction moves on as the questions are answered: never «التحدي الأول / الثاني» */
-    t_goal: 'التحدي النهائي: أنت مشارك في بطولة الشطرنج الإلكترونية على الموقع `chess.example`. مهمتك هي اختراق موقع البطولة وتغيير نتيجة النهائي قبل إعلانها. بيانات حسابك موجودة في الملف `my-account.txt` على سطح المكتب. أجب عن أسئلة التحدي، ولعرض الأوامر المتاحة اكتب الأمر `help` في **شاشة الأوامر** [[term]].',
+    t_goal: 'التحدي النهائي: أنت مشارك في بطولة الشطرنج الإلكترونية على الموقع `chess.example`. مهمتك هي اختراق موقع البطولة وتغيير نتيجة النهائي قبل إعلانها. بيانات حسابك موجودة في الملف `my-account.txt` على سطح المكتب. أجب عن أسئلة التحدي، ولعرض الأوامر المتاحة اكتب في **شاشة الأوامر** [[term]] هذا الأمر:\n`help`',
     t_goal2: 'استخدم **أداة توليد كلمات السر** [[term]] باستخدام المعلومات التي جمعتها، ثم استخدم **أداة برق** مع هذه القائمة لتجد كلمة سر مشرف البطولة، ثم سجّل الدخول إلى صفحة التحكم بالموقع واجعل نفسك بطل البطولة.',
     t_done: 'أحسنت! أنهيت التحدي النهائي.',
     e_gen: 'المولّد يبني قائمة كلمات السر...', e_run: 'الأداة تعمل الآن...',
@@ -5304,13 +5433,13 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
     m_unknown: 'أمر غير معروف. اكتب `help` لعرض قائمة الأوامر.',
     m_opt: 'الخيار `{w}` غير موجود: الأداة لا تحتاج إلى خيارات في هذا التحدي.',
     m_extra: 'الأمر فيه كلمات زائدة: `{w}`.',
-    m_proto: 'لا تكتب `https://` أو `http://` في الأمر: اكتب العنوان كما يظهر في عنوان الموقع في المتصفح، يبدأ باسم الموقع.',
+    m_proto: 'لا تكتب `https://` أو `http://` في الأمر: اكتب العنوان كما يظهر في رابط الموقع في المتصفح، يبدأ باسم الموقع.',
     m_pg_opt: 'الأداة لا تأخذ خيارات؛ اكتب `password generator` وحدها، وستسألك عن معلومات الهدف.',
     a_none: 'الأمر غير مكتمل: كتبت `addad` وحده، ولم تحدد عنوان الصفحة ولا رقم البداية ولا رقم النهاية.',
     a_nopage: 'الأمر غير مكتمل: لم تحدد عنوان الصفحة. اكتبه مباشرة بعد `addad`.',
     a_nofrom: 'الأمر غير مكتمل: لم تحدد رقم البداية ولا رقم النهاية.',
     a_noto: 'الأمر غير مكتمل: لم تحدد رقم النهاية.',
-    a_site: 'لم يتم العثور على الموقع `{w}`. اكتب اسم الموقع كما يظهر في عنوان الموقع في المتصفح.',
+    a_site: 'لم يتم العثور على الموقع `{w}`. اكتب اسم الموقع كما يظهر في رابط الموقع في المتصفح.',
     a_bare: '`{w}` اسم موقع فقط: اكتب عنوان صفحة المشارك كما يظهر في المتصفح، بدون رقم الحساب في آخره (العنوان ينتهي بـ `=`).',
     a_withnum: 'اكتب عنوان الصفحة بدون رقم الحساب في آخره: يجب أن ينتهي العنوان بـ `=`، والأرقام تكتبها بعده.',
     a_page: 'لم يتم العثور على صفحة مشارك في `{w}`. اكتب عنوان صفحة المشارك كما يظهر في المتصفح.',
@@ -5322,11 +5451,11 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
     a_nan_to: 'رقم النهاية `{w}` غير صحيح: يجب أن يتكوّن من أرقام فقط، بدون أحرف.',
     a_rev: 'رقم البداية يجب أن يكون أصغر من رقم النهاية.',
     a_big: 'عدد الأرقام كبير جداً: أكبر عدد من الأرقام تستطيع أداة عدّاد تجربته في مرة واحدة هو ' + fmt(MAX) + '.',
-    a_parts: 'أمر `addad` يتكوّن من أربعة أجزاء:\n- `addad`: اسم الأداة التي تجرّب أرقام الحسابات.\n- `website/page?id=`: عنوان الصفحة كما يظهر في المتصفح، بدون الرقم الذي في آخره.\n- `1000`: رقم البداية، أول رقم تجرّبه الأداة.\n- `2000`: رقم النهاية، آخر رقم تجرّبه الأداة.',
+    a_parts: 'شرح الأمر:\n- `addad`: اسم الأداة التي تجرّب أرقام الحسابات.\n- `website/page?id=`: عنوان الصفحة كما يظهر في المتصفح، بدون الرقم الذي في آخره.\n- `1000`: رقم البداية، أول رقم تجرّبه الأداة.\n- `2000`: رقم النهاية، آخر رقم تجرّبه الأداة.',
     a_form: 'الصيغة الصحيحة: `' + FORM_A + '`',
     b_swap: 'ترتيب الأمر غير صحيح: اكتب صفحة تسجيل الدخول أولاً، ثم البريد الإلكتروني، ثم الملف.',
     b_badpage: '`{w}` ليس عنوان صفحة؛ اكتب عنوان صفحة تسجيل الدخول مباشرة بعد `barq`: اسم الموقع ثم `/` ثم اسم الصفحة.',
-    b_site: 'لم يتم العثور على الموقع `{w}`. اكتب اسم الموقع كما يظهر في عنوان الموقع في المتصفح.',
+    b_site: 'لم يتم العثور على الموقع `{w}`. اكتب اسم الموقع كما يظهر في رابط الموقع في المتصفح.',
     b_page: 'لم يتم العثور على صفحة تسجيل دخول في `{w}`. اكتب عنوان الصفحة التي فيها نموذج تسجيل الدخول.',
     b_player: 'هذه صفحة دخول المشاركين، وأنت تعرف كلمة سر حسابك. ابحث عن صفحة تسجيل الدخول التي يستخدمها مشرف البطولة.',
     b_noatmail: 'هذا ليس بريداً إلكترونياً صحيحاً؛ يجب أن يحتوي على `@`، مثل `example@gmail.com`.',
@@ -5341,7 +5470,7 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
     bs_site: '`{w}` اسم موقع فقط؛ اكتب صفحة تسجيل الدخول هكذا: اسم الموقع ثم `/` ثم اسم الصفحة.',
     bs_p_page: 'صفحة تسجيل الدخول `{w}`', bs_p_mail: 'البريد الإلكتروني `{w}`', bs_p_file: 'ملف كلمات السر `{w}`',
     bs_n_page: 'صفحة تسجيل الدخول', bs_n_mail: 'البريد الإلكتروني', bs_n_file: 'ملف كلمات السر',
-    b_parts: 'أمر `barq` يتكوّن من أربعة أجزاء:\n- `barq`: اسم الأداة التي تجرّب كلمات السر.\n- `website/login`: صفحة تسجيل الدخول التي تجرّب عليها الأداة.\n- `example@gmail.com`: البريد الإلكتروني لحساب الهدف.\n- `passwords.txt`: الملف الذي فيه قائمة كلمات السر.',
+    b_parts: 'شرح الأمر:\n- `barq`: اسم الأداة التي تجرّب كلمات السر.\n- `website/login`: صفحة تسجيل الدخول التي تجرّب عليها الأداة.\n- `example@gmail.com`: البريد الإلكتروني لحساب الهدف.\n- `passwords.txt`: الملف الذي فيه قائمة كلمات السر.',
     b_form: 'الصيغة الصحيحة: `' + FORM_B + '`',
     /* congratulations */
     cele_h: 'أثبتّ أنك هاكر!',
@@ -5462,7 +5591,7 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
     function fileAt(x) { try { var abs = fs.resolve(x), w = fs.walk(abs); return w.node && w.node.type === 'file' ? abs : null; } catch (e) { return null; } }
 
     /* ---- addad: tries every number of the range in the page address and says which ones have an account (no names, no balances) ---- */
-    function aErr(m) { return m + '\n' + CC.t('a_parts') + '\n' + CC.t('a_form'); }
+    function aErr(m) { return m + '\n' + CC.t('a_form') + '\n\n' + CC.t('a_parts'); }
     async function addad(a, b) {
       L.clearChips(); await L.chips([['addad', CC.t('tk_addad')], [PAGE, CC.t('tk_apage')], [String(a), CC.t('tk_from')], [String(b), CC.t('tk_to')]], g, 0); if (!ok() || L.stopped) return false;
       L.follow();
@@ -5549,7 +5678,7 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
     }
 
     /* ---- barq: the referee's account stops at the hit (when the list has it); any other account runs the whole list and finds nothing ---- */
-    function bErr(m) { return m + '\n' + CC.t('b_parts') + '\n' + CC.t('b_form'); }
+    function bErr(m) { return m + '\n' + CC.t('b_form') + '\n\n' + CC.t('b_parts'); }
     async function barq(email, typed) {
       var words = String(fs.read(fileAt(typed)) || '').split('\n').filter(Boolean);
       var right = email === C.refEmail, hit = right ? words.indexOf(C.refPass) : -1;
@@ -5703,8 +5832,24 @@ window.CC.chessPhotos = {"chess":"data:image/jpeg;base64,/9j/4QA6RXhpZgAATU0AKgA
 })();
 
 </script>
+<script id="cc-vary">/* a new set of answers every time the lab opens: tools/vary.js, the lists are in the lab's vary.json */
+(function loader(G, id) {
+  var src = document.getElementById('cc-lab-src').textContent, key = 'cc-vary:' + id, last = [], now = [], map = {};
+  try { last = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
+  var fix = window.__ccVary;                                                /* tests only: the list number to use */
+  var R = G.map(function (g, i) {
+    var n = fix != null ? fix % g.sets.length : Math.floor(Math.random() * g.sets.length);
+    if (fix == null && n === last[i]) n = (n + 1 + Math.floor(Math.random() * (g.sets.length - 1))) % g.sets.length;
+    now.push(n); g.sets[0].forEach(function (a, k) { map[a] = g.sets[n][k]; });
+    return g.rx;
+  });
+  try { localStorage.setItem(key, JSON.stringify(now)); } catch (e) {}
+  src = src.replace(new RegExp(R.join('|'), 'g'), function (m) { return map.hasOwnProperty(m) ? map[m] : m; });
+  var s = document.createElement('script'); s.textContent = src; document.body.appendChild(s); s.parentNode.removeChild(s);
+})([{"rx":"mhamdan@chess\\.example|majed\\.alhamdan|Shaheen1989!|أكملت 35 سنة(?![\\u0621-\\u0652])|'control'|'hamdan'|Alshamal|\\/control|الحمدان(?![\\u0621-\\u0652])|(?<![A-Za-z0-9+])Shaheen(?![A-Za-z0-9+])|(?<![A-Za-z0-9+])shaheen(?![A-Za-z0-9+])|الشمال(?![\\u0621-\\u0652])|(?<![A-Za-z0-9+])majed(?![A-Za-z0-9+])|حمدان(?![\\u0621-\\u0652])|شاهين(?![\\u0621-\\u0652])|ماجد(?![\\u0621-\\u0652])|(?<![A-Za-z0-9+])1989(?![A-Za-z0-9+])|(?<![A-Za-z0-9+])3241(?![A-Za-z0-9+])","sets":[["Shaheen1989!","majed.alhamdan","mhamdan@chess.example","majed","'hamdan'","ماجد","الحمدان","حمدان","شاهين","Shaheen","shaheen","الشمال","Alshamal","1989","أكملت 35 سنة","3241","/control","'control'"],["Sakhr1987!","turki.aldosari","tdosari@chess.example","turki","'dosari'","تركي","الدوسري","دوسري","صخر","Sakhr","sakhr","دخان","Dukhan","1987","أكملت 37 سنة","3214","/manage","'manage'"],["Raad1991!","faisal.alnaimi","fnaimi@chess.example","faisal","'naimi'","فيصل","النعيمي","نعيمي","رعد","Raad","raad","الخور","Alkhor","1991","أكملت 33 سنة","3256","/panel","'panel'"],["Nimr1985!","nawaf.alsuwaidi","nsuwaidi@chess.example","nawaf","'suwaidi'","نواف","السويدي","سويدي","نمر","Nimr","nimr","لوسيل","Lusail","1985","أكملت 39 سنة","3283","/dashboard","'dashboard'"]]}], "challenge-final");
+</script>
 <script id="cc-addon">
-window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائي","keys":["t_goal","t_goal2"]}],"doneKey":"t_done","doneLabel":"أكملت جميع المهام","ordinals":[],"coach":[],"cmdTip":"اكتب الأمر هنا ليتم تنفيذه على الحاسوب","openBrowser":"افتح **المتصفح** [[web]] من شريط التطبيقات في أسفل شاشة الحاسوب.","openTerminal":"افتح **شاشة الأوامر** [[term]] من شريط التطبيقات في أسفل شاشة الحاسوب.","openBrowserTip":"افتح المتصفح لتصل إلى موقع البطولة"};
+window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائي","keys":["t_goal","t_goal2"]}],"doneKey":"t_done","doneLabel":"أكملت جميع المهام","ordinals":[],"coach":[],"cmdTip":"اكتب الأمر هنا لينفّذه الحاسوب","openBrowser":"افتح **المتصفح** [[web]] من شريط التطبيقات في أسفل شاشة الحاسوب.","openTerminal":"افتح **شاشة الأوامر** [[term]] من شريط التطبيقات في أسفل شاشة الحاسوب.","openBrowserTip":"افتح المتصفح لتصل إلى موقع البطولة"};
 /* CamelCode brand add-on (goes with engine/skin-brand.css; inserted by tools/skin.js).
    1. The lab title moves into the top bar, so the page fits a 16:9 window.
    2. Instructions get their own column («خطوات المهمة») on the reading-start side, away from the questions: every
@@ -5804,33 +5949,70 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
 
   /* the guided opening steps start with an ordinal word: «أولاً جرّب حظك: ...» (Moaz 2026-11-09). Not every step: only the steps the lab lists
      (lab-settings "mission.ordinals"), numbered in the order they appear; exploring, quiz and finish steps have none. */
-  /* Moaz 2026-12-08, every lab: bold only the real keywords, in a smart way. A label that ends with a colon keeps its bold and is not counted; a bold phrase of more than 3 words is a clause, not a keyword, so it is not bold; at most 2 keywords are bold in a sentence (the first two). Decided from the text alone and from its start, so typing letter by letter never changes an earlier word. */ function smartBold(text) { var n = 0, out = '', last = 0, re = /\*\*([^*]+)\*\*/g, m; while ((m = re.exec(text))) { var between = text.slice(last, m.index); out += between; if (/[.!\u061F?\n]/.test(between)) n = 0; last = re.lastIndex; var t = m[1].trim(); if (/[:：]$/.test(t)) out += m[0]; else if (t.split(/\s+/).length <= 3 && ++n <= 2) out += m[0]; else out += m[1]; } return out + text.slice(last); }
+  /* Moaz 2026-12-08, every lab: bold only the real keywords, in a smart way. A label that ends with a colon keeps its bold and is not counted; a bold phrase of more than 3 words is a clause, not a keyword, so it is not bold; at most 2 keywords are bold in a sentence (the first two). Decided from the text alone and from its start, so typing letter by letter never changes an earlier word. */ function smartBold(text) { var n = 0, out = '', last = 0, re = /\*\*([^*]+)\*\*/g, m; while ((m = re.exec(text))) { var between = text.slice(last, m.index); out += between; if (/[.!\u061F?\n]/.test(between)) n = 0; last = re.lastIndex; var t = m[1].trim(); if (/[:：]$/.test(t)) out += m[0]; else if (/^[\u2066-\u2069]*[A-Za-z0-9_.\/-]+[\u2066-\u2069]*$/.test(t)) out += m[0]; /* an English file or folder name is bold and not counted (Farhan 2026-12-12) */ else if (t.split(/\s+/).length <= 3 && ++n <= 2) out += m[0]; else out += m[1]; } return out + text.slice(last); }
   /* important keywords in an instruction are bold (Moaz 2026-11-09): write **word** in the lab text; CC.rich shows it as <strong class="cc-kw"> */
   if (CC.rich && !CC.rich.kw) {
     var rich0 = CC.rich;
     /* **word** = bold keyword; [[term]] = the terminal's dock icon, [[app_phone]] = the phone app with that label (Moaz 2026-11-09) */
     CC.rich = function (node, text) {
-      text = String(text);
+      text = String(text).replace(/\[\[[\u2066-\u2069]*(\w+)[\u2066-\u2069]*\]\]/g, '[[$1]]');   /* an icon mark that went through a lab's iso() still draws (2026-12-11) */
       text = smartBold(text); if (text.indexOf('**') === -1 && text.indexOf('[[') === -1) return rich0.call(this, node, text);
       node.innerHTML = '';
       text.split(/(\*\*[^*]+\*\*|\[\[\w+\]\])/).forEach(function (part) {
         if (!part) return;
         var m = /^\*\*([^*]+)\*\*$/.exec(part), k = /^\[\[\w+\]\]$/.test(part);
+        if (k && /^shot_/.test(part.slice(2, -2))) { var sh = (CC.shots || {})[part.slice(7, -2)], im = document.createElement('img'); im.className = 'cc-shot'; im.alt = ''; im.setAttribute('data-shot', part.slice(7, -2)); if (sh) im.src = sh; node.appendChild(im); return; }   /* drawn before the add-on loaded (a hint): filled in by shotFill */   /* [[shot_name]] = a picture from CC.shots (a lab add-on), e.g. the site's menu (Farhan 2026-12-12) */
         if (k) { var ic = iconFor(part.slice(2, -2)); if (ic) node.appendChild(ic); return; }
         var host = node;
         if (m) { host = document.createElement('strong'); host.className = 'cc-kw'; node.appendChild(host); part = m[1]; }
         var tmp = document.createElement('span'); rich0.call(CC, tmp, part);
         while (tmp.firstChild) host.appendChild(tmp.firstChild);
       });
+      keepIcons(node);
     };
     CC.rich.kw = true;
+  }
+  /* a step card's new line («أحسنت!\n…») gets a little space under it, so its two parts do not sit on top of each other (Farhan 2026-12-12) */
+  if (CC.rich && !CC.rich.pb) {
+    var rich1 = CC.rich;
+    CC.rich = function (node, text) {
+      var r = rich1.apply(this, arguments);
+      if (node && node.classList && node.classList.contains('cc-txt')) {
+        var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), list = [], t;
+        while ((t = w.nextNode())) if (t.nodeValue.indexOf('\n') !== -1 && !(t.parentNode.closest && t.parentNode.closest('code,button,pre'))) list.push(t);
+        list.forEach(function (t) { var bits = t.nodeValue.split('\n'), f = document.createDocumentFragment(); bits.forEach(function (s, i) { if (i) { var br = document.createElement('span'); br.className = 'cc-pb'; f.appendChild(br); } if (s) f.appendChild(document.createTextNode(s)); }); t.parentNode.replaceChild(f, t); });
+      }
+      return r;
+    };
+    CC.rich.kw = true; CC.rich.pb = true;
+  }
+  /* an app icon never drops alone to the next line: the last word before it, the icon and the punctuation after it stay together (2026-12-11) */
+  function keepIcons(root) {
+    /* a piece of text is a text node, or the plain <span> CC.rich puts around it */
+    function tx(n) { return !n ? null : n.nodeType === 3 ? n : n.tagName === 'SPAN' && !n.className && n.childNodes.length === 1 && n.firstChild.nodeType === 3 ? n.firstChild : null; }
+    [].forEach.call(root.querySelectorAll('.cc-ico'), function (ic) {
+      if (!ic.parentNode || (ic.parentNode.classList && ic.parentNode.classList.contains('cc-keep'))) return;
+      var box = document.createElement('span'), p = ic.previousSibling, pt = tx(p), q = null, nt = tx(ic.nextSibling), m; box.className = 'cc-keep';
+      ic.parentNode.insertBefore(box, ic); box.appendChild(ic);
+      if (pt) {
+        m = /\S*\s*$/.exec(pt.nodeValue)[0]; if (m === pt.nodeValue) q = p.previousSibling;
+        pt.nodeValue = pt.nodeValue.slice(0, pt.nodeValue.length - m.length); box.insertBefore(document.createTextNode(m), ic);
+      } else q = p;
+      if (q && q.nodeType === 1 && q.tagName === 'STRONG') {
+        m = /\S+$/.exec(q.textContent);
+        if (m && m[0] !== q.textContent) { var s = q.cloneNode(false); s.textContent = m[0]; q.textContent = q.textContent.slice(0, -m[0].length); box.insertBefore(s, box.firstChild); }
+        else box.insertBefore(q, box.firstChild);
+      }
+      if (nt && (m = /^[^\s\w\u0621-\u064A]+/.exec(nt.nodeValue))) { nt.nodeValue = nt.nodeValue.slice(m[0].length); box.appendChild(document.createTextNode(m[0])); }
+    });
   }
   /* an application icon inside a sentence: the dock icon (term, calc, notes, files, set) or the phone tile whose label is CC.t(key) */
   function iconFor(key) {
     var s = document.createElement('span'); s.className = 'cc-ico'; s.setAttribute('aria-hidden', 'true');
     if (typeof IC !== 'undefined' && IC[key]) { s.innerHTML = IC[key]; return s; }
-    var ph = PH[key.replace(/^app_/, '')];
+    var pk = key.replace(/^app_/, ''), ph = PH[pk], lk = (CC.appLook || {})[pk];
     if (!ph) return null;
+    if (lk) ph = [(lk.colors || ph)[0], (lk.colors || ph)[1], lk.icon || ph[2]];   /* a lab's own app («ألعابي»، «الخزنة») shows the same picture as on the phone (2026-12-11) */
     s.className = 'cc-ico cc-ico-phone'; s.style.background = 'linear-gradient(145deg,' + ph[0] + ',' + ph[1] + ')';
     s.innerHTML = '<svg viewBox="0 0 24 24">' + ph[2] + '</svg>'; return s;
   }
@@ -6001,11 +6183,15 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
   /* the new step types itself into the bubble (both modes, Moaz 2026-11-09): only the instruction text, never a command
      in the terminal. About 2.8 s for a long step (24 to 45 ms a letter, Moaz 2026-11-09); code chips pop in whole; a click on the bubble shows it all at once. */
   var typing = null;
+  /* STRICT, every lab (Farhan 2026-12-12): no animation in the browser or the terminal (guide ring and pointer, page-name and command hints, flashes,
+     «ابدأ هنا») until the step's instruction has finished typing. CC.stepTyping() says it is still typing; CC.whenTyped() waits for the end. */
+  CC.stepTyping = function () { return !!typing; };
+  CC.whenTyped = function () { return new Promise(function (res) { (function w() { if (!typing) res(); else setTimeout(w, 120); })(); }); };
   function finishTyping() {
     if (!typing) return;
     clearTimeout(typing.timer);
     typing.units.forEach(function (u) { if (u.node.nodeType === 3) u.node.textContent = u.full; else u.node.style.visibility = ''; });
-    typing = null; cur.classList.remove('typing'); cur.removeAttribute('aria-busy');
+    typing = null; cur.classList.remove('typing'); cur.removeAttribute('aria-busy'); document.body.classList.remove('cc-steptyping');
   }
   function popupOpen() { return !!document.querySelector('.overlay, .wk-bub, .wk-spot'); }   /* lesson popups, congratulations card, walkthrough */
   function typeIn() {
@@ -6015,14 +6201,14 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
     (function walk(n) {
       n.childNodes.forEach(function (c) {
         if (c.nodeType === 3) { if (c.textContent) { units.push({ node: c, full: c.textContent }); chars += c.textContent.length; c.textContent = ''; } }
-        else if (c.nodeType === 1 && (c.tagName === 'CODE' || c.classList.contains('tok') || c.classList.contains('cc-ico'))) { units.push({ node: c }); chars += 3; c.style.visibility = 'hidden'; }
+        else if (c.nodeType === 1 && (c.tagName === 'CODE' || c.classList.contains('tok') || c.classList.contains('cc-ico') || c.classList.contains('cc-shot'))) { units.push({ node: c }); chars += 3; c.style.visibility = 'hidden'; }
         else if (c.nodeType === 1) walk(c);
       });
     })(curTxt);
     if (!units.length) return;
     var per = Math.max(38, Math.min(60, 4500 / Math.max(1, chars))), ui = 0, ci = 0;   /* slower (Moaz 2026-11-12): 38 to 60 ms a letter, was 24 to 45 */
     typing = { units: units, timer: null };
-    cur.classList.add('typing'); cur.setAttribute('aria-busy', 'true');
+    cur.classList.add('typing'); cur.setAttribute('aria-busy', 'true'); document.body.classList.add('cc-steptyping');
     /* while a popup or the walkthrough is open the step stays empty; if one opens part-way, the typing starts again from the
        beginning once the student is back on the screen (Moaz 2026-11-11, extends Farhan's 2026-11-10 wait) */
     function blank() { units.forEach(function (u) { if (u.node.nodeType === 3) u.node.textContent = ''; else u.node.style.visibility = 'hidden'; }); ui = 0; ci = 0; }
@@ -6053,7 +6239,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
      base pose: hello on the first step, point for a new step, type while a command runs, win at the end;
      reactions (yes, oops, think, shield) show for a few seconds, then he goes back to the base pose. */
   var bot = $('.cc-feed-bot', feed), say = $('.cc-say', feed);
-  var SAY = { yes: 'رائع! أحسنت', oops: 'اقتربت! جرّب مرة أخرى', think: 'فكّر معي...', type: 'الحاسوب يعمل الآن...', win: '',   /* no caption at the end: the last step and the assistant only (Moaz 2026-11-12) */ shield: 'تذكّر: نختبر فقط ما نملك إذناً به' };
+  var SAY = { yes: 'رائع! أحسنت', oops: 'اقرأ الرسالة وجرّب مرة أخرى', think: 'فكّر معي...', type: 'الحاسوب يعمل الآن...', win: '',   /* no caption at the end: the last step and the assistant only (Moaz 2026-11-12) */ shield: 'تذكّر: نختبر فقط ما نملك إذناً به' };
   var base = 'hello', shown = '', back = null;
   function show(p, line) {
     if (p !== shown) {
@@ -6224,6 +6410,10 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
       (function follow() {
         if (!sg.isConnected) return;
         var r = null; try { r = opts.at(); } catch (e) { r = null; }
+        try {   /* the browser is minimised, or another window covers the spot: no sign pointing at nothing (Farhan 2026-12-12) */
+          var lw0 = $('#laptop'); if (lw0 && lw0.classList.contains('cc-web-shut')) r = null;
+          if (r && r.width) { var hit = document.elementFromPoint(r.left + r.width / 2, r.top + (r.height || 0) / 2); if (!hit || !(hit.tagName === 'IFRAME' || hit.closest('.br-f, .cc-web, .cc-win-web'))) r = null; }
+        } catch (e) { }
         var s0 = st.getBoundingClientRect(), kk = st.clientWidth / Math.max(1, s0.width);
         var fr1 = $('.br-f'); if (r && r.width && fr1) { var fb1 = fr1.getBoundingClientRect(), cy1 = r.top + (r.height || 0) / 2; if (cy1 < fb1.top + 2 || cy1 > fb1.bottom - 2) r = null; }   /* the sign's target scrolled out of the site's window: the sign hides too (Moaz 2026-12-08, every lab) */
         if (r && r.width) {
@@ -6460,11 +6650,11 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
   var OS = { pending: null, guide: null, peek: false, cmdTip: false };
   /* the comment on the command box (Moaz 2026-11-09): it comes with the guide ring and pointer, in the same orange as the spotlight on the
      terminal icon, and goes as soon as the student starts typing (or closes the terminal; it comes back when he opens it again) */
-  var CMD_TIP = (M && M.cmdTip) || 'اكتب الأمر هنا ليتم تنفيذه على الحاسوب';
+  var CMD_TIP = (M && M.cmdTip) || 'اكتب الأمر هنا لينفّذه الحاسوب';
   function hideCmdTip(keep) { var t = $('.cc-cmdtip'); if (t) t.remove(); if (!keep) OS.cmdTip = false; }
   function showCmdTip(wrapEl) {
     if (PLAIN) return;
-    var inp = wrapEl && $('input', wrapEl);
+    var inp = wrapEl && $('#cmd', wrapEl);
     if (!inp) return;
     hideCmdTip(true); OS.cmdTip = true;
     setTimeout(function () {                                  /* after the window has finished opening, so the position is measured at full size */
@@ -6475,6 +6665,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
       var t = document.createElement('div'); t.className = 'cc-cmdtip'; t.setAttribute('role', 'note'); t.textContent = CMD_TIP;
       t.style.top = Math.round((ir.bottom - cr.top) * k + 12) + 'px'; t.style.left = Math.round((ir.left - cr.left) * k + 20) + 'px';
       cs.appendChild(t);
+      var ov = t.offsetLeft + t.offsetWidth - cs.clientWidth + 12; if (ov > 0) t.style.left = Math.max(12, t.offsetLeft - ov) + 'px';   /* one line now: keep it inside the window (Farhan 2026-12-12) */
       var gone = function () { hideCmdTip(); inp.removeEventListener('input', gone); inp.removeEventListener('keydown', gone); };
       inp.addEventListener('input', gone); inp.addEventListener('keydown', gone);
     }, 420);
@@ -6483,6 +6674,9 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
   var OPEN_TXT = (M && M.openTerminal) || 'افتح **تطبيق شاشة الأوامر** عن طريق الضغط على [[term]] في أسفل شاشة الحاسوب.';
   var SPOT_T = 'ابدأ هنا', SPOT_B = 'افتح ' + TERM + ' للتحكم بالحاسوب';      /* the label beside the glowing dock icon */
   var IC = {
+    /* a folder and a file, drawn like the desktop's (Farhan 2026-12-12) */
+    folder: '<svg viewBox="0 0 48 48"><path d="M5 13a4 4 0 014-4h10l4 5h16a4 4 0 014 4v18a4 4 0 01-4 4H9a4 4 0 01-4-4z" fill="#E9A21B"/><path d="M5 19a3 3 0 013-3h32a3 3 0 013 3v17a4 4 0 01-4 4H9a4 4 0 01-4-4z" fill="#FCC040"/></svg>',
+    file: '<svg viewBox="0 0 48 48"><path d="M12 4h17l10 10v28a3 3 0 01-3 3H12a3 3 0 01-3-3V7a3 3 0 013-3z" fill="#F2F5FA" stroke="#8796AD" stroke-width="2"/><path d="M29 4v10h10" fill="#C9D3E2" stroke="#8796AD" stroke-width="2" stroke-linejoin="round"/><path d="M15 23h18M15 29h18M15 35h12" stroke="#8796AD" stroke-width="2.4" stroke-linecap="round"/></svg>',
     term: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#0E1F39"/><rect x="1" y="1" width="46" height="46" rx="10" fill="none" stroke="#2C4670" stroke-width="2"/><path d="M12 17l8 7-8 7" fill="none" stroke="#FCAD0F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 32h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
     calc: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#F39B22"/><rect x="10" y="9" width="28" height="9" rx="3" fill="#fff" opacity=".9"/><g fill="#0E1F39"><rect x="10" y="22" width="7" height="6" rx="2"/><rect x="20.5" y="22" width="7" height="6" rx="2"/><rect x="31" y="22" width="7" height="6" rx="2"/><rect x="10" y="31" width="7" height="6" rx="2"/><rect x="20.5" y="31" width="7" height="6" rx="2"/></g><rect x="31" y="31" width="7" height="6" rx="2" fill="#fff"/></svg>',
     notes: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#FCF5F0"/><rect width="48" height="13" rx="11" fill="#FCAD0F"/><rect y="7" width="48" height="6" fill="#FCAD0F"/><g stroke="#9AA6B8" stroke-width="2.6" stroke-linecap="round"><path d="M11 22h26M11 29h26M11 36h16"/></g></svg>',
@@ -6803,6 +6997,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
     function paint(h) {
       var t = h.textContent;
       if (busy || (t.indexOf('[[') === -1 && t.indexOf('**') === -1 && t.indexOf('`') === -1)) return;
+      if (h.querySelector('button')) { var k = h.cloneNode(true); k.querySelectorAll('button').forEach(function (n) { n.remove(); }); k.querySelectorAll('code').forEach(function (n) { n.textContent = '`' + n.textContent + '`'; }); t = k.textContent; }   /* a copy button's words are not part of the hint (2026-12-11) */
       busy = true; try { CC.rich(h, t); } finally { busy = false; }
     }
     new MutationObserver(function (ms) { ms.forEach(function (m) { var h = m.target.nodeType === 3 ? m.target.parentNode : m.target; if (h && h.classList && h.classList.contains('qhint')) paint(h); }); })
@@ -6849,18 +7044,226 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
     var list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
     while ((n = w.nextNode())) if (n.nodeValue.indexOf('**') !== -1 || n.nodeValue.indexOf('[[') !== -1) list.push(n);
     list.forEach(function (t) {
-      var par = t.parentNode; if (!par || par.tagName === 'CODE' || par.tagName === 'SCRIPT' || par.tagName === 'STYLE') return;
+      var par = t.parentNode; if (par && par.closest && par.closest('.qhint')) return;   /* a hint is painted whole by paint(): marks done here made the second painting lose its icons (2026-12-11) */
+      if (!par || par.tagName === 'CODE' || par.tagName === 'SCRIPT' || par.tagName === 'STYLE') return;
       var frag = document.createDocumentFragment();
-      smartBold(t.nodeValue).split(re).forEach(function (part) {
+      smartBold(t.nodeValue.replace(/\[\[[\u2066-\u2069]*(\w+)[\u2066-\u2069]*\]\]/g, '[[$1]]')).split(re).forEach(function (part) {
         if (!part) return;
         var m = /^\*\*([^*]+)\*\*$/.exec(part);
         if (m) { var b = document.createElement('strong'); b.className = 'cc-kw'; b.textContent = m[1]; frag.appendChild(b); }
         else if (/^\[\[\w+\]\]$/.test(part)) { var ic = iconFor(part.slice(2, -2)); if (ic) frag.appendChild(ic); }
         else frag.appendChild(document.createTextNode(part));
       });
-      par.replaceChild(frag, t);
+      keepIcons(frag); par.replaceChild(frag, t);
     });
   }
+  /* a password given as an example, alone in its paragraph, is big and centred (Farhan 2026-12-11) */
+  function bigPw(root) { [].forEach.call((root || document).querySelectorAll('.dr-b p, .pc-body p'), function (p) { if (p.children.length === 1 && p.firstElementChild.tagName === 'CODE' && /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s])\S+$/.test(p.textContent.trim())) p.classList.add('cc-pwex'); }); }
+  /* Farhan 2026-12-11, every lab: a command that stands alone on its line is at the LEFT side of its box (it is English), its copy button right beside it.
+     A paragraph with a long chip in the middle of its words is not stretched to both edges (it would leave wide gaps). */
+  /* would a line be stretched? the lines are measured unjustified: every line but the last must fill at least 84% of the width */
+  function wideGap(box) {
+    var w = box.clientWidth, key = w + '|' + box.textContent.length + '|' + box.offsetHeight + '|' + box.getElementsByTagName('*').length + '|' + (document.fonts ? document.fonts.status : '');   /* height and elements too: a chip kept with its full stop moves the lines without changing the text (Farhan 2026-12-12) */ if (!w) return true;
+    if (box._ccw === key) return box._ccg;
+    var had = box.classList.contains('cc-gap'); if (!had) box.classList.add('cc-gap');
+    var r = document.createRange(), L = [], B = box.getBoundingClientRect(), k = B.width / box.offsetWidth || 1, cs = getComputedStyle(box), full = B.width - (parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) * k; r.selectNodeContents(box);
+    /* the lines of each paragraph: a step card's paragraphs are split by .cc-pb (and a command on its own line); only the text and the chips are measured,
+       never those full-width breaks, and the last line of each paragraph may be short (Farhan 2026-12-12: the .cc-pb breaks hid the wide gaps) */
+    var segs = [[]], add = function (rs, nc) { var S = segs[segs.length - 1]; [].forEach.call(rs, function (q) { if (q.width < 1 || q.height < 4) return; var m = q.top + q.height / 2, l = S.filter(function (o) { return Math.abs(o.m - m) < 12; })[0]; if (l) { l.a = Math.min(l.a, q.left); l.b = Math.max(l.b, q.right); if (!nc) l.n++; } else S.push({ m: m, a: q.left, b: q.right, n: nc ? 0 : 1 }); }); };
+    (function walk(n) { [].forEach.call(n.childNodes, function (c) {
+      if (c.nodeType === 3) { var re = /\S+|\n/g, mm; while ((mm = re.exec(c.nodeValue))) { if (mm[0] === '\n') { segs.push([]); continue; } r.setStart(c, mm.index); r.setEnd(c, mm.index + mm[0].length); add(r.getClientRects(), /^[.،:؛!?()«»\-]+$/.test(mm[0]) || (mm.index === 0 && c.previousSibling && !/\s$/.test(c.previousSibling.textContent || ''))); } }   /* a full stop or colon, or a piece glued to the chip before it, is no new word */   /* word by word; a line break ends a paragraph (a hint's points) */
+      else if (c.nodeType === 1) { if (c.classList.contains('cc-pb') || c.classList.contains('cc-cmdl') || c.classList.contains('cc-cmdw') || c.classList.contains('cc-shot') || c.tagName === 'BR') { segs.push([]); return; }
+        if (c.tagName === 'CODE' || c.classList.contains('tok') || c.classList.contains('cc-ico')) add(c.getClientRects()); else walk(c); }
+    }); })(box);
+    var bad = segs.some(function (S) { S.sort(function (x, y) { return x.m - y.m; }); return S.slice(0, -1).some(function (l) { return l.n > 1 && (full - (l.b - l.a)) / (l.n - 1) > 7; }); });   /* bad when justify would add more than 7px to each space of a line (Farhan 2026-12-12: a line with a long chip and few words passed the old «84% full» check) */
+    if (!had) box.classList.remove('cc-gap'); box._ccw = key; box._ccg = bad; return bad;
+  }
+  /* a step card's new line is drawn as .cc-pb (a small gap), not as «\n»: is there one right before (or after) this node, with only spaces between? */
+  function pbNext(box, n, before) {
+    var pbs = [].filter.call(box.querySelectorAll('.cc-pb'), function (x) { return !!(before ? x.compareDocumentPosition(n) & 4 : n.compareDocumentPosition(x) & 4); });
+    if (!pbs.length) return false; var x = before ? pbs[pbs.length - 1] : pbs[0], r = document.createRange();
+    if (before) { r.setStartAfter(x); r.setEndBefore(n); } else { r.setStartAfter(n); r.setEndBefore(x); }
+    return !/[^\s.،]/.test(r.toString());
+  }
+  var CL = '.cc-txt,.qhint,.cc-expl,.pc-body p,.dr-b p,.dr-b li,.pc-body li,.cele .outs .t';
+  function cmdLeft() {
+    [].forEach.call(document.querySelectorAll(CL), function (box) {
+      var mid = false, seen = [];
+      [].forEach.call(box.querySelectorAll('code,.tok'), function (c) {
+        var n = c, t, a, z, r = document.createRange();
+        if (c.closest(CL) !== box) return;
+        while (n.parentNode !== box && /^(fx-cmd|fx-tcmd|tokrun|cc-cmdl)/.test(n.parentNode.className || '')) n = n.parentNode;
+        if (seen.indexOf(n) > -1) return; seen.push(n);
+        if (c.closest('.cc-pwex')) return;
+        r.setStart(box, 0); r.setEndBefore(n); a = r.toString(); r.setStartAfter(n); r.setEnd(box, box.childNodes.length); z = r.toString();
+        var alone = (!/\S/.test(a) || /\n[^\S\n]*$/.test(a) || pbNext(box, n, true)) && (!/\S/.test(z) || /^[^\S\n]*[.،]?[^\S\n]*\n/.test(z) || pbNext(box, n, false)) && /[a-z]/i.test(c.textContent);
+        if (alone && !n.classList.contains('cc-cmdl')) {
+          if (n.tagName === 'CODE' || n.classList.contains('tok') || n.classList.contains('tokrun')) { t = document.createElement('span'); t.className = 'cc-cmdl'; n.parentNode.insertBefore(t, n); t.appendChild(n); }
+          else n.classList.add('cc-cmdl');
+        } else if (!alone) { if (n.classList.contains('cc-cmdl')) n.classList.remove('cc-cmdl'); if (c.textContent.length > 12) mid = true; }
+      });
+      mid = box.textContent.length > 25 ? wideGap(box) : false;   /* any paragraph (Farhan 2026-12-12): justified only when no line would be stretched wide */    /* a long paragraph with an address in it is justified only when no line would be stretched wide */ if (box.classList.contains('cc-gap') !== mid) box.classList.toggle('cc-gap', mid);
+    });
+  }
+  /* an English chip at the END of a paragraph that wraps to a line of its own goes to the LEFT side, like a command alone on its line (Farhan 2026-12-12, every lab) */
+  function cmdWrap() {
+    [].forEach.call(document.querySelectorAll(CL), function (box) {
+      if (!box.getClientRects().length) return;
+      var key = box.clientWidth + '|' + box.textContent.length; if (box._ccwk === key && box._ccwn > 4) return; box._ccwn = box._ccwk === key ? (box._ccwn || 0) + 1 : 0;   /* checked a few times: fonts and slide-ins change the lines just after it appears */
+      [].forEach.call(box.querySelectorAll('.cc-cmdw'), function (w) { while (w.firstChild) w.parentNode.insertBefore(w.firstChild, w); w.parentNode.removeChild(w); });
+      box._ccwk = box.clientWidth + '|' + box.textContent.length;
+      [].forEach.call(box.querySelectorAll('code,.tok'), function (c) {
+        if (c.closest(CL) !== box || c.closest('.cc-cmdl,.cc-pwex,.cc-cmdw') || !/[a-z]/i.test(c.textContent) || c.style.visibility === 'hidden') return;
+        var n = c; while (n.parentNode && n.parentNode !== box && !/^(P|LI|DIV)$/.test(n.parentNode.tagName)) n = n.parentNode;
+        var r = document.createRange(); r.setStartAfter(n); r.setEnd(box, box.childNodes.length); var za = r.toString(), mid = !/^[\s.،:؛]*$/.test(za); if (mid && !/^[^\S\n]*[.،:؛]?[^\S\n]*\n/.test(za) && !pbNext(box, n, false)) return;   /* the end of the box, or the end of one point of a hint (the points are split by line breaks) */
+        var cr = n.getClientRects(); if (cr.length !== 1) return;
+        r.setStart(box, 0); r.setEndBefore(n); if (!/\S/.test(r.toString())) return;
+        var pr = [].filter.call(r.getClientRects(), function (q) { return q.width > 1; }); if (!pr.length) return;
+        if (cr[0].top < pr[pr.length - 1].bottom - 4) return;   /* still on the line of the words before it */
+        var w = document.createElement('span'), s = n; w.className = mid ? 'cc-cmdw cc-cmdi' : 'cc-cmdw'; n.parentNode.insertBefore(w, n);
+        if (mid) w.appendChild(n); else while (s) { var nx = s.nextSibling; w.appendChild(s); s = nx; }
+      });
+    });
+  }
+  /* a question drawn again (self mode, restart) keeps its icons and bold words: they used to stay as raw [[marks]] (2026-12-11) */
+  function qMarks() { [].forEach.call(document.querySelectorAll('#qpanel .qtxt'), function (q) { if (/\[\[|\*\*/.test(q.textContent)) fixMarks(q); }); }
+  /* words that look the same as on the screen they name: the green line the terminal prints («وجدتها! كلمة السر هي»), and «كلمة السر غير صحيحة!» in red on the phone's sign (Farhan 2026-12-12) */
+  function tint() {
+    var GP = 'وجدتها! كلمة السر هي', gw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), gn, gl = [];   /* the phrase has 4 words, so the bold rule leaves it plain: it is colored by itself */
+    while ((gn = gw.nextNode())) if (gn.nodeValue.indexOf(GP) !== -1) gl.push(gn);
+    gl.forEach(function (t) {
+      var p = t.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName) || p.classList.contains('cc-grn') || p.closest('#laptop,input')) return;
+      var i = t.nodeValue.indexOf(GP), P2 = t.nodeValue.charAt(i + GP.length) === ':' ? GP + ':' : GP, s = document.createElement('span'); s.className = 'cc-grn'; s.textContent = P2;   /* the colon too, as the terminal prints it */
+      var rest = t.splitText(i); rest.nodeValue = rest.nodeValue.slice(P2.length); p.insertBefore(s, rest);
+    });
+    [].forEach.call(document.querySelectorAll('.cc-bubble'), function (e) {
+      var t = e.firstChild; if (!t || t.nodeType !== 3) return; var m = /^(كلمة السر غير صحيحة!)/.exec(t.nodeValue); if (!m) return;
+      var s = document.createElement('span'); s.className = 'cc-redw'; s.textContent = m[1]; t.nodeValue = t.nodeValue.slice(m[1].length); e.insertBefore(s, t);
+    });
+  }
+  /* the dock's moving pointer: its tip lands on the middle of the app's icon, worked out from the icon itself (the names got bigger, so a fixed place had it beside the icon) (Farhan 2026-12-12, every lab) */
+  function ptrMid() {
+    [].forEach.call(document.querySelectorAll('.cc-app.cue'), function (a) {
+      var ic = a.querySelector('svg,img'); if (!ic) return;
+      var A = a.getBoundingClientRect(), I = ic.getBoundingClientRect(); if (!A.width || !A.height) return;   /* in % of the app: right at any zoom or scale */
+      a.style.setProperty('--ptx', ((I.left + I.width / 2 - A.left) / A.width * 100) + '%');
+      a.style.setProperty('--pty', ((I.top + I.height / 2 - A.top) / A.height * 100) + '%');
+    });
+  }
+  /* Moaz's labs too (Farhan 2026-12-12): one question at a time, the same code as the simplified labs' fxui.js (the window.__fx1x1 flag keeps it to one copy) */
+/* Farhan 2026-12-04 (every lab): the challenge questions appear ONE BY ONE — the next question shows only after the
+   current one is answered (Abdullah). It only HIDES upcoming questions; it never forces a question the lab has
+   intentionally hidden or locked (so the challenges' gated questions keep their own flow). */
+(function () {
+  'use strict';
+  if (window.__fx1x1) return; window.__fx1x1 = 1;
+  /* Farhan 2026-12-04 fix: a .qrow is hidden/shown with the «qhidden» CLASS, not the HTML «hidden» attribute or an inline
+     display. fxui.css forces «.qrow:not(.qhidden){display:grid!important}», so setting r.hidden or r.style.display='none'
+     was overridden and the upcoming questions still showed. We also tell OUR hidden rows from the lab's own hidden rows by
+     our «data-1x1» marker (a lab-hidden row has «qhidden» but no marker), so we never reveal a question the lab is keeping
+     hidden for its own flow, and we only ever hide a question that is currently visible. */
+  setInterval(function () {
+    var rows = [].slice.call(document.querySelectorAll('.qrow[data-id]'));
+    var activePassed = false;
+    rows.forEach(function (r) {
+      if (r.classList.contains('locked')) return;                              /* a gated/locked row: leave it to the lab */
+      var done = r.classList.contains('done');
+      var mine = r.getAttribute('data-1x1') === '1';                           /* a row WE hid for the one-by-one flow */
+      var hiddenNow = r.hidden || r.classList.contains('qhidden');
+      if (hiddenNow && !mine) return;                                          /* the lab hid it (no marker): leave it to the lab */
+      if (!activePassed) {
+        if (mine) { r.removeAttribute('data-1x1'); r.classList.remove('qhidden'); r.hidden = false; r.style.display = ''; }   /* our turn has come: reveal it */
+        if (!done) activePassed = true;                                        /* this is the current question; everything after it waits */
+      } else if (!done && !hiddenNow) {
+        r.setAttribute('data-1x1', '1'); r.classList.add('qhidden'); r.hidden = true;   /* a visible later question: hide it until its turn */
+      }
+    });
+  }, 300);
+})();
+  /* a step that says «الزر الأيمن» shows every way to do it: the mouse's right button, two fingers on a touchpad, a long press on an iPad (Farhan 2026-12-12) */
+  var RC = [
+    ['اضغط على الزاوية اليمنى السفلى من لوحة اللمس، كما هو موضح في الصورة', '<svg viewBox="0 0 52 40"><rect x="2" y="4" width="48" height="34" rx="6" fill="#E8ECF2" stroke="#0E1F39" stroke-width="2.2"/><path d="M26 26H49V32A5 5 0 0 1 44 37H26z" fill="#FCAD0F" opacity=".9"/><path d="M26 26H50M26 26V38" stroke="#0E1F39" stroke-width="1.6"/><circle cx="38" cy="31.5" r="4" fill="#fff" stroke="#0E1F39" stroke-width="1.6"/></svg>'],
+    ['اضغط بإصبعين في الوقت نفسه على لوحة اللمس', '<svg viewBox="0 0 52 40"><rect x="2" y="4" width="48" height="34" rx="6" fill="#E8ECF2" stroke="#0E1F39" stroke-width="2.2"/><circle cx="19" cy="20" r="5.5" fill="#FCAD0F" stroke="#0E1F39" stroke-width="1.8"/><circle cx="33" cy="20" r="5.5" fill="#FCAD0F" stroke="#0E1F39" stroke-width="1.8"/><circle cx="19" cy="20" r="9" fill="none" stroke="#FCAD0F" stroke-width="1.6" opacity=".7"/><circle cx="33" cy="20" r="9" fill="none" stroke="#FCAD0F" stroke-width="1.6" opacity=".7"/></svg>'],
+    ['اضغط ضغطة مطوّلة على مكان فارغ في حاسوب الهاكر', '<svg viewBox="0 0 40 46"><rect x="3" y="2" width="34" height="42" rx="5" fill="#fff" stroke="#0E1F39" stroke-width="2.2"/><circle cx="20" cy="22" r="6" fill="#FCAD0F" stroke="#0E1F39" stroke-width="1.8"/><path d="M20 10.5A11.5 11.5 0 1 1 8.5 22" fill="none" stroke="#FCAD0F" stroke-width="2.4" stroke-linecap="round"/></svg>']];
+  function touchLine() {
+    [].forEach.call(document.querySelectorAll('.cc-cur .cc-txt'), function (e) {
+      if (e.textContent.indexOf('الزر الأيمن') === -1 || e.querySelector('.cc-rc')) return;
+      if (e.__rcT !== e.textContent) { e.__rcT = e.textContent; return; }   /* still being typed: wait until the text stays the same for one tick */
+      var f = document.createElement('span'); f.className = 'cc-rc';
+      var h = document.createElement('span'); h.className = 'cc-rc-h'; h.textContent = 'إذا لم يكن لديك فأرة، فاتبع إحدى الطرق التالية:'; f.appendChild(h);
+      var g = document.createElement('span'); g.className = 'cc-rc-g'; f.appendChild(g);
+      RC.forEach(function (r) { var i = document.createElement('span'); i.className = 'cc-rc-i'; i.innerHTML = r[1] + '<b>' + r[0] + '</b>'; g.appendChild(i); });
+      /* right after «في مكان فارغ في سطح المكتب،»; the rest of the sentence continues under the options */
+      var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, null), n, seen = false, at = null, off = 0;
+      while ((n = w.nextNode())) {
+        var v = n.nodeValue, k = v.indexOf('الزر الأيمن'), s0 = 0;
+        if (k !== -1) { seen = true; s0 = k + 11; }
+        if (!seen) continue;
+        var m = v.indexOf('سطح المكتب', s0);
+        if (m !== -1) { off = m + 10; if (v.charAt(off) === '،' || v.charAt(off) === ',') off++; at = n; break; }
+        at = n; off = v.length;
+      }
+      if (!at) { e.appendChild(f); return; }
+      var rg = document.createRange(); rg.setStart(at, off); rg.setEnd(e, e.childNodes.length);
+      var rest = rg.extractContents(); e.appendChild(f); e.appendChild(rest);
+    });
+  }
+  /* «كما هو موضح في الصورة التالية:» after the colours of display: a drawing of the terminal, folders blue and files white (Farhan 2026-12-12) */
+  function lsPic() {
+    [].forEach.call(document.querySelectorAll('.cc-cur .cc-txt, .dr-b li, .dr-b p'), function (e) {
+      var t = e.textContent; if (t.indexOf('المجلدات باللون') === -1 || t.indexOf('الصورة التالية:') === -1 || e.querySelector('.cc-lspic')) return;
+      if (e.__lpT !== t) { e.__lpT = t; return; }   /* wait until the card stops typing */
+      var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, null), n, at = null, off = 0;
+      while ((n = w.nextNode())) { var k = n.nodeValue.indexOf('الصورة التالية:'); if (k !== -1) { at = n; off = k + 15; break; } }
+      if (!at) return;
+      var f = document.createElement('span'); f.className = 'cc-lspic'; f.setAttribute('dir', 'ltr');
+      f.innerHTML = '<span class="cc-lp-c"><i>Desktop:</i> display</span><span class="cc-lp-r"><b>Documents</b><b>Music</b><u>notes.txt</u><u>todo.txt</u></span>';
+      var rg = document.createRange(); rg.setStart(at, off); rg.setEnd(e, e.childNodes.length);
+      var rest = rg.extractContents(), r0 = document.createTreeWalker(rest, NodeFilter.SHOW_TEXT, null).nextNode(); if (r0 && r0.nodeValue.charAt(0) === '\n') r0.nodeValue = r0.nodeValue.slice(1);   /* the drawing is its own line */
+      e.appendChild(f); e.appendChild(rest);
+    });
+  }
+  /* hints only: a bigger bullet dot at the start of hint lines, like Word's (Farhan 2026-12-12) */
+  function hintDots() {
+    var L = [];
+    [].forEach.call(document.querySelectorAll('.qhint'), function (H) { var w = document.createTreeWalker(H, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.nodeValue.indexOf('\u2022') !== -1 && !n.parentNode.closest('.cc-dot') ? 1 : 2; } }), n; while ((n = w.nextNode())) L.push(n); });
+    /* an inline chip keeps the «.» or «،» after it on its own line */
+    [].forEach.call(document.querySelectorAll('.qhint code'), function (c) { var nx = c.nextSibling, pv = c.previousSibling; if (nx && nx.nodeType === 1 && nx.firstChild && nx.firstChild.nodeType === 3) nx = nx.firstChild; if (!nx || nx.nodeType !== 3 || !/^[.،]/.test(nx.nodeValue) || c.closest('.cc-nw,.cc-nb') || (pv && /[:\n]\s*$/.test(pv.textContent))) return; var w = document.createElement('span'); w.className = 'cc-nw'; c.parentNode.insertBefore(w, c); w.appendChild(c); w.appendChild(document.createTextNode(nx.nodeValue.charAt(0))); nx.nodeValue = nx.nodeValue.slice(1); });
+    L.forEach(function (n) {
+      var parts = n.nodeValue.split('\u2022'), f = document.createDocumentFragment();
+      parts.forEach(function (s, i) { if (i) { var d = document.createElement('span'); d.className = 'cc-dot'; d.textContent = '\u2022'; f.appendChild(d); } if (s) f.appendChild(document.createTextNode(s)); });
+      n.parentNode.replaceChild(f, n);
+    });
+  }
+  /* a chip and the punctuation right after it («مثل `123456`.») stay on one line: the full stop never drops alone to the next line (Farhan 2026-12-12, every lab) */
+  /* the justify check again on the timer: lines move after the first pass (a chip kept with its full stop, a panel shown later), and a stale «justify» stretched the gaps (Farhan 2026-12-12) */
+  function gapPass() { [].forEach.call(document.querySelectorAll(CL), function (box) { if (!box.getClientRects().length) return; var mid = box.textContent.length > 25 ? wideGap(box) : false; if (box.classList.contains('cc-gap') !== mid) box.classList.toggle('cc-gap', mid); }); }
+  /* a hint that uses the folders (enter, read, display) while the student is inside another folder: a first point tells them to go back to the top folder with `back`, as many times as needed (Farhan 2026-12-12, every lab) */
+  function backPoint() {
+    var F = CC.fsLive; if (!F) return; var top = F.home.split('/').filter(Boolean).length, cur = F.cwd.split('/').filter(Boolean), dep = cur.length - top;
+    [].forEach.call(document.querySelectorAll('.qhint'), function (h) {
+      var old = h.querySelector('.cc-backpt'), key = dep > 0 ? F.cwd : '';
+      if ((old ? old.getAttribute('data-k') : '') === key) return;
+      if (old) old.parentNode.removeChild(old); if (!key) return;
+      var tx = h.textContent.replace(/[\u2066-\u2069]/g, ''); if (!/\b(enter|read|display)\b/.test(tx) || /\bback\b/.test(tx)) return;   /* a hint that already says `back` keeps its own point */
+      var times = dep === 1 ? 'مرة واحدة' : dep === 2 ? 'مرتين' : dep + ' مرات', s = document.createElement('span'); s.className = 'cc-backpt'; s.setAttribute('data-k', key);
+      CC.rich(s, '• أنت الآن داخل المجلد `' + cur[cur.length - 1] + '`. ارجع إلى سطح المكتب بكتابة الأمر `back` ' + times + '، حتى يصبح أول السطر `' + (CC.fsRootName || 'Desktop') + ':` فقط.\n');
+      var at = null; if (/^\s*•\s*افتح/.test(tx)) { var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), t; while ((t = w.nextNode())) { var i = t.nodeValue.indexOf('\n'); if (i > -1) { var rest = t.splitText(i + 1); at = rest; break; } } }   /* after «افتح شاشة الأوامر …» */
+      if (at) at.parentNode.insertBefore(s, at); else h.insertBefore(s, h.firstChild);
+    });
+  }
+  function shotFill() { [].forEach.call(document.querySelectorAll('img.cc-shot[data-shot]:not([src])'), function (im) { var sh = (CC.shots || {})[im.getAttribute('data-shot')]; if (sh) im.src = sh; }); }
+  function chipPunct() {
+    [].forEach.call(document.querySelectorAll('.dr-b code, .cc-txt code, .qhint code, .pc-body code, .cc-expl code'), function (c) {
+      if (c.closest('.cc-nb,.cc-nw') || (CC.stepTyping && CC.stepTyping() && c.closest('.cc-cur'))) return;
+      if (c.closest('.cc-cmdl')) return;   /* a command alone on its line keeps its own layout */
+      var n = c; while (!n.nextSibling && n.parentNode && n.parentNode.tagName === 'SPAN' && n.parentNode.childNodes.length === 1 && !n.parentNode.className) n = n.parentNode;   /* an empty wrapper left by an old mark */
+      var nx = n.nextSibling; if (nx && nx.nodeType === 1 && nx.tagName === 'SPAN' && !nx.className && nx.firstChild && nx.firstChild.nodeType === 3) nx = nx.firstChild;   /* a step card puts the words after the chip in a span */
+      if (!nx || nx.nodeType !== 3) return; var m = /^[.\u060C:\u061B!?)\u00BB]+/.exec(nx.nodeValue); if (!m) return;
+      var s = document.createElement('span'); s.className = 'cc-nb'; n.parentNode.insertBefore(s, n); s.appendChild(n); s.appendChild(document.createTextNode(m[0])); nx.nodeValue = nx.nodeValue.slice(m[0].length);
+    });
+  }
+  var bigT = 0; bigPw(); cmdLeft(); qMarks(); tint(); ptrMid(); touchLine(); hintDots(); setInterval(function () { [touchLine, lsPic, backPoint, cmdLeft, chipPunct, cmdWrap, gapPass, shotFill].forEach(function (fn) { try { fn(); } catch (e) { if (!fn._w && window.console) { fn._w = 1; console.warn('cc tick', fn.name, e && e.message); } } }); }, 600);   /* one failing never stops the others */   /* the step card types its text without adding elements, so the picture is also checked on a timer */ new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].target.classList && ms[i].target.classList.contains('cc-app')) { setTimeout(ptrMid, 30); return; } }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] }); new MutationObserver(function () { if (!bigT) bigT = setTimeout(function () { bigT = 0; [bigPw, cmdLeft, qMarks, tint, ptrMid, touchLine, hintDots, lsPic].forEach(function (fn) { try { fn(); } catch (e) { if (window.console) console.warn('cc pass', fn.name, e && e.message); } }); }, 60);   /* one pass failing never stops the others */ }).observe(document.body, { childList: true, subtree: true }); ['click', 'resize'].forEach(function (n) { window.addEventListener(n, function () { setTimeout(function () { cmdLeft(); ptrMid(); }, 250); }, true); });
   var drawer0 = document.getElementById('drawer');
   if (drawer0) { fixMarks(drawer0); new MutationObserver(function () { fixMarks(drawer0); }).observe(drawer0, { childList: true, subtree: true }); }
   /* the «شرح مختصر» tab of the questions panel is a copy of the drawer made at start-up, so it needs the same fix */
@@ -6875,7 +7278,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
   (function () {
     var qp = document.getElementById('qpanel'), wrapEl = document.querySelector('.wrap');
     if (!qp || !wrapEl) return;
-    var LINES = { yes: 'رائع! أحسنت', oops: 'اقتربت! جرّب مرة أخرى', think: 'فكّر معي...', qnew: 'سؤال جديد' };
+    var LINES = { yes: 'رائع! أحسنت', oops: 'ليست هذه الإجابة، جرّب مرة أخرى', think: 'فكّر معي...', qnew: 'سؤال جديد' };
     var bot = document.createElement('div'); bot.className = 'cc-qbot'; bot.setAttribute('aria-live', 'polite');
     bot.innerHTML = '<span class="cc-qbot-arr"></span><span class="cc-qbot-av"><span class="cc-qbot-img"></span></span><span class="cc-qbot-say"></span>';
     var sayEl = bot.querySelector('.cc-qbot-say'), arrEl = bot.querySelector('.cc-qbot-arr'), timer = null;
@@ -6894,7 +7297,7 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"التحدي النهائ�
       /* the card's speech tail points at the answer field of this question */
       var ib = (row.querySelector('input') || qin || row).getBoundingClientRect(), cardLeft = pr.right + 8, fromX = ib.right, midY = (ib.top + ib.bottom) / 2;      /* the answer field itself, not the row with the buttons */
       arrEl.style.top = Math.round((midY - top) * k) + 'px';
-      bot.setAttribute('data-pose', pose); sayEl.textContent = LINES[pose] || '';
+      bot.setAttribute('data-pose', pose); sayEl.textContent = (pose === 'oops' && row.getAttribute('data-why')) || LINES[pose] || '';
       clearTimeout(timer); bot.classList.remove('show'); void bot.offsetWidth; bot.classList.add('show');
       timer = setTimeout(function () { bot.classList.remove('show'); }, ms || 2600);
     }
@@ -7261,6 +7664,22 @@ body.fx-popup .qrow.qnew{display:none!important}
 
 /* the congratulations card also offers to start the lab again (Farhan 2026-11-19) */
 .pcard.cele .pc-foot{gap:12px;flex-wrap:wrap}
+/* the end card: a line of its own for each command and its explanation (Farhan 2026-12-11) */
+.cele .outs .t{white-space:pre-line}
+/* a command alone on its line: at the left side of its box, the copy button right beside it (Farhan 2026-12-11, every lab) */
+.cc-cmdl,.cc-txt .fx-cmd.cc-cmdl,.qhint .fx-cmd.cc-cmdl,.fx-tcmd.cc-cmdl{display:inline-flex!important;flex-flow:row-reverse wrap;justify-content:flex-start!important;align-items:center;gap:4px 5px;width:100%;max-width:100%;margin-inline:0!important;box-sizing:border-box;direction:rtl;vertical-align:middle}
+.cc-cmdl .fx-cmd,.cc-cmdl .fx-tcmd{justify-content:flex-start!important;margin-inline:0!important}
+/* paragraphs start and end on the same edges; the last line stays natural, with no stretched spaces (Farhan 2026-12-11, every lab) */
+.cc-cur .cc-txt,.cc-coach .cc-expl,.pc-body,.pc-body p,.dr-b p,.dr-b li,.cele .outs .t{text-align:justify;text-justify:inter-word;text-align-last:start}
+.cc-txt.cc-gap,.cc-cur .cc-txt.cc-gap,.cc-coach .cc-expl.cc-gap,.pc-body p.cc-gap,.dr-b p.cc-gap,.dr-b li.cc-gap,.cele .outs .t.cc-gap{text-align:start}
+.dr-b p.cc-pwex,.pc-body p.cc-pwex{text-align:center;text-align-last:center}
+/* a long command that wraps inside its dark box starts at the left, with no wide gaps */
+.cc-txt code,.cc-txt .tok,.qhint code,.qhint .tok,.pc-body code,.dr-b code,.cele .outs .tok{text-align:left!important;text-align-last:left!important}
+/* a new section in the explanation has clear space above its title (Farhan 2026-12-11) */
+.dr-b h3{margin-top:34px!important}.cc-grn{color:#2E9E5B!important;font-weight:700}.cc-nb{white-space:nowrap}img.cc-shot:not([src]){display:none}.qhint,.cc-txt,.cc-expl,.dr-b p,.dr-b li,.pc-body p,.pc-body li{text-wrap:pretty}body.cc-steptyping .cc-app.cue .cc-tip{visibility:hidden!important}body.cc-steptyping .cc-app.cue,body.cc-steptyping .cc-app.cue *,body.cc-steptyping .urlflash,body.cc-steptyping .urlflash *{animation:none!important}.cc-cmdw{display:block!important;direction:ltr!important;text-align:left!important;text-indent:0!important}.cc-cmdw.cc-cmdi{display:inline-block!important;width:100%}.dr-b strong,.dr-b b{color:#0E1F39!important}.cc-pb{display:block;height:0}.cc-txt .cc-pb{height:.5em}.cc-shot{display:block;max-width:100%;margin:.45em auto;border-radius:8px;border:1.5px solid rgba(14,31,57,.18);box-shadow:0 2px 6px rgba(14,31,57,.12)}.dr-b p:not(.cc-np){margin:0 0 .9em!important}.cele .outs .n,.qnum,.cc-num{border-radius:50%!important}.cc-np{display:flex!important;align-items:flex-start;gap:10px;margin:0 0 1.1em!important}.cc-np .cc-onum{flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:2px;border-radius:50%;background:#FCAD0F;color:#0E1F39;font-weight:800;font-size:13px;line-height:1}.cc-np .cc-npt{flex:1;min-width:0;white-space:pre-line}.overlay .pcard.cele{width:720px!important;max-width:92vw!important}.cc-feed .cc-cur{padding-left:15px!important;padding-right:15px!important}#laptop .win-body{grid-template-columns:repeat(auto-fill,minmax(calc(var(--t,13px) * 7.6),1fr))!important}#laptop .fm-i{min-width:0}.cs-in.cc-hang{position:relative!important;display:block!important}.cs-in.cc-hang>.prompt{position:absolute!important;margin:0!important;white-space:nowrap!important;max-width:none!important;z-index:3}.cs-in.cc-hang>.inwrap{position:relative;width:100%!important;min-width:0!important}.cs-in.cc-hang .inwrap textarea,.cs-in.cc-hang .inwrap .ghost{text-indent:var(--pw,0)}.cs-in.cc-hang .inwrap textarea{border-bottom-color:transparent!important}.cs-in.cc-hang .inwrap::after{content:'';position:absolute;right:0;bottom:0;left:var(--pw,0);height:1.5px;background:#2A3953;z-index:3;pointer-events:none}.cs-in.cc-hang.cc-ml .inwrap::after{left:0}.cs-in.cc-hang .inwrap:focus-within::after{background:var(--gold,#FCAD0F)}#qpanel .qhint li:not(:last-child){margin-bottom:.75em!important}.qhint .cc-dot::before{content:'';display:block;height:.3em}.qhint .cc-cmdl+span>.cc-dot:first-child::before,.qhint .cc-cmdl+*>.cc-dot:first-child::before{height:1em}.qhint>:first-child>.cc-dot:first-child::before,.qhint>.cc-dot:first-child::before{display:none}.cc-cprw{display:flex!important;flex-wrap:wrap!important;width:100%!important;max-width:100%!important;box-sizing:border-box}.cc-cprw>.cc-cpr{margin-left:auto!important;margin-right:0!important}#qpanel .qrow.task .qin{display:flex!important;align-items:center!important;flex-wrap:wrap;gap:10px}#qpanel .qrow.task .qin .qfb{margin:0!important;padding:0!important;flex:0 1 auto}/* «شرح الأمر»: one row per part, the part then «- explanation» beside it, so nothing leaves the box (Farhan 2026-12-12, every lab) */#laptop .cs .cs-chips.cc-rows:not(:empty){flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:flex-start!important;gap:6px!important;direction:ltr;width:fit-content!important;min-width:9em!important;max-width:calc(100% - 20px)!important;padding-left:14px!important;padding-right:14px!important}#laptop .cs .cs-chips.cc-rows .tk{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px;max-width:100%!important;min-width:0!important;text-align:start}#laptop .cs .cs-chips.cc-rows .tk b{direction:ltr;flex:0 1 auto;min-width:0;max-width:100%!important;white-space:normal!important;overflow-wrap:break-word!important}#laptop .cs .cs-chips.cc-rows .tk small{flex:0 1 auto;white-space:normal!important;max-width:none!important;direction:ltr;text-align:left!important;margin:0!important}#laptop .cs .cs-chips.cc-rows .tk small:not(:empty)::before{content:'- ';color:#8fa3c4}.inwrap textarea{display:block;box-sizing:border-box;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;min-height:0;vertical-align:top}.inwrap .ghost{white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:break-all;height:auto!important;box-sizing:border-box}/* logo smaller with clear space around it, as the brand book asks (Farhan 2026-12-12) */.brand .logo{height:40px!important;width:auto!important;max-width:none!important}/* «اكتب الأمر هنا لينفّذه الحاسوب»: one line, the pointer in the middle (Farhan 2026-12-12) */.cc-cmdtip{white-space:nowrap!important;max-width:none!important}.cc-cmdtip::before{left:calc(50% - .55cqw)!important}.cc-lspic{display:block;margin:6px 0 8px;padding:8px 12px;background:#0B1628;border:1px solid #2C4670;border-radius:8px;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.7;text-align:left;direction:ltr}.cc-lp-c{display:block;color:#e6edf8}.cc-lp-c i{font-style:normal;color:#5BD08A;font-weight:700;margin-right:6px}.cc-lp-r{display:flex;flex-wrap:wrap;gap:4px 16px}.cc-lspic .cc-lp-r b{color:#7cb2ff!important;font-weight:700!important;opacity:1!important;background:none!important}.cc-lspic .cc-lp-r u{color:#e6edf8!important;text-decoration:none!important;opacity:1!important}.cc-nw{white-space:nowrap}.cc-dot{font-size:1.8em;line-height:0;vertical-align:-.16em;margin-inline-end:.12em}.cc-bubble .cc-redw{color:#FF6B6B}.pc-screen{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.pc-screen input{-webkit-user-select:text;user-select:text}.cc-rc{display:block;margin:8px -10px;padding:7px 8px;border:1px dashed rgba(14,31,57,.3);border-radius:10px;text-align:start}.cc-rc-h{display:block;font-weight:800;font-size:14px;color:#0E1F39;margin-bottom:4px}.cc-rc-g{display:flex;flex-direction:column;gap:12px}.cc-rc-i{display:flex;flex-direction:row;align-items:center;gap:8px}.cc-rc-i svg{height:26px!important;width:34px!important;max-width:none!important;flex:none;order:2}.cc-rc-i b{font-size:13px;font-weight:600;line-height:1.4;color:#0E1F39;white-space:normal}@media (max-width:1180px){.cc-rc{margin-inline:-12px}.cc-rc-i b{font-size:12px}}.cs:has(> .cs-err.show) > .cs-log{min-height:0!important;flex:0 1 0!important}.cs > .cs-err.show{min-height:0!important;flex-shrink:1!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:auto;scrollbar-color:#FCAD0F rgba(255,255,255,.12)}.cs > .cs-err.show::-webkit-scrollbar{width:12px}.cs > .cs-err.show::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:6px}.cs > .cs-err.show::-webkit-scrollbar-thumb{background:#FCAD0F;border-radius:6px;border:2px solid #0E1F39}.cc-dock .cc-app.cue::after{left:var(--ptx,5.5cqw)!important;top:var(--pty,1.3cqw)!important;margin:0!important;translate:-12.5% -7.1%} .dr-b h3:first-child{margin-top:4px!important}
+/* the step's number is a gold circle on the corner of the card, like in the simplified labs, and the text has the whole width (Farhan 2026-12-11, every lab) */
+.cc-cur-in{position:static!important;display:block!important}
+.cc-cur .cc-num{position:absolute!important;top:-15px!important;right:-10px!important;left:auto!important;margin:0!important;width:32px!important;height:32px!important;border-radius:50%!important;z-index:4;background:#FCAD0F!important;color:#0E1F39!important;border:2px solid #fff;box-shadow:0 4px 10px rgba(14,31,57,.35)}
 .pcard.cele .fx-again{background:#fff!important;color:#0E1F39!important;border:2px solid #0E1F39!important;box-shadow:none!important}
 .pcard.cele .fx-again:hover{background:#f1ece3!important}
 
@@ -7319,7 +7738,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 .cc-cur .cc-txt .fx-copy.ok{background:#2E9E5B;border-color:#2E9E5B;color:#fff}
 .cc-cur.typing .cc-txt .fx-cmd>[style*="hidden"]+.fx-copy{visibility:hidden}   /* while the step is written, the button appears together with its command */ /* a command in a question's hint: a dark chip like the ones in the instructions, then the same copy button (Moaz 2026-12-08, every lab) */ .qhint .tok,.qhint code{display:inline-block;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.9em;font-weight:600;line-height:1.5;padding:1px 8px;margin:0 2px;border-radius:7px;background:var(--navy);color:var(--gold);border:0} .qhint .fx-copy{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin:0 3px;padding:1px 9px;border:1.5px solid #0E1F39;border-radius:99px;background:#FCAD0F;color:#0E1F39;font-family:"Montserrat Arabic",Tahoma,sans-serif;font-weight:800;font-size:.8em;line-height:1.7;cursor:pointer;direction:rtl;white-space:nowrap;transition:transform .12s,background .2s} .qhint .fx-copy svg{width:1.05em;height:1.05em;flex:none} .qhint .fx-copy:hover{transform:translateY(-1px);filter:brightness(1.06)} .qhint .fx-copy.ok{background:#2E9E5B;border-color:#2E9E5B;color:#fff}
 /* Moaz 2026-11-30: the command chip and its copy button are one box: never split over two lines; the box moves to the next line whole */
-.cc-txt .fx-cmd{display:inline-block;max-width:100%}
+/* the command on the left and its copy button on its right, on one line when they fit (Farhan 2026-12-11, every lab) */ .cc-txt .fx-cmd,.qhint .fx-cmd{display:inline-flex;flex-flow:row-reverse wrap;justify-content:flex-end;align-items:center;gap:4px 5px;max-width:100%;direction:rtl;vertical-align:middle}
 /* the cue on a dock icon (bounce, gold ring, box above it): used to send the student to the browser first */
 .cc-dock .cc-app.fx-cue{position:relative;animation:fx-cue 1s ease-in-out infinite;z-index:5}
 .cc-dock .cc-app.fx-cue::after{content:"";position:absolute;inset:-5px;border:3px solid #FCAD0F;border-radius:16px;animation:fx-cuering 1.2s ease-out infinite}
@@ -7346,7 +7765,47 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 
 /* Moaz 2026-11-20, every lab: a question's hint is justified, so its lines end evenly on both sides (the big bold keywords made a ragged edge),
    and «pretty» wrapping avoids a lonely last word. The last line stays on the right. */
-.qhint{text-align:start;text-wrap:pretty} /* a hint with a command in it (the unbreakable `guess password 4` chip) is not justified: the chip dropped to its own line and stretched the line above it into wide gaps (Moaz 2026-12-08, every lab) */ .qhint:has(.tok,code){text-align:start} /* the terminal's scroll bar is dark and thin like the rest of the screen, not the white page one (Moaz 2026-12-08, every lab) */ .cs-log{scrollbar-width:thin;scrollbar-color:#2c4670 #050a14} .cs-log::-webkit-scrollbar{width:8px}.cs-log::-webkit-scrollbar-track{background:#050a14}.cs-log::-webkit-scrollbar-thumb{background:#2c4670;border-radius:4px} /* the prompt («Desktop:») shares the typing line's top padding and line height, so its letters sit on the same baseline as the typed command and its faint hint, whatever height the hint box has (Moaz 2026-12-08, every lab) */ .cs .cs-in:has(>.inwrap)>.prompt{align-self:flex-start;padding-top:4px;line-height:calc(var(--t) * 1.45)} /* the page appears all at once: hidden while its parts take their places, then one soft fade-in (the script adds cc-shown when nothing moves any more; if it never does, the page shows by itself after 3 s) (Moaz 2026-12-08, every lab) */ @keyframes ccbootin{from{opacity:0}to{opacity:1}} @keyframes ccbootfail{to{opacity:1}} body:not(.cc-shown){opacity:0;animation:ccbootfail .2s linear 3s forwards} body.cc-shown{animation:ccbootin .3s ease-out} /* the instruction card, the robot and the top bar are on screen at once and the card starts writing; the lab (devices, questions drawer, footer line) fades in about a second later, when it has stopped moving (Moaz 2026-12-08) */ /* the devices take their 26px lift at once on load: no slide while the page appears (Moaz 2026-12-08, every lab) */ body:not(.cc-live) #stage .dev{transition:none!important} /* a lab with the laptop beside a phone has a smaller laptop and dock: the «ابدأ هنا» label above an app icon is drawn smaller there, so it is not bigger than the icon it points at (Moaz 2026-12-08, every lab) */ body:not(.cc-one-dev):not(.cc-web) .laptop.cc-os .cc-app.cue .cc-tip{zoom:.78}
+.qhint{text-align:start;text-wrap:wrap} .pc-body{text-wrap:wrap!important} /* a line fills up before it breaks: «pretty» sent an app's name and icon to the next line too early (Farhan 2026-12-11) */ /* a hint with a command in it (the unbreakable `guess password 4` chip) is not justified: the chip dropped to its own line and stretched the line above it into wide gaps (Moaz 2026-12-08, every lab) */ .qhint:has(.tok,code){text-align:start} /* the terminal's scroll bar is dark and thin like the rest of the screen, not the white page one (Moaz 2026-12-08, every lab) */ .cs-log{scrollbar-width:thin;scrollbar-color:#2c4670 #050a14} .cs-log::-webkit-scrollbar{width:8px}.cs-log::-webkit-scrollbar-track{background:#050a14}.cs-log::-webkit-scrollbar-thumb{background:#2c4670;border-radius:4px} /* the prompt («Desktop:») shares the typing line's top padding and line height, so its letters sit on the same baseline as the typed command and its faint hint, whatever height the hint box has (Moaz 2026-12-08, every lab) */ .cs .cs-in:has(>.inwrap)>.prompt{align-self:flex-start;padding-top:4px;line-height:calc(var(--t) * 1.45)} /* the page appears all at once: hidden while its parts take their places, then one soft fade-in (the script adds cc-shown when nothing moves any more; if it never does, the page shows by itself after 3 s) (Moaz 2026-12-08, every lab) */ @keyframes ccbootin{from{opacity:0}to{opacity:1}} @keyframes ccbootfail{to{opacity:1}} body:not(.cc-shown){opacity:0;animation:ccbootfail .2s linear 3s forwards} body.cc-shown{animation:ccbootin .3s ease-out} /* the instruction card, the robot and the top bar are on screen at once and the card starts writing; the lab (devices, questions drawer, footer line) fades in about a second later, when it has stopped moving (Moaz 2026-12-08) */ /* the devices take their 26px lift at once on load: no slide while the page appears (Moaz 2026-12-08, every lab) */ body:not(.cc-live) #stage .dev{transition:none!important} /* a lab with the laptop beside a phone has a smaller laptop and dock: the «ابدأ هنا» label above an app icon is drawn smaller there, so it is not bigger than the icon it points at (Moaz 2026-12-08, every lab) */ body:not(.cc-one-dev):not(.cc-web) .laptop.cc-os .cc-app.cue .cc-tip{zoom:1;transform:translateX(-50%)}@keyframes ccTipAboveBounce{0%,100%{transform:translateX(-50%)}50%{transform:translate(-50%,-5px)}}
+
+/* Farhan 2026-12-11, every lab: the hint box and the right/wrong message under a question start under the number badge and use the whole width
+   of the question, so their text takes fewer lines. The question, the answer box and its buttons stay where they were. */
+.qrow{display:grid;grid-template-columns:auto minmax(0,1fr);row-gap:0!important;align-items:start}
+.qrow>.qnum{grid-column:1;grid-row:1}
+.qrow>.qbody{display:contents}
+.qrow>.qbody>*{grid-column:2}
+.qrow>.qbody>.qhint,.qrow>.qbody>.qfb{grid-column:1/-1}
+/* Farhan 2026-12-11, every lab: an app icon inside a sentence sits level with the words (the phone app icons hung below the line) */
+.cc-ico{vertical-align:middle;position:relative;top:-.12em}
+/* Farhan 2026-12-11, every lab: a command the student types is on a line of its own after «الأمر:», in the steps, the hints and the popups (a line break in the text is a new line) */
+.qhint,.pc-body p,.dr-b p{white-space:pre-line}
+.cc-keep{white-space:nowrap}
+/* a popup line with a command in it is not justified: the unbreakable command stretched it into wide gaps (2026-12-11) */
+.pc-body p:has(code){text-align:start}
+/* the app names in the dock are big enough to read, in both sets of labs (Farhan 2026-12-11) */
+#laptop .cc-dock .cc-app{width:auto;min-width:6cqw;padding-left:.5cqw;padding-right:.5cqw}
+#laptop .cc-dock .cc-app>span:not([class]){font-size:max(13px,1.2cqw)!important;font-weight:800;padding:0 2px;white-space:nowrap}
+/* the sign beside the phone («حاول أن تخمن كلمة السر») never covers the open command screen (2026-12-11) */
+#stage:has(.phone):has(.laptop.cc-os:not(.cc-closed)) .cc-bubble.persist:not(.at){display:none}
+/* the text of a lesson popup fills 80% of the box, the character the other 20%, so there are fewer lines (Farhan 2026-12-11) */
+@media (min-width:701px){
+.overlay:not(:has(.qopt)):not(:has(.cele)) .pcard:not(.road){width:min(780px,100%);padding-inline-end:calc(min(780px,100%)*.2 - 21px)!important;min-height:232px}
+.overlay:not(:has(.qopt)):not(:has(.cele)) .pcard:not(.road)::after{inset-inline-end:8px;width:min(126px,calc(20% - 29px))}
+}
+/* a question card: the question, then the thinking character with his speech bubble beside the choices (Farhan 2026-12-11) */
+.pcard.cc-ask{width:min(720px,100%)}
+.cc-ask .ask-q{display:block;font-family:var(--f-display);font-weight:700;font-size:22px;line-height:1.5;color:var(--navy);margin:0 0 13px}
+.cc-ask .ask-row{display:flex;align-items:flex-end;gap:21px}
+.cc-ask .opts{flex:1;min-width:0}
+.cc-ask .ask-who{flex:none;width:150px;display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:-21px}
+.cc-ask .ask-say{position:relative;background:var(--gold);color:var(--navy);font-family:var(--f-display);font-weight:800;font-size:20px;line-height:1.4;padding:8px 21px;border-radius:var(--r-m);animation:ccbubbleup .35s ease-out}
+.cc-ask .ask-say::after{content:"";position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);border:9px solid transparent;border-top-color:var(--gold);border-bottom:0}
+.cc-ask .ask-bot{display:block;width:140px;height:172px;background:var(--cc-img-guide-think) center bottom/contain no-repeat}
+@media (max-width:600px){.cc-ask .ask-row{flex-direction:column;align-items:stretch;gap:8px}.cc-ask .opts{order:2}.cc-ask .ask-who{width:auto;margin:0}.cc-ask .ask-bot{height:110px}}
+@media (prefers-reduced-motion:reduce){.cc-ask .ask-say{animation:none}}
+/* a command shown for explanation stands alone, with an empty line before «شرح الأمر»; a password example is big and centred (Farhan 2026-12-11) */
+.dr-b p:has(>code.tok:last-child){margin-bottom:1.1em}
+.dr-b p.cc-pwex,.pc-body p.cc-pwex{text-align:center;margin:.5em 0 .9em}
+.dr-b p.cc-pwex code,.pc-body p.cc-pwex code{font-size:1.7em;padding:0;letter-spacing:.04em;font-weight:800;background:none!important;color:#0E1F39!important}   /* no dark box behind it (Farhan 2026-12-11) */
 
 /* Moaz 2026-11-20, every lab: an error message in the terminal always has the terminal's own font and font size
    (it used to switch to the Arabic UI font, and the code chips inside it were smaller). */
@@ -7375,7 +7834,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 .cs-tb:hover:not(:disabled){background:rgba(252,173,15,.22);border-color:#FCAD0F;color:#fff}
 .cs-tb:disabled{opacity:.35;cursor:default}
 .cs-tb.nt{font-size:16px;line-height:18px}
-.cs-tabs .cs-tb.nt{align-self:center;margin:0 0 3px 4px;min-width:24px;height:22px;flex:none}
+.cs-tabs .cs-tb.nt{align-self:center;margin:0 0 3px 4px;min-width:24px;height:22px;flex:none}.cs-tb .cs-mag{width:15px;height:15px;display:block;margin:auto}.cs-tools .cs-tb.nt{margin-inline-start:8px;font-size:16px;line-height:18px}
 /* the typing line sits close under the tab bar when it is the first line (Moaz 2026-12-09) */
 .cs-log{padding-top:2px!important}
 .cs-log>.cs-in:first-child{margin-top:0!important}
@@ -7396,7 +7855,7 @@ body.fx-ran .cc-cmdtip:not(.fx-retip){display:none!important}
 
 /* 1. the command screen takes the whole desktop (never side by side with the website) */
 body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs,body.cc-web .laptop.cc-os.cc-peek:not(.cc-web-shut) .lscreen .cs{left:1.4cqw!important;font-size:max(12px,1.55cqw)!important}
-body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .cs-log,body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .cs-in,body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .prompt,body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .inwrap input,body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .ghost{font-size:max(12px,1.55cqw)!important}
+body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .cs-log,body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .cs-in,body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .prompt,body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .inwrap textarea,body.cc-web .laptop.cc-os:not(.cc-web-shut):not(.cc-closed) .lscreen .cs .ghost{}
 body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-web .laptop.cc-peek .br.cc-embedded{right:1.4cqw!important}
 
 /* 2. the labels under the address («اسم الموقع», «اسم الصفحة»): one solid orange, close to the address,
@@ -7436,6 +7895,61 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
 .br-view .fx-urltip code{font-family:ui-monospace,Consolas,monospace;background:#0E1F39;color:#FFD36B;padding:0 7px;border-radius:5px;direction:ltr;unicode-bidi:isolate;font-size:15px}
 @keyframes fx-urltipbob{50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.br-view .fx-urltip{animation:none}}
+
+/* cmdbox.css (help and errors as green boxes, same as the simplified labs, Farhan 2026-12-12) */
+/* Farhan 2026-12-04 (every simplified lab with a terminal, one shared file: farhan_tests/simplified/_shared/cmdbox.css).
+   The `help` boxes are the engine's green «شرح الأمر» box (.cs-chips); an error box shows the reason, the parts typed with ✓ / ✗
+   (a dashed «؟» for a missing part) and the correct form. Chips reuse the engine .tk colours so every box matches the live one.
+   A terminal without an error line in its log (EH1 lab 1) shows the same box in its error area. */
+
+/* ---- the error box ---- */
+.cs .fx-cbox{direction:rtl;text-align:right;border:1.5px solid #8DC63F;border-radius:12px;background:#0A1426;margin:9px 10px;padding:11px 13px 10px;line-height:1.5;color:#e6edf8}
+.cs .fx-cbox.fx-cbox-err{border-color:#E8614D}
+.cs .fx-cbox .fx-cb-cap{color:#ffd36b;font-family:var(--f-ui,'Tajawal',sans-serif);font-size:calc(var(--t,13px) * .92);line-height:1.6;text-align:right;margin:2px 0 10px;white-space:normal}
+.cs .fx-cbox .fx-cb-cap code{font-family:var(--f-mono,ui-monospace,Consolas,monospace);direction:ltr;unicode-bidi:isolate;display:inline-block;color:#ffe08a;background:rgba(255,211,107,.14);border:0;border-radius:5px;padding:0 6px;font-size:inherit;white-space:nowrap}
+
+/* ---- a row of chips ---- */
+.cs .fx-cbox .fx-cb-row{display:flex;flex-wrap:wrap;gap:12px 16px;direction:ltr;justify-content:center;align-items:flex-start;padding:4px 0 2px}
+.cs .fx-cbox .fx-cb-row .tk{position:relative;opacity:1;transform:none;margin-top:3px}
+.cs .fx-cbox .fx-cb-row .tk small{max-width:12.5em;line-height:1.5;white-space:normal}
+
+/* the ✓ / ✗ badge in the corner of a chip */
+.cs .fx-cbox .tk .fx-mk{position:absolute;top:-7px;right:-8px;min-width:17px;height:17px;border-radius:9px;padding:0 3px;font-size:11px;font-weight:800;line-height:17px;text-align:center;color:#fff;box-shadow:0 0 0 2px #0A1426}
+.cs .fx-cbox .tk.fx-ok .fx-mk{background:#2E9E5B}
+.cs .fx-cbox .tk.fx-bad .fx-mk{background:#E01E1E}
+.cs .fx-cbox .tk.fx-bad b{box-shadow:0 0 0 2px #E01E1E}
+.cs .fx-cbox .tk.fx-bad small{color:#ffb4a6}
+
+/* a missing part: dashed grey box with «؟» */
+.cs .fx-cbox .tk.fx-miss b{background:transparent;border:1.6px dashed #6f85a6;color:#9fb3d1;font-size:calc(var(--t,13px) * 1.05)}
+.cs .fx-cbox .tk.fx-miss small{color:#8ea3c4}
+
+/* the «ما كتبته» and «الصيغة الصحيحة» lines */
+.cs .fx-cbox .fx-cb-form{color:#8DC63F;font-family:var(--f-ui,'Tajawal',sans-serif);font-weight:700;font-size:calc(var(--t,13px) * .95);text-align:right;margin:11px 0 3px}
+.cs .fx-cbox .fx-cb-form.fx-cb-you{color:#cfe0f6}
+
+/* the help boxes: every command box has the same width, and its text stays inside it */
+.cs .cs-chips.fx-help:not(:empty){width:calc(100% - 20px)!important;max-width:calc(100% - 20px)!important;min-width:0!important;justify-content:center!important}
+.cs .cs-chips.fx-help .tk small{white-space:normal!important;max-width:11em!important;overflow-wrap:normal}
+.cs .hlp.fx-usage .hl-t{margin-bottom:12px}
+.cs .hlp.fx-usage .hl-t code{font-family:var(--f-mono,ui-monospace,Consolas,monospace);direction:ltr;unicode-bidi:isolate;display:inline-block;color:#ffe08a;background:rgba(255,211,107,.14);border:0;border-radius:5px;padding:0 6px;font-size:inherit}
+
+/* copying a command copies only its parts: the meanings and the marks are not selected (cmdbox.js writes the copied text) */
+.cs .fx-cbox .tk small,.cs .fx-cbox .fx-mk,.cs .fx-cbox .fx-cb-form,.cs .cs-chips .tk small{-webkit-user-select:none;user-select:none}
+
+/* a terminal without an error line in its log (EH1 lab 1): the box sits in the error area, which then has no frame of its own.
+   The error area forces its own font on everything inside it (touches/os.css): the box's parts keep theirs */
+.cs .cs-err.fx-cb-host{background:transparent!important;border:0!important;padding:0!important;margin:4px 0 2px!important}
+.cs .cs-err.fx-cb-host .fx-cbox{margin:4px 8px}
+.cs .cs-err.fx-cb-host .tk b{font-family:var(--f-mono,ui-monospace,Consolas,monospace)!important;font-size:var(--t,13px)!important}
+.cs .cs-err.fx-cb-host .tk small,.cs .cs-err.fx-cb-host .fx-cb-cap,.cs .cs-err.fx-cb-host .fx-cb-form,.cs .cs-err.fx-cb-host .hl-t{font-family:var(--f-ui,'Tajawal',sans-serif)!important}
+.cs .cs-err.fx-cb-host .tk small{font-size:calc(var(--t,13px) * .85)!important}
+.cs .cs-err.fx-cb-host .fx-cb-cap,.cs .cs-err.fx-cb-host .fx-cb-form{font-size:calc(var(--t,13px) * .92)!important}
+.cs .cs-err.fx-cb-host .fx-cb-cap code{font-family:var(--f-mono,ui-monospace,Consolas,monospace)!important}
+.cs .cs-err.fx-cb-host .fx-mk{font-size:11px!important;font-family:var(--f-ui,'Tajawal',sans-serif)!important}
+.cs .cs-err.fx-cb-host .hlp{direction:rtl;text-align:right;padding:2px 0 4px}
+.cs .cs-err.fx-cb-host .hlp .hl-t{color:#fbbf24;font-weight:800;margin:0 8px 12px;font-size:calc(var(--t,13px) * .95)!important}
+
 </style>
 <script id="cc-touches-js">
 /* Farhan's shared add-on for every lab (see os.css). Hover-peek was removed 2026-12-04: an app's window comes to the
@@ -7611,7 +8125,7 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
    whether it was typed or pasted.
    1. While a command is running (the typing line is locked) or its result is still coming in, the gold ring and the
       pointer on the typing line stay away. They come back only when the lab is ready for the next command.
-   2. The box «اكتب الأمر هنا ليتم تنفيذه على الحاسوب» is for the first command only: once the student has run any
+   2. The box «اكتب الأمر هنا لينفّذه الحاسوب» is for the first command only: once the student has run any
       command, it is not shown again (until the lab is restarted). */
 (function () {
   'use strict';
@@ -7692,6 +8206,7 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
       [].forEach.call(h.querySelectorAll('code, .tok'), function (c) {
         var t = norm(c.textContent); if (!/^[a-z][a-z0-9_.-]*( .+)?$/i.test(t)) return;
         if (t.indexOf(' ') === -1 && !CMDS[t.toLowerCase()]) return;
+        if (t.indexOf(' ') === -1) { var pv = (c.parentNode.classList.contains('cc-nw') ? c.parentNode : c).previousSibling; while (pv && pv.nodeType === 1 && !pv.textContent.trim()) pv = pv.previousSibling; if (pv && /(الأمر|الأداة)\s*$/.test(pv.textContent)) return; }   /* «باستخدام الأمر enter» only names the command: no copy button (Farhan 2026-12-12) */
         if (c.nextElementSibling && c.nextElementSibling.classList.contains('fx-copy')) return;
         var b = document.createElement('button'); b.type = 'button'; b.className = 'fx-copy'; b.setAttribute('data-cmd', t); b.innerHTML = IC + '<span>' + HL + '</span>';
         b.setAttribute('aria-label', HL + ' ' + t); b.title = HL;
@@ -7706,6 +8221,17 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
     });
   }, 400);
 
+  /* a copy button that dropped to its own line under its command sits on the RIGHT (Farhan 2026-12-12, every lab) */
+  setInterval(function () {
+    [].forEach.call(document.querySelectorAll('.fx-copy, .fx-tcopy'), function (b) {
+      var c = b.previousElementSibling; if (!c || !b.offsetParent) return;
+      var ws = [], n = b.parentNode; while (n && n.matches && n.matches('.fx-cmd, .fx-tcmd, .cc-cmdl, .cc-nw')) { ws.push(n); n = n.parentNode; }
+      var key = (n && n.clientWidth) + '|' + c.textContent.length + '|' + b.textContent.length; if (b.__cpk === key) return; b.__cpk = key;
+      b.classList.remove('cc-cpr'); ws.forEach(function (w) { w.classList.remove('cc-cprw'); });   /* decided in one go, on the plain layout: nothing flickers */
+      var own = b.getBoundingClientRect().top >= c.getBoundingClientRect().bottom - 2;
+      if (own) { b.classList.add('cc-cpr'); ws.forEach(function (w) { w.classList.add('cc-cprw'); }); }
+    });
+  }, 300);
   /* Farhan's review (EH2 lab 3, Moaz 2026-11-24, every lab that opts in): a copy button next to a VALUE in the step on screen, such as the
      email and the password of a login step. The lab sets CC.copyVals = [{ v: 'saltamimi@camelcode.shop', label: 'نسخ البريد' }, ...]
      while the step needs them and clears it (null) after; the button sits after the code chip whose text is exactly that value. */
@@ -8021,6 +8547,537 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
     }
   }, 50);
 })();
+
+/* Farhan 2026-12-04 (every simplified lab with a terminal, one shared file: farhan_tests/simplified/_shared/cmdbox.js).
+   One command-help and command-error experience, the same in every lab:
+   1. `help`: every command shows as the green «شرح الأمر» box, its parts as coloured chips with a short meaning under each.
+   2. `<command> help` (barq help, kashif help, addad help, sinnara help, password generator help, guess help, read help ...) and
+      `help <command>`: that command alone, under «طريقة استخدام ...».
+   3. a wrong command: the lab's own reason on top, then the parts the student typed, each marked ✓ or ✗ (a dashed «؟» for a
+      missing part; under a wrong part, what is wrong with it), then the correct form. A command that does not exist lists the
+      commands of the lab (or says the keyboard is typing Arabic).
+   4. copying from these boxes (or from the engine's «شرح الأمر») copies only the parts of the command, one space apart: no
+      meanings, no invisible direction marks, no line breaks. The terminal side (paste, Enter) is cleaned in fxui.js part 2.
+   Data-driven: the lab's commands come from its CMDS list, the general form of a tool from its help strings («الصيغة: ...»),
+   the real values from the step's command (the faint hint) or from the lab's own «الصيغة الصحيحة».
+   It works on the DOM and the terminal output only and never changes what the lab does (`create help` and `clear help`, which
+   would create a file or clear the screen, are answered here instead of in the lab). */
+(function () {
+  'use strict';
+  if (window.__fxCmdBox2) return; window.__fxCmdBox2 = 1; window.__fxCmdBox = 1;   /* an older cmdbox.js stays off */
+
+  /* ================= helpers ================= */
+  var MARKS = /[\u00ad\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
+  function plain(s) { return String(s == null ? '' : s).replace(MARKS, '').replace(/[\s\u00a0]+/g, ' ').trim(); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function S(k) { var a = window.CC && CC.S && CC.S.ar; return a && typeof a[k] === 'string' ? a[k] : ''; }
+  function lev(a, b) {
+    if (window.CC && CC.lev) return CC.lev(a, b);
+    var d = [], i, j; for (i = 0; i <= a.length; i++) d[i] = [i]; for (j = 1; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  function code(t) { var c = el('code', 'tok', t); c.setAttribute('dir', 'ltr'); return c; }
+  /* a sentence with `code` parts, written the way the labs write their messages */
+  function rich(node, s) {
+    String(s).split(/(`[^`]+`)/).forEach(function (p) {
+      if (!p) return;
+      if (p.length > 2 && p.charAt(0) === '`' && p.charAt(p.length - 1) === '`') node.appendChild(code(p.slice(1, -1)));
+      else node.appendChild(document.createTextNode(p));
+    });
+    return node;
+  }
+
+  /* ================= what a command looks like ================= */
+  var TOOLS = { barq: 'برق', kashif: 'كاشف', addad: 'عدّاد', sinnara: 'صنّارة', 'password generator': 'مولّد كلمات السر' };
+  var BASIC = { display: 1, enter: 1, back: 1, read: 1, create: 1, clear: 1, help: 1 };
+  /* what the command does: the first chip of its help box */
+  var WHAT = {
+    guess: 'يجعل الحاسوب يخمّن كلمة السر', kashif: 'تكتشف صفحات الموقع السرية', barq: 'تجرّب كلمات السر على الحساب حتى تجد الصحيحة',
+    addad: 'تجرّب أرقام الحسابات بين رقمين', sinnara: 'تصنع نسخة مزيفة من صفحة تسجيل الدخول', 'password generator': 'يصنع قائمة كلمات سر من معلومات الهدف',
+    display: 'يعرض محتويات المجلد', enter: 'ينقلك إلى مجلد آخر', back: 'يعيدك خطوة للخلف إلى المجلد السابق', read: 'يعرض النص المكتوب داخل ملف',
+    create: 'ينشئ ملفاً جديداً فارغاً', clear: 'يمسح ما كُتب على شاشة الأوامر', help: 'يعرض الأوامر المتاحة'
+  };
+  /* the general form when the lab's strings do not give one */
+  var FORM0 = { barq: 'website/admin example@gmail.com passwords.txt', kashif: 'website pages.txt', addad: 'website/page?id= 1000 2000', sinnara: 'website/login', guess: 'password 4' };
+  function R(k, name, c, opt) { return { k: k, name: name, c: c, opt: !!opt }; }
+  /* the parts after the command name: kind, meaning, colour (the same colours as the live «شرح الأمر» box) and whether it may be left out */
+  function rolesOf(cmd) {
+    switch (cmd) {
+      case 'barq': return [R('page', 'صفحة تسجيل الدخول', 1), R('email', 'البريد الإلكتروني', 2), R('file', 'ملف كلمات السر', 3)];
+      case 'kashif': return [R('site', 'اسم الموقع', 1), R('file', 'ملف أسماء الصفحات', 3, form(cmd).length < 2)];   /* the simplified lab 4 runs with the site alone */
+      case 'addad': return [R('idpage', 'عنوان صفحة الحساب بدون الرقم', 1), R('from', 'رقم البداية', 2), R('to', 'رقم النهاية', 3)];
+      case 'sinnara': return [R('page', 'صفحة تسجيل الدخول', 1)];
+      case 'guess': return [R('word', 'كلمة السر', 1), R('len', 'عدد خانات كلمة السر', 2), R('opts', 'مما تتكون كلمة السر', 3, true)];
+      case 'display': return [R('dir', 'اسم المجلد', 1, true)];
+      case 'enter': return [R('dir', 'اسم المجلد', 1)];
+      case 'read': return [R('fname', 'اسم الملف', 1)];
+      case 'create': return [R('fname', 'اسم الملف', 1), R('count', 'عدد الملفات', 2, true)];
+      default: return [];
+    }
+  }
+  var PH = { page: 'website/admin', email: 'example@gmail.com', site: 'website', idpage: 'website/page?id=', from: '1000', to: '2000', word: 'password', len: '4', opts: '0', dir: 'folder', fname: 'file.txt', count: '10' };
+  function isPlaceholder(t) { return /^website\b/.test(t) || t === 'example@gmail.com' || t === 'folder' || t === 'file.txt'; }
+
+  /* the lab: its commands and the general form of each tool, read once from the page */
+  var LAB = null;
+  function lab() {
+    if (LAB) return LAB;
+    var cmds = [], txt = '';
+    [].forEach.call(document.scripts, function (s) { if (s.id !== 'cc-touches-js') txt += (s.textContent || '') + '\n'; });
+    var m = /var CMDS = \[([^\]]*)\]/.exec(txt);
+    if (m) m[1].replace(/'([^']+)'/g, function (_, w) { w = w === 'password_generator' ? 'password generator' : w; if (cmds.indexOf(w) < 0) cmds.push(w); });
+    if (S('tk_guess') && cmds.indexOf('guess') < 0) cmds.unshift('guess');
+    if (/var BT = CC\.basicTerm\(/.test(txt)) ['display', 'enter', 'back', 'read', 'create', 'clear', 'help'].forEach(function (c) { if (cmds.indexOf(c) < 0) cmds.push(c); });
+    var forms = {}, ar = (window.CC && CC.S && CC.S.ar) || {};
+    Object.keys(ar).forEach(function (k) {
+      var v = ar[k]; if (typeof v !== 'string' || v.indexOf('الصيغة:') < 0) return;
+      var f = /الصيغة:\s*([A-Za-z_]+(?: generator)?(?: +[^\s\u0600-ۿ]+)*)/.exec(plain(v).replace(/`/g, ''));
+      if (!f) return;
+      var tk = f[1].trim().split(' '), c = tk[0] === 'password' && tk[1] === 'generator' ? 'password generator' : tk[0];
+      if (!forms[c]) forms[c] = tk.slice(c === 'password generator' ? 2 : 1);
+    });
+    LAB = { cmds: cmds, forms: forms, one: cmds.length === 1 };
+    return LAB;
+  }
+  function form(cmd) {
+    var f = lab().forms[cmd]; if (f) return f;
+    return FORM0[cmd] ? FORM0[cmd].split(' ') : rolesOf(cmd).filter(function (r) { return !r.opt; }).map(function (r) { return PH[r.k]; });
+  }
+  function has(cmd) { return lab().cmds.indexOf(cmd) >= 0; }
+  /* the correct form the lab itself writes for a command in its messages («الصيغة الصحيحة: `...`»): real values in a lesson, the general form in a challenge */
+  function labRight(cmd) {
+    var L = lab();
+    if (!L.right) {
+      L.right = {};
+      var ar = (window.CC && CC.S && CC.S.ar) || {};
+      Object.keys(ar).forEach(function (k) {
+        var v = ar[k]; if (typeof v !== 'string' || v.indexOf('الصيغة الصحيحة') < 0) return;
+        var m = /الصيغة الصحيحة:?\s*`([^`{}]+)`/.exec(v); if (!m) return;
+        var f = plain(m[1]), c = f.indexOf('password generator') === 0 ? 'password generator' : f.split(' ')[0];
+        if (!L.right[c]) L.right[c] = f;
+      });
+    }
+    return L.right[cmd] || '';
+  }
+  function isTool(c) { return !!TOOLS[c] || c === 'guess'; }
+  function nameOf(cmd) { return TOOLS[cmd] ? 'اسم الأداة' : 'اسم الأمر'; }
+
+  /* ================= kinds of parts ================= */
+  var SITE = /^[a-z0-9][a-z0-9-]*(\.[a-z0-9-]+)+$/i, NUM = /^[0-9٠-٩]+$/, NAME = /^[\w.\-\/]+$/;
+  var FILEEXT = /\.(txt|jpg|jpeg|png|gif|csv|md|log|pdf)$/i;
+  function isSite(t) { return t === 'website' || (SITE.test(t) && !FILEEXT.test(t)); }
+  function isPage(t) { if (t.indexOf('@') >= 0) return false; var i = t.indexOf('/'); if (i < 1 || i === t.length - 1) return false; var h = t.slice(0, i); return h === 'website' || SITE.test(h); }
+  function isMail(t) { return /^[^@\s\/]+@[^@\s\/]+\.[a-z]{2,}$/i.test(t); }
+  function isTxt(t) { return t.indexOf('@') < 0 && /^[\w.\-\/]*[\w\-]\.txt$/i.test(t); }
+  function fits(r, t) {
+    switch (r.k) {
+      case 'site': return isSite(t);
+      case 'page': return isPage(t);
+      case 'idpage': return isPage(t) && /=$/.test(t);
+      case 'email': return isMail(t);
+      case 'file': return isTxt(t);
+      case 'from': case 'to': case 'len': case 'count': return NUM.test(t);
+      case 'word': return t === 'password';
+      case 'opts': return /^[0aA]+$/.test(t) && !/(.).*\1/.test(t);
+      case 'dir': case 'fname': return NAME.test(t) && t.charAt(0) !== '-';
+    }
+    return false;
+  }
+  /* what is wrong with a part that is not of the right kind */
+  function why(r, t) {
+    if (/^https?:\/\//i.test(t) && /^(site|page|idpage)$/.test(r.k)) return 'احذف https:// من أول العنوان';
+    switch (r.k) {
+      case 'site': return isPage(t) ? 'اكتب اسم الموقع فقط، بدون / وما بعدها' : isMail(t) ? 'هذا بريد إلكتروني، وهنا تكتب اسم الموقع' : 'ليس اسم موقع';
+      case 'page': return isSite(t.replace(/\/$/, '')) ? 'هذا اسم الموقع فقط، أضف بعده / واسم الصفحة' : isMail(t) ? 'هذا بريد إلكتروني، وهنا تكتب صفحة تسجيل الدخول' : isTxt(t) ? 'هذا اسم ملف، وهنا تكتب صفحة تسجيل الدخول' : 'ليس عنوان صفحة';
+      case 'idpage': return isSite(t.replace(/\/$/, '')) ? 'هذا اسم الموقع فقط، اكتب عنوان صفحة الحساب' : /=[0-9]+$/.test(t) ? 'احذف رقم الحساب من آخر العنوان' : isPage(t) ? 'العنوان ينتهي بـ ?id=' : NUM.test(t) ? 'هذا رقم، وهنا تكتب عنوان الصفحة' : 'ليس عنوان صفحة';
+      case 'email': return t.indexOf('@') < 0 ? (isPage(t) ? 'هذه صفحة، وهنا تكتب البريد الإلكتروني' : isTxt(t) ? 'هذا اسم ملف، وهنا تكتب البريد الإلكتروني' : 'ليس بريداً إلكترونياً، ينقصه @') : 'البريد الإلكتروني غير مكتمل';
+      case 'file': return isMail(t) ? 'هذا بريد إلكتروني، وهنا تكتب اسم الملف' : isPage(t) ? 'هذه صفحة، وهنا تكتب اسم الملف' : 'اسم الملف ينتهي بـ .txt';
+      case 'from': case 'to': return /^[0-9]+-[0-9]*$|^-[0-9]+$/.test(t) ? 'اكتب الرقمين وبينهما مسافة' : 'اكتب أرقاماً فقط';
+      case 'len': return 'اكتب العدد بالأرقام';
+      case 'count': return 'اكتب رقماً من 1 إلى 20';
+      case 'word': return 'اكتب password';
+      case 'opts': return 'خيار غير صحيح';
+    }
+    return NAME.test(t) ? 'غير صحيح' : 'فيه رموز أو حروف غير مدعومة';
+  }
+  /* a part of the right kind that the lab does not find */
+  function notFound(r) {
+    return ({ site: 'لا يوجد موقع بهذا الاسم', page: 'لا توجد صفحة تسجيل دخول بهذا العنوان', idpage: 'لا توجد صفحة حسابات بهذا العنوان', email: 'لا يوجد حساب بهذا البريد',
+      file: 'لا يوجد ملف بهذا الاسم', fname: 'لا يوجد ملف بهذا الاسم', dir: 'لا يوجد مجلد بهذا الاسم', from: 'رقم غير صحيح', to: 'رقم غير صحيح',
+      len: 'عدد غير صحيح', count: 'عدد غير صحيح', word: 'اكتب password', opts: 'خيار غير صحيح' })[r.k] || 'غير صحيح';
+  }
+  function normV(r, t) { t = String(t || ''); return /^(site|page|idpage|email)$/.test(r.k) ? t.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '') : t; }
+
+  /* ================= the chips ================= */
+  function chip(text, desc, cidx, mark) {
+    var tk = el('div', 'tk t' + cidx + ' on' + (mark ? ' fx-' + mark : ''));
+    var b = el('b', null, mark === 'miss' ? '?' : text), s = el('small', null, desc || '');
+    tk.appendChild(b); tk.appendChild(s);
+    if (mark === 'ok' || mark === 'bad') tk.appendChild(el('span', 'fx-mk', mark === 'ok' ? '✓' : '✗'));
+    return tk;
+  }
+  function row(list) { var r = el('div', 'fx-cb-row'); list.forEach(function (c) { r.appendChild(c); }); return r; }
+  /* when a row of parts is wider than its box, all of it gets smaller (--ck), like the engine's own «شرح الأمر» */
+  function fit(box) {
+    if (!box || !box.clientWidth) return;
+    box.style.setProperty('--ck', '1');
+    for (var k = 1, n = 0; n < 18 && box.scrollWidth > box.clientWidth + 1; n++) { k = Math.round((k - .04) * 100) / 100; box.style.setProperty('--ck', String(k)); }
+  }
+  function fitAll() { [].forEach.call(document.querySelectorAll('#laptop .fx-help'), fit); }
+  window.addEventListener('resize', function () { setTimeout(fitAll, 60); });
+  if (window.ResizeObserver) { var rw = 0; new ResizeObserver(function () { var l = document.querySelector('#laptop'); var w = l ? l.clientWidth : 0; if (w !== rw) { rw = w; fitAll(); } }).observe(document.documentElement); setInterval(function () { var l = document.querySelector('#laptop .cs-log'); if (l && !l.__fxRo) { l.__fxRo = 1; var w0 = 0; new ResizeObserver(function () { if (l.clientWidth !== w0) { w0 = l.clientWidth; fitAll(); } }).observe(l); } }, 1000); }
+
+  /* ================= HELP ================= */
+  /* the green «شرح الأمر» box of one command: its name (what it does), then each part with its meaning */
+  function helpBox(cmd, what, vals) {
+    var box = el('div', 'cs-chips inl fx-help'), f = vals || form(cmd), roles = rolesOf(cmd);
+    box.setAttribute('data-cmd', cmd);
+    box.appendChild(chip(cmd, WHAT[cmd] && (isTool(cmd) || !what) ? WHAT[cmd] : (what || WHAT[cmd] || nameOf(cmd)), 0));
+    roles.forEach(function (r, i) { if (r.opt) return; box.appendChild(chip(f[i] != null ? f[i] : PH[r.k], r.name, r.c)); });
+    return box;
+  }
+  /* the step's command (the faint hint), when it is this command: the help box shows its real values (e.g. guess password 6) */
+  function stepVals(cmd, g) {
+    g = plain(g || (window.CC && CC.L && CC.L.ghostTarget) || window.__ccNext || '');
+    if (cmd !== 'guess' || g.split(' ')[0] !== 'guess') return null;
+    return g.split(' ').slice(1);
+  }
+  function usageTitle(cmd) { return TOOLS[cmd] ? 'طريقة استخدام أداة ' + TOOLS[cmd] + ':' : 'طريقة استخدام الأمر `' + cmd + '`:'; }
+  function usage(cmd, title) {
+    var h = el('div', 'hlp fx-usage'); h.setAttribute('data-fxcb', '1');
+    var t = el('div', 'hl-t'); rich(t, title || usageTitle(cmd)); h.appendChild(t);
+    h.appendChild(helpBox(cmd, null, stepVals(cmd, LAST.ghost)));
+    return h;
+  }
+  function describeOf(hlb) {
+    var d = hlb.querySelector('.hl-d'); if (!d) return '';
+    var c = d.querySelector('.hl-c'), full = plain(d.textContent), name = c ? plain(c.textContent) : '';
+    full = name && full.indexOf(name) === 0 ? full.slice(name.length).trim() : full;
+    return full.replace(/^(الأمر|الأداة)\s+\S+\s+/, '');   /* «الأمر display يعرض ...» -> «يعرض ...» */
+  }
+  function cmdOfName(n) { n = plain(n); if (n === 'guess password') return 'guess'; if (n === 'password_generator') return 'password generator'; return n; }
+  function helpTarget(tk) {
+    var s = tk.join(' '), m = /^(password generator|password_generator|\S+) (help|--help|-h|\?|-\?)$/i.exec(s) || /^help (password generator|password_generator|\S+)$/i.exec(s);
+    if (!m) return null;
+    var c = cmdOfName(m[1].toLowerCase());
+    return c !== 'help' && (has(c) || (c === 'guess' && has('guess'))) ? c : null;
+  }
+  function doHelp(hlp, typed) {
+    var tk = plain(typed).split(' '), only = helpTarget(tk);
+    if (only) { var u = usage(only); hlp.parentNode.replaceChild(u, hlp); fit(u.querySelector('.fx-help')); return; }
+    var title = hlp.querySelector('.hl-t'), first = null;
+    [].slice.call(hlp.querySelectorAll('.hl-b')).forEach(function (hlb) {
+      var c = hlb.querySelector('.hl-c'); if (!c) return;
+      var cmd = cmdOfName(c.textContent); if (!rolesOf(cmd).length && !WHAT[cmd]) return;
+      var bx = helpBox(cmd, describeOf(hlb), stepVals(cmd, LAST.ghost));
+      hlb.parentNode.replaceChild(bx, hlb); if (!first) first = bx;
+    });
+    /* a tool of the lab that its help leaves out (EH2 lab 3: the password generator) comes first */
+    Object.keys(TOOLS).forEach(function (t) {
+      if (!has(t) || hlp.querySelector('.fx-help[data-cmd="' + t + '"]')) return;
+      var bx = helpBox(t); hlp.insertBefore(bx, title ? title.nextSibling : hlp.firstChild);
+    });
+    [].forEach.call(hlp.querySelectorAll('.fx-help'), fit);
+  }
+
+  /* ================= ERRORS ================= */
+  /* does the lab's message start like one of its own messages? (the lab's template, with {w} as any text) */
+  var RE = {};
+  function like(text, key) {
+    if (!(key in RE)) {
+      var t = plain(S(key).replace(/`|\*\*/g, ''));
+      RE[key] = t ? new RegExp('^' + t.split(/\{\w+\}/).map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('[\\s\\S]*?').slice(0, 400)) : null;
+    }
+    return !!(RE[key] && RE[key].test(text));
+  }
+  /* messages about the state of the lab, not about the command: they stay as the lab wrote them */
+  var KEEP = ['tm_busy', 'm_top', 'm_g_open', 'm_g_gone', 'm_f_done', 'm_f_stopped', 'pg_empty', 'pg_english', 'pg_badyear', 'm_notdir', 'm_dispfile',
+    'm_isdir_show', 'm_isdir_open', 'm_isdir_create', 'm_bin', 'm_nofolder', 'm_thrufile', 'm_count_big'];
+  /* for the basic commands only the messages about the command's form get a box */
+  var FORMMSG = ['m_need_enter', 'm_need_show', 'm_need_create', 'm_need_open', 'm_extra', 'm_back_args', 'm_badopt', 'm_nooptcmd', 'm_nf', 'm_nf_s', 'm_case', 'm_sym', 'm_count', 'm_unknown'];
+
+  /* the Arabic keyboard layout: a command typed while the keyboard writes Arabic («لاشقض» is barq) */
+  var KB = { 'ض': 'q', 'ص': 'w', 'ث': 'e', 'ق': 'r', 'ف': 't', 'غ': 'y', 'ع': 'u', 'ه': 'i', 'خ': 'o', 'ح': 'p', 'ج': '[', 'د': ']', 'ش': 'a', 'س': 's', 'ي': 'd', 'ب': 'f', 'ل': 'g', 'ا': 'h', 'ت': 'j', 'ن': 'k', 'م': 'l', 'ك': ';', 'ط': "'", 'ئ': 'z', 'ء': 'x', 'ؤ': 'c', 'ر': 'v', 'ى': 'n', 'ة': 'm', 'و': ',', 'ز': '.', 'ظ': '/' };
+  function fromArabicKeys(w) {
+    if (!/[ء-ي]/.test(w)) return null;
+    var out = '';
+    for (var i = 0; i < w.length; i++) {
+      var ch = w.charAt(i);
+      if (ch === 'ل' && /[اأإآ]/.test(w.charAt(i + 1))) { out += 'b'; i++; continue; }
+      if (KB[ch] == null) return null;
+      out += KB[ch];
+    }
+    return out;
+  }
+  function closest(w) {
+    var best = null, bd = 99;
+    lab().cmds.forEach(function (c) { var d = lev(w, c.split(' ')[0]); if (d < bd) { bd = d; best = c; } });
+    return best && bd <= (best.split(' ')[0].length <= 5 ? 1 : 2) ? best : null;   /* gues, bark, adad: one letter off; dispaly, kashf: two in a longer name */
+  }
+  /* which command the student meant: { cmd, tool (what he typed for its name), args, bad (what is wrong with the name), pos, how } */
+  function parseTyped(tk) {
+    var w = tk[0], lw = w.toLowerCase(), i;
+    if (has('password generator') && /^password$/i.test(w) && tk.length > 1) {
+      var w2 = tk[1].toLowerCase(), two = w2 === 'generator' || lev(w2, 'generator') <= 2;
+      if (w === 'password' && tk[1] === 'generator') return { cmd: 'password generator', tool: 'password generator', args: tk.slice(2) };
+      return { cmd: 'password generator', tool: two ? w + ' ' + tk[1] : w, args: tk.slice(two ? 2 : 1), bad: 'اسم الأداة password generator', how: 'near' };
+    }
+    if (has('password generator') && /^password[_\-.]?generator$/i.test(w)) return { cmd: 'password generator', tool: w, args: tk.slice(1), bad: w === 'password_generator' ? null : 'اسم الأداة كلمتان بينهما مسافة', how: 'near' };
+    if (has(w)) return { cmd: w, tool: w, args: tk.slice(1) };
+    if (has(lw)) return { cmd: lw, tool: w, args: tk.slice(1), bad: 'اكتبه بأحرف صغيرة', how: 'case' };
+    var kb = fromArabicKeys(w);
+    if (kb && (has(kb) || (kb === 'password' && has('password generator')))) return { cmd: has(kb) ? kb : 'password generator', tool: w, args: tk.slice(1), bad: 'كُتب بلوحة مفاتيح عربية', how: 'keys', meant: kb };
+    var near = /^[a-z_\-]+$/i.test(w) ? closest(lw) : null;
+    if (near) return { cmd: near, tool: w, args: tk.slice(1), bad: TOOLS[near] ? 'الأداة خطأ' : 'الأمر خطأ', how: 'near' };
+    for (i = 1; i < tk.length; i++) if (has(tk[i]) && isTool(tk[i])) return { cmd: tk[i], tool: tk[i], args: tk.slice(0, i).concat(tk.slice(i + 1)), bad: 'يُكتب في أول الأمر', pos: i, how: 'order' };
+    if (lab().one) return { cmd: lab().cmds[0], tool: w, args: tk.slice(1), bad: 'الأمر خطأ', how: 'near' };
+    return null;
+  }
+  /* the words the lab's message names as wrong: `code` parts of its reason, before «كتبت ...» (which lists what was typed right) */
+  function blamed(t, quoted) {
+    for (var i = 0; i < quoted.length; i++) {
+      var q = quoted[i]; if (!q) continue;
+      if (q === t) return true;
+      if (q.length > 2 && t.indexOf(q) === 0 && /[\/?]/.test(t.charAt(q.length))) return true;   /* the site part of a page: «camelcod.shop» in camelcod.shop/admin */
+      if (q.length > 2 && t.length > q.length && t.slice(-q.length - 1) === '/' + q) return true;   /* the last name of a path: «repot.txt» in Documents/repot.txt */
+    }
+    return false;
+  }
+  /* the parts typed, against the parts of the command: positions, kinds, values the lab knows, and words its message names */
+  function analyse(p, ctx) {
+    var roles = rolesOf(p.cmd), n = roles.length, slot = [], i, j;
+    var A = p.args.map(function (t) { return { t: t, part: -1, bad: null }; });
+    var req = roles.filter(function (r) { return !r.opt; }).length;
+    var opt = function (t) { return t.charAt(0) === '-' && !/^-[0-9]/.test(t); };
+    if (A.length >= req && A.length <= n && A.every(function (a, k) { return fits(roles[k], a.t); })) A.forEach(function (a, k) { a.part = k; slot[k] = a; });
+    else {
+      A.forEach(function (a) { if (opt(a.t)) return; for (j = 0; j < n; j++) if (!slot[j] && fits(roles[j], a.t)) { slot[j] = a; a.part = j; return; } });
+      A.forEach(function (a) {
+        if (a.part >= 0) return;
+        if (opt(a.t)) { a.bad = 'خيار غير مدعوم'; return; }
+        for (j = 0; j < n; j++) if (!slot[j] && !roles[j].opt) { slot[j] = a; a.part = j; a.bad = why(roles[j], a.t); return; }
+        for (j = 0; j < n; j++) if (!slot[j]) { slot[j] = a; a.part = j; a.bad = why(roles[j], a.t); return; }
+        a.bad = 'كلمة زائدة لا حاجة لها';
+      });
+    }
+    /* guess on a password of digits only: the options word is not needed (2026-12-11) */
+    if (p.cmd === 'guess' && slot[2] && !slot[2].bad && slot[2].t !== '0' && ctx.exp[1] != null && ctx.exp[2] == null) slot[2].bad = 'لا حاجة لها هنا';
+    /* the right parts in the wrong order */
+    var seq = A.filter(function (a) { return a.part >= 0 && !a.bad; }), sorted = seq.slice().sort(function (x, y) { return x.part - y.part; }), ordered = true;
+    seq.forEach(function (a, k) { if (sorted[k] !== a) { a.bad = 'في غير مكانه'; a.moved = 1; ordered = false; } });
+    A.forEach(function (a) {
+      if (a.part < 0 || a.bad) return;
+      var r = roles[a.part], e = ctx.exp[a.part], same = e != null && normV(r, a.t) === normV(r, e);
+      if (e != null && /^(site|page|idpage|email|file)$/.test(r.k) && !same) a.bad = notFound(r);
+      else if (blamed(a.t, ctx.quoted)) a.bad = same ? (a.t !== e && a.t !== a.t.toLowerCase() ? 'اكتبه بأحرف صغيرة' : null) : ctx.caseFix ? 'انتبه للأحرف الكبيرة والصغيرة' : notFound(r);
+    });
+    if (p.cmd === 'addad' && slot[1] && slot[2] && !slot[1].bad && !slot[2].bad) {
+      var a0 = +slot[1].t.replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 0x660; }), b0 = +slot[2].t.replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 0x660; });
+      if (a0 > b0) slot[1].bad = 'يجب أن يكون أصغر من رقم النهاية';
+      else if (b0 - a0 + 1 > 2000) slot[2].bad = 'يجب ألا يبتعد عن رقم البداية أكثر من 2000';
+    }
+    /* what was typed, part by part */
+    var out = [], wrong = 0;
+    if (ordered) {
+      for (j = 0; j < n; j++) {
+        var a = slot[j], r = roles[j];
+        if (a) { out.push(chip(a.t, a.bad || r.name, r.c, a.bad ? 'bad' : 'ok')); if (a.bad) wrong++; }
+        else if (!r.opt) { out.push(chip('', r.name, r.c, 'miss')); wrong++; }
+      }
+      A.forEach(function (a) { if (a.part < 0) { out.push(chip(a.t, a.bad, 3, 'bad')); wrong++; } });
+    } else {
+      A.forEach(function (a) { var r = a.part >= 0 ? roles[a.part] : null; out.push(chip(a.t, a.bad || (r ? r.name : ''), r ? r.c : 3, a.bad ? 'bad' : 'ok')); if (a.bad) wrong++; });
+      for (j = 0; j < n; j++) if (!slot[j] && !roles[j].opt) { out.push(chip('', roles[j].name, roles[j].c, 'miss')); wrong++; }
+    }
+    var tool = chip(p.tool, p.bad || nameOf(p.cmd), 0, p.bad ? 'bad' : 'ok'); if (p.bad) wrong++;
+    if (p.pos) out.splice(Math.min(p.pos, out.length), 0, tool); else out.unshift(tool);
+    /* the correct form: the required parts, and a part that may be left out only when he typed it right */
+    var right = [chip(p.cmd, nameOf(p.cmd), 0)];
+    roles.forEach(function (r, k) {
+      var a = slot[k];
+      if (r.opt) { if (a && (!a.bad || a.moved)) right.push(chip(ctx.form[k] != null ? ctx.form[k] : a.t, r.name, r.c)); return; }
+      /* a basic command whose right form the lab did not give: a name he typed right stays as he typed it (red report.txt -> read report.txt) */
+      var mine = !ctx.known && a && !a.bad && (BASIC[p.cmd] || /^(len|from|to|count)$/.test(r.k));   /* a number he typed right stays too (guess password 5) */
+      right.push(chip(mine ? a.t : (ctx.form[k] != null ? ctx.form[k] : PH[r.k]), r.name, r.c));
+    });
+    return { typed: out, right: right, wrong: wrong };
+  }
+  /* the reason the lab gave: its message up to «الصيغة الصحيحة» or its first line break, `code` parts kept */
+  function caption(src) {
+    var cap = el('div', 'fx-cb-cap'), stop = false;
+    [].slice.call(src.childNodes).forEach(function (n) {
+      if (stop) return;
+      var t = n.textContent || '', k = t.search(/\n|الصيغة الصحيحة/);
+      if (k < 0) { cap.appendChild(n.cloneNode(true)); return; }
+      stop = true; if (k > 0) cap.appendChild(document.createTextNode(t.slice(0, k)));
+    });
+    var last = cap.lastChild;
+    if (stop && last && last.nodeType === 3) last.nodeValue = last.nodeValue.replace(/\s*(استخدم|اكتب|وهي|هي)?[\s:،]*$/, '');   /* «... استخدم» before the cut «الصيغة الصحيحة» */
+    while (last && last.nodeType === 3 && !last.nodeValue.replace(/[\s:،]+$/, '')) { cap.removeChild(last); last = cap.lastChild; }
+    if (last && last.nodeType === 3) last.nodeValue = last.nodeValue.replace(/[\s:،]+$/, '');
+    else if (last && last.nodeType === 1 && last.tagName !== 'CODE' && last.textContent) last.textContent = last.textContent.replace(/[\s:،]+$/, '');
+    return cap;
+  }
+  function ctxOf(p, src, text) {
+    var chips = [].map.call(src.querySelectorAll('code'), function (c) { return plain(c.textContent); });
+    /* the reason is the first line, up to «الصيغة الصحيحة» (the lines after it list the parts or the form); before «كتبت ...» it names what is wrong */
+    var raw = (src.textContent || '').replace(MARKS, ''), cutR = raw.search(/\n|الصيغة الصحيحة/), lim, quoted = [], used = 0;
+    if (cutR < 0) cutR = raw.length;
+    lim = raw.slice(0, cutR).indexOf('كتبت '); if (lim < 0) lim = cutR;
+    [].forEach.call(src.querySelectorAll('code'), function (c) {
+      var t = (c.textContent || '').replace(MARKS, ''), at = raw.indexOf(t, used); if (at < 0) return; used = at + t.length;
+      if (at < lim && plain(t) !== p.cmd) quoted.push(plain(t));
+    });
+    /* the correct form: the lab's «الصيغة الصحيحة», else the step's command, else (basic commands) the lab's example, else what the lab writes elsewhere, else the help's general form */
+    var cut = raw.indexOf('الصيغة الصحيحة'), cands = [], c0 = cut >= 0 ? plain(raw.slice(cut).replace(/^الصيغة الصحيحة:?\s*/, '').split(/[\n•]/)[0]) : '';
+    var best = ''; chips.forEach(function (c) { if (c0 && c0.indexOf(c) === 0 && c.length > best.length) best = c; }); if (best) cands.push(best);
+    cands.push(plain(LAST.ghost || ''));
+    if (BASIC[p.cmd]) { chips.forEach(function (c) { if (c.indexOf(p.cmd + ' ') === 0) cands.push(c); }); if (chips.indexOf(p.cmd) >= 0) cands.push(p.cmd); }
+    cands.push(labRight(p.cmd));
+    var start = p.cmd + ' ', toks = null, real = false;
+    for (var i = 0; i < cands.length && !toks; i++) {
+      var c = cands[i]; if (!c) continue;
+      if (c === p.cmd || c.indexOf(start) === 0) { toks = c === p.cmd ? [] : c.slice(start.length).split(' '); real = !toks.some(isPlaceholder); }
+    }
+    var known = !!toks, roles = rolesOf(p.cmd), formV = [], exp = [];
+    if (!toks) toks = form(p.cmd).slice();
+    var pool = toks.slice();
+    roles.forEach(function (r, k) {
+      for (var j = 0; j < pool.length; j++) if (pool[j] != null && fits(r, pool[j])) { formV[k] = pool[j]; if (real) exp[k] = pool[j]; pool[j] = null; return; }
+      if (!r.opt) formV[k] = form(p.cmd)[k] != null ? form(p.cmd)[k] : PH[r.k];
+    });
+    /* the lab named the right name («هل تقصد ...؟», «الاسم الصحيح هو ...»): it takes the place of the wrong one in the correct form */
+    var sug = BASIC[p.cmd] && chips.length > 1 && (like(text, 'm_nf_s') || like(text, 'm_case')) ? [chips[0], chips[1]] : null;
+    if (sug) roles.forEach(function (r, k) { if (p.args[k] != null && (r.k === 'dir' || r.k === 'fname')) formV[k] = p.args[k].split('/').map(function (s) { return s === sug[0] ? sug[1] : s; }).join('/'); });
+    /* a basic command whose right form is not known (a name that does not exist): no «الصيغة الصحيحة» line, the lab's reason says what to do */
+    return { quoted: quoted, form: formV, exp: exp, known: known || !!sug, caseFix: !!sug && like(text, 'm_case'), noForm: !!BASIC[p.cmd] && !known && !sug && !p.bad && (like(text, 'm_nf') || like(text, 'm_sym')) };
+  }
+  function errBox(capNode, a) {
+    var box = el('div', 'fx-cbox fx-cbox-err'); box.setAttribute('data-fxcb', '1');
+    if (capNode) box.appendChild(capNode);
+    box.appendChild(el('div', 'fx-cb-form fx-cb-you', 'ما كتبته:'));
+    box.appendChild(row(a.typed));
+    if (a.right) { box.appendChild(el('div', 'fx-cb-form', 'الصيغة الصحيحة:')); box.appendChild(row(a.right)); }
+    return box;
+  }
+  function unknownBox(w) {
+    var box = el('div', 'fx-cbox fx-cbox-err'); box.setAttribute('data-fxcb', '1');
+    box.appendChild(rich(el('div', 'fx-cb-cap'), 'الأمر `' + w + '` غير موجود في هذا التدريب.'));
+    box.appendChild(el('div', 'fx-cb-form', 'الأوامر التي يمكنك استخدامها:'));
+    var list = lab().cmds.slice().sort(function (x, y) { return (isTool(y) ? 1 : 0) - (isTool(x) ? 1 : 0); });
+    box.appendChild(row(list.map(function (c) { return chip(c, WHAT[c] || nameOf(c), 0); })));
+    return box;
+  }
+  /* the typed command of an error line: the command line right above it (none: not a command's error, e.g. after Ctrl+C) */
+  function typedAbove(node) {
+    var n = node.previousElementSibling;
+    if (!n || !n.classList.contains('cmdrow')) return null;
+    var pe = n.querySelector('.pe'), full = n.textContent || '', pt = pe ? pe.textContent || '' : '';
+    if (/\[/.test(pt)) return null;                              /* a tool asking its own questions (the password generator): an answer, not a command */
+    return plain(full.slice(pt.length).replace(/\^C$/, ''));
+  }
+  /* the box (or nothing) for one error: node = the lab's error (a log line, or the error area of a terminal without a log) */
+  function build(node, typed) {
+    if (typeof window.__fxTyped === 'function') typed = window.__fxTyped(plain(typed));   /* a lab whose tool ignores some parts (barq: options, https://) says here how the command is read */
+    var tk = plain(typed).split(' '); if (!tk[0]) return null;
+    var text = plain(node.textContent.replace(/\*\*/g, ''));
+    if (!text) return null;
+    var hc = helpTarget(tk); if (hc) return usage(hc);
+    if (lab().one && /^help$/i.test(tk[0]) && tk.length === 1) { var h = usage(lab().cmds[0], 'الأوامر المتاحة:'); return h; }
+    for (var i = 0; i < KEEP.length; i++) if (like(text, KEEP[i])) return null;
+    var p = parseTyped(tk), unknown = like(text, 'm_unknown') || /^أمر غير معروف/.test(text);
+    if (!p) return unknown ? unknownBox(tk[0]) : null;
+    if (BASIC[p.cmd] && !p.bad) { var f = false; for (var k = 0; k < FORMMSG.length; k++) if (like(text, FORMMSG[k])) f = true; if (!f) return null; }
+    var ctx = ctxOf(p, node, text), a = analyse(p, ctx);
+    if (!a.wrong) return null;                                    /* nothing wrong that the box can show: the lab's own words stay */
+    if (ctx.noForm) a.right = null;
+    var cap;
+    if (p.how === 'keys') cap = rich(el('div', 'fx-cb-cap'), 'لا يمكن كتابة الأوامر باللغة العربية، فالحاسوب يفهم الأوامر المكتوبة باللغة الإنجليزية فقط. غيّر لغة لوحة المفاتيح إلى الإنجليزية، ثم اكتب الأمر `' + p.meant + '`.');
+    else if (p.how === 'case' && unknown) cap = rich(el('div', 'fx-cb-cap'), 'الأوامر تُكتب بأحرف صغيرة: اكتب `' + p.cmd + '` بدلاً من `' + p.tool + '`.');
+    else if (unknown) cap = rich(el('div', 'fx-cb-cap'), 'الأمر `' + p.tool + '` غير موجود. هل تقصد `' + p.cmd + '`؟');
+    else cap = caption(node);
+    return errBox(cap, a);
+  }
+
+  /* ================= where the lab writes ================= */
+  var LAST = { v: '', ghost: '', t: 0 };
+  function ghostNow() { var L = window.CC && CC.L; return plain((L && L.ghostTarget) || window.__ccNext || ''); }
+  function logOf(n) { return n.closest ? n.closest('.cs-log') : null; }
+  /* the parts fit their box; the scrolling stays with touches/os.js (the newest command at the top when its result is long) */
+  function settle(box) { [].forEach.call(box.querySelectorAll('.fx-help'), fit); if (box.classList.contains('fx-help')) fit(box); }
+  function onRow(n) {
+    if (n.getAttribute('data-fxcb')) return; n.setAttribute('data-fxcb', '1');
+    var typed = typedAbove(n);
+    if (n.classList.contains('hlp')) { if (typed != null) doHelp(n, typed); return; }
+    if (typed == null) return;
+    var box = null; try { box = build(n, typed); } catch (x) { box = null; }
+    if (!box) return;
+    n.parentNode.replaceChild(box, n); settle(box);
+  }
+  /* a terminal without a log line for errors (EH1 lab 1): the error area under the typing line */
+  function onErrArea(e) {
+    if (!e.classList.contains('show') || e.querySelector('[data-fxcb]') || Date.now() - LAST.t > 4000) return;
+    var box = null; try { box = build(e, LAST.v); } catch (x) { box = null; }
+    if (!box) return;
+    e.textContent = ''; e.appendChild(box); e.classList.add('fx-cb-host');
+    [].forEach.call(box.querySelectorAll('.fx-help'), fit);
+  }
+  var errQ = false;
+  new MutationObserver(function (ms) {
+    for (var k = 0; k < ms.length; k++) {
+      var m = ms[k], t = m.target;
+      if (t && t.id === 'err') { if (!errQ) { errQ = true; Promise.resolve().then(function () { errQ = false; var e = document.querySelector('#laptop #err'); if (e) onErrArea(e); }); } continue; }
+      for (var j = 0; j < m.addedNodes.length; j++) {
+        var n = m.addedNodes[j]; if (n.nodeType !== 1 || !n.classList) continue;
+        if ((n.classList.contains('errmsg') || n.classList.contains('hlp')) && logOf(n)) onRow(n);
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(function () { [].forEach.call(document.querySelectorAll('#laptop .cs-log .hlp:not([data-fxcb]), #laptop .cs-log .errmsg:not([data-fxcb])'), onRow); }, 1000);
+
+  /* the command typed, before the lab clears the line; `create help` and `clear help` would create a file or clear the screen in the lab,
+     so they are answered here: the command line, then how to use the command */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    var i = e.target; if (!i || i.id !== 'cmd' || !i.closest || !i.closest('#laptop')) return;
+    var v = plain(i.value); LAST = { v: v, ghost: ghostNow(), t: Date.now() };
+    if (i.disabled || !v) return;
+    var tk = v.split(' '), hc = helpTarget(tk);
+    if (!hc || !/^(create|clear)$/.test(hc) || /^help$/i.test(tk[0])) return;
+    var L = window.CC && CC.L, pp = document.querySelector('#laptop .cs-in .pp');
+    if (!L || !L.echo || !document.querySelector('#laptop .cs-log.inline') || (pp && /\[/.test(pp.textContent))) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var r = L.echo(v); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true }));
+    var u = usage(hc); r.setAttribute('data-fxcb', '1');
+    if (r.parentNode) { r.parentNode.insertBefore(u, r.nextSibling); settle(u); }
+  }, true);
+
+  /* ================= copy: only the command ================= */
+  function partIn(b, range) {
+    var r2 = document.createRange(); r2.selectNodeContents(b);
+    if (range.compareBoundaryPoints(Range.START_TO_START, r2) > 0) r2.setStart(range.startContainer, range.startOffset);
+    if (range.compareBoundaryPoints(Range.END_TO_END, r2) < 0) r2.setEnd(range.endContainer, range.endOffset);
+    return r2.toString();
+  }
+  document.addEventListener('copy', function (e) {
+    var sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount || !e.clipboardData) return;
+    var ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && ae.selectionStart !== ae.selectionEnd) return;   /* copying inside a typing box: as usual */
+    var range = sel.getRangeAt(0), lines = [];
+    [].forEach.call(document.querySelectorAll('.cs-chips, .fx-cbox .fx-cb-row'), function (bx) {
+      if (!range.intersectsNode(bx)) return;
+      var toks = [];
+      [].forEach.call(bx.querySelectorAll('.tk b'), function (b) { if (!range.intersectsNode(b)) return; var t = plain(partIn(b, range)); if (t && t !== '?') toks.push(t); });
+      if (toks.length) lines.push(toks.join(' '));
+    });
+    var out = null;
+    if (lines.length) out = lines.join('\n');
+    else { var s = sel.toString(), c = s.replace(MARKS, '').replace(/\u00a0/g, ' '); if (c !== s) out = c; }
+    if (out == null) return;
+    e.clipboardData.setData('text/plain', out); e.preventDefault();
+  }, true);
+})();
+
 </script>
 <!--/cc-touches-->
 </body>
