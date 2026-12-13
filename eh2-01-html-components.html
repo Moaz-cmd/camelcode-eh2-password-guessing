@@ -3310,7 +3310,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     function srcDoc(page) {
       var h = analyse(page).html, assets = S.assets || {}, z = zoomOf();
       h = h.replace(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>/g, function (m, fl) {
-        return '<style>' + fontCss() + 'html{overflow-y:auto}::-webkit-scrollbar{width:20px;height:20px}::-webkit-scrollbar-track{background:#f1f3f4}::-webkit-scrollbar-thumb{background:#b5bcc6;border-radius:10px;border:4px solid #f1f3f4}::-webkit-scrollbar-thumb:hover{background:#8f98a5}html{zoom:' + z + '}' + ((S.files && S.files[fl]) || S.css || '') + '.cc-hl{outline:4px solid #FCAD0F!important;outline-offset:3px;border-radius:4px}.cc-hl:not(.on){background-color:rgba(252,173,15,.16)!important}' +
+        return '<style>' + fontCss() + 'html{overflow-y:auto}::-webkit-scrollbar{width:20px;height:20px}::-webkit-scrollbar-track{background:#f1f3f4}::-webkit-scrollbar-thumb{background:#b5bcc6;border-radius:10px;border:4px solid #f1f3f4}::-webkit-scrollbar-thumb:hover{background:#8f98a5}html{zoom:' + z + '}' + ((S.files && S.files[fl]) || S.css || '') + '.cc-hl{outline:4px solid #FCAD0F!important;outline-offset:3px;border-radius:4px}img.cc-hl{outline-offset:-4px!important;border-radius:12px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.9),0 0 0 0 rgba(252,173,15,.7)!important;animation:ccImgPulse 1.4s ease-in-out infinite}@keyframes ccImgPulse{0%,100%{box-shadow:inset 0 0 0 3px rgba(255,255,255,.9),0 0 0 0 rgba(252,173,15,.7)}50%{box-shadow:inset 0 0 0 3px rgba(255,255,255,.9),inset 0 0 22px 6px rgba(252,173,15,.65)}}@media (prefers-reduced-motion:reduce){img.cc-hl{animation:none}}.cc-hl:not(.on){background-color:rgba(252,173,15,.16)!important}' +
           '.cc-mark{position:relative;outline:3px solid #DC2626!important;outline-offset:8px;border-radius:6px;margin-top:2.6em!important}.cc-mark::after{content:attr(data-cc-label);position:absolute;z-index:9;top:-2.1em;left:50%;transform:translateX(-50%);background:#DC2626;color:#fff;font:700 .85rem/1.5 "Montserrat Arabic",Tajawal,system-ui,sans-serif;padding:3px 12px;border-radius:8px;white-space:nowrap;box-shadow:0 4px 12px -4px rgba(185,28,28,.6)}.cc-ring{outline:3px solid #FCAD0F!important;outline-offset:6px;box-shadow:0 0 0 10px rgba(252,173,15,.18),0 0 26px 6px rgba(252,173,15,.55)!important;animation:ccring 1.4s ease-in-out infinite}@keyframes ccring{50%{outline-offset:10px;box-shadow:0 0 0 14px rgba(252,173,15,.1),0 0 34px 10px rgba(252,173,15,.8)}}@media (prefers-reduced-motion:reduce){.cc-ring{animation:none}}.cc-glow{outline:2px solid rgba(252,173,15,.6)!important;outline-offset:3px;border-radius:99px;box-shadow:0 0 12px 3px rgba(252,173,15,.7)!important;animation:ccg 1.1s ease-in-out infinite}@keyframes ccg{50%{outline-color:#FCAD0F;outline-offset:4px;box-shadow:0 0 22px 8px rgba(252,173,15,.95)}}</style>';
       });
       h = h.replace(/(<img\b[^>]*?\ssrc=")([^"]+)(")/g, function (m, a, n, b) { return a + (assets[n] || n) + b; });
@@ -5019,6 +5019,8 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     t_cnav: 'اضغط على صفحة «تواصل معنا» في قائمة صفحات الموقع في الأعلى.',
     t_csrc: 'الكود البرمجي للصفحة على الجهة اليسرى تغيّر ليطابق صفحة تواصل معنا!\nابحث عن أي **تعليقات مخفية** في الكود البرمجي لهذه الصفحة (السطر الأخضر الذي يبدأ بـ `<!--`).',
     t_q: 'الآن تحدَّ نفسك وأجب عن «أسئلة التحدي» على يسار الشاشة. تجد الإجابات في الكود البرمجي للصفحات.',
+    t_q1: 'الآن أجب عن «أسئلة التحدي» على يسار الشاشة، واحداً بعد الآخر. أجب عن **السؤال الأول**. تجد الإجابة في الكود البرمجي للصفحة.',
+    t_q2: 'أحسنت! الآن أجب عن **السؤال الثاني**.', t_q3: 'أحسنت! الآن أجب عن **السؤال الثالث**.', t_q4: 'أحسنت! الآن أجب عن **السؤال الرابع**.',
     t_done: 'أحسنت! أنهيت التدريب.',
     c_start: 'اضغط هنا بزر الفأرة الأيمن',
     /* lesson popups (typed letter by letter, self-paced only) */
@@ -5029,7 +5031,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     p3_h: 'العنوان الرئيسي h1',
     p3: 'هذا السطر هو العنوان الرئيسي الظاهر للصفحة (Headline). `h1` تعني عنوان رئيسي.\n\nالكلمات المكتوبة بين `<h1>` و `</h1>` هي النص الكبير الذي تراه في أعلى الصفحة.',
     p4_h: 'الصورة img',
-    p4: '`img` تعني صورة (Image). هذا السطر هو الذي أظهر الصورة في الصفحة. المتصفح [[web]] يبحث عن ملف هذه الصورة ويعرضه لك.\n\nفي الكود البرمجي أسطر كثيرة ولكن لا تهم كثيرا لشخص يريد اختراق الموقع، سنتعلم أهم شيء يوجد في هذه الأكواد.',
+    p4: '`img` تعني صورة (Image). هذا السطر هو الذي يظهر الصورة في الصفحة. المتصفح [[web]] يبحث عن ملف هذه الصورة ويعرضه لك.\n\nفي الكود البرمجي أسطر كثيرة ولكن لا تهم كثيرا لشخص يريد اختراق الموقع، سنتعلم أهم شيء يوجد في هذه الأكواد.',
     p5_h: 'التعليقات',
     p5: 'الرمز `<!--` يبدأ التعليق (Comment) والرمز `-->` ينهيه. التعليقات لا تظهر عادةً في الصفحة، ولا نراها إلا إذا فتحنا الكود البرمجي للصفحة.\n\nيترك مبرمجو الموقع تعليقات ليتذكروا شيئاً سيعودون إليه، أو ليعطوا تعليمات للمبرمجين الآخرين على الموقع نفسه.\n\nالتعليقات المخفية من أهم الأشياء التي يبحث عنها الهاكر لأنها من الممكن أن تكون ثغرة داخل الموقع.\n\nلنرَ تعليقات صفحات أخرى.',
     p6_h: 'تعليق من مبرمج',
@@ -5048,7 +5050,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     r0_h: 'لغة HTML', r0: '- كل موقع إلكتروني مصنوع بلغة برمجية تسمى **HTML**، وهي أكواد برمجية (Code) يفهمها الحاسوب ويرسم لك الصفحة منها.',
     r1_h: 'فتح الكود البرمجي للصفحة', r1: '- الطريقة الأولى: اضغط بزر الفأرة الأيمن على أي مكان فارغ في الصفحة ثم اختر «عرض مصدر الصفحة (View page source)» من القائمة لفتح **الكود البرمجي للصفحة**.\n- طريقة أخرى: اضغط `Ctrl` و `U` معاً على لوحة المفاتيح.\n- يفتح الكود البرمجي فوراً بجانب الصفحة (الكود البرمجي على اليسار والصفحة على اليمين): حرّك الفأرة على مكونات الموقع في الجهة اليمنى لترى ما يقابلها من الكود البرمجي في الجهة اليسرى.',
     r2_h: 'العنوان الرئيسي `h1`', r2: '- السطر الذي يبدأ بـ `<h1>` هو **العنوان الرئيسي** الظاهر للصفحة (Headline). `h1` تعني عنوان رئيسي.\n- الكلمات بين `<h1>` و `</h1>` هي النص الكبير الذي نراه في أعلى الصفحة.',
-    r3_h: 'الصورة `img`', r3: '- `img` **تعني صورة** (Image). هذا السطر هو الذي أظهر الصورة في الصفحة.\n- المتصفح [[web]] يبحث عن ملف هذه الصورة ويعرضه لك.',
+    r3_h: 'الصورة `img`', r3: '- `img` **تعني صورة** (Image). هذا السطر هو الذي يظهر الصورة في الصفحة.\n- المتصفح [[web]] يبحث عن ملف هذه الصورة ويعرضه لك.',
     r4_h: 'التعليقات', r4: '- الرمز `<!--` يبدأ **التعليق** (Comment) والرمز `-->` ينهيه.\n- التعليقات لا تظهر عادةً في الصفحة، ولا نراها إلا إذا فتحنا الكود البرمجي للصفحة.\n- يترك مبرمجو الموقع تعليقات ليتذكروا شيئاً سيعودون إليه، أو ليعطوا تعليمات للمبرمجين الآخرين على الموقع نفسه.\n- **التعليقات المخفية** من أهم الأشياء التي يبحث عنها الهاكر لأنها من الممكن أن تكون **ثغرة** داخل الموقع.',
     r5_h: 'خطر التعليقات', r5: '- قد يترك المبرمج في التعليق اسم مستخدم وكلمة سر (Password) أو **معلومات سرية** عن الموقع.\n- أي شخص يفتح الكود البرمجي يستطيع قراءتها، حتى لو لم تظهر في الصفحة.'
   });
@@ -5062,9 +5064,9 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 
     CC.Q.init([
       { id: 'q1', q: iso(CC.t('q1')), answers: [SHOP.h1.home], check: function (v) { var f = function (s) { return String(s).replace(/<\/?h1>/gi, '').replace(/[.،!؟]+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/\s+/g, ' ').trim(); }; return f(v) === f(SHOP.h1.home); }, hint: iso(CC.t('q1h')) },
-      { id: 'q2', q: iso(CC.t('q2')), answers: [SHOP.img.home, 'nova-pro'], hint: iso(CC.t('q2h')) },
-      { id: 'q3', q: iso(CC.t('q3')), answers: [SHOP.dev, SHOP.manager, 'nawaf'], check: function (v) { var s = String(v).trim().replace(/^(إلى|الى)\s+/, ''); return s === SHOP.dev || s === SHOP.manager || /^nawaf( ahm[ae]d)?$/i.test(s); }, hint: iso(CC.t('q3h')) },
-      { id: 'q4', q: iso(CC.t('q4')), answers: [SHOP.pass], check: function (v) { return String(v).replace(/\s+/g, '').toLowerCase() === SHOP.pass.toLowerCase(); }, hint: iso(CC.t('q4h')) }
+      { id: 'q2', q: iso(CC.t('q2')), answers: [SHOP.img.home, 'nova-pro'], hint: iso(CC.t('q2h')), hidden: true },
+      { id: 'q3', q: iso(CC.t('q3')), answers: [SHOP.dev, SHOP.manager, 'nawaf'], check: function (v) { var s = String(v).trim().replace(/^(إلى|الى)\s+/, ''); return s === SHOP.dev || s === SHOP.manager || /^nawaf( ahm[ae]d)?$/i.test(s); }, hint: iso(CC.t('q3h')), hidden: true },
+      { id: 'q4', q: iso(CC.t('q4')), answers: [SHOP.pass], check: function (v) { return String(v).replace(/\s+/g, '').toLowerCase() === SHOP.pass.toLowerCase(); }, hint: iso(CC.t('q4h')), hidden: true }
     ]);
     [1, 2, 3].forEach(function (i) { L.step(i, 'idle'); });
     L.task('');
@@ -5132,7 +5134,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       } else if (phase === 'qs') {
         L.step(3, 'done');
         if (self) { await CC.popup(CC.t('p7_h'), CC.t('p7')); if (!ok()) return; }
-        L.task(CC.t('t_q'));
+        L.task(CC.t(qKey()));
         if (CC.Q.allDone()) CC.Q.onAll();
       }
     }
@@ -5172,7 +5174,13 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
         if (ok()) L.task(CC.t('t_done'));                                /* the end step (and the panel's celebration) only after «متابعة» on the card (Moaz 2026-11-13) */
       });
     };
-    CC.Q.onCorrect = function () { if (phaseIs('qs') && CC.Q.allDone()) CC.Q.onAll(); };   /* (onAll also fires from the panel; this covers answers given before the last step) */
+    /* the questions come one at a time, in order (Moaz 2026-12-13, EH2 lab 1 only): the next one appears when the one before is answered, and the step names it */
+    function qKey() { var ids = ['q1', 'q2', 'q3', 'q4']; for (var i = 0; i < ids.length; i++) if (!CC.Q.done[ids[i]]) return 't_q' + (i + 1); return 't_q'; }
+    CC.Q.onCorrect = function (id) {
+      var next = { q1: 'q2', q2: 'q3', q3: 'q4' }[id]; if (next) CC.Q.reveal(next);
+      if (!phaseIs('qs')) return;
+      if (CC.Q.allDone()) CC.Q.onAll(); else L.task(CC.t(qKey()));
+    };   /* (onAll also fires from the panel; this covers answers given before the last step) */
 
     /* ---- start ---- */
     CC.emit('step', { id: 'start' });
@@ -5495,12 +5503,12 @@ window.CC_MISSION = {"stages":[{"label":"الكود البرمجي للصفحة"
     return -1;
   }
   function drawTrack() {
-    if (!STAGES.length) { count.textContent = steps.length ? 'الخطوة ' + steps.length : ''; return; }
+    if (!STAGES.length) { count.textContent = steps.length ? 'المرحلة ' + steps.length : ''; return; }
     var s = Math.max(0, stage), segs = track.children;
     for (var i = 0; i < segs.length; i++) { segs[i].className = i < s || stage >= STAGES.length ? 'done' : i === s ? 'now' : ''; }
     count.innerHTML = '';
     if (stage >= STAGES.length) { count.textContent = (M && M.doneLabel) || 'أكملت جميع المهام'; return; }
-    count.appendChild(document.createTextNode('الخطوة ' + (s + 1) + ' من ' + STAGES.length));
+    count.appendChild(document.createTextNode('المرحلة ' + (s + 1) + ' من ' + STAGES.length));
     var b = document.createElement('span'); b.textContent = STAGES[s].label; count.appendChild(b);
   }
 

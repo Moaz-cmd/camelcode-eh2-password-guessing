@@ -5315,12 +5315,12 @@ window.CC_MISSION = {"plain":true,"stages":[{"label":"المرحلة الأول�
     return -1;
   }
   function drawTrack() {
-    if (!STAGES.length) { count.textContent = steps.length ? 'الخطوة ' + steps.length : ''; return; }
+    if (!STAGES.length) { count.textContent = steps.length ? 'المرحلة ' + steps.length : ''; return; }
     var s = Math.max(0, stage), segs = track.children;
     for (var i = 0; i < segs.length; i++) { segs[i].className = i < s || stage >= STAGES.length ? 'done' : i === s ? 'now' : ''; }
     count.innerHTML = '';
     if (stage >= STAGES.length) { count.textContent = (M && M.doneLabel) || 'أكملت جميع المهام'; return; }
-    count.appendChild(document.createTextNode('الخطوة ' + (s + 1) + ' من ' + STAGES.length));
+    count.appendChild(document.createTextNode('المرحلة ' + (s + 1) + ' من ' + STAGES.length));
     var b = document.createElement('span'); b.textContent = STAGES[s].label; count.appendChild(b);
   }
 
