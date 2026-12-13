@@ -5062,8 +5062,9 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     var st = { phase: 'open', busy: false, ending: false }, curPath = '/home', cue = true;
     CC.free = false;
 
+    window.__ccAllQ = true;     /* all four questions appear together at the last stage, not one by one (Moaz 2026-12-13, EH2 lab 1 only) */
     CC.Q.init([
-      { id: 'q1', q: iso(CC.t('q1')), answers: [SHOP.h1.home], check: function (v) { var f = function (s) { return String(s).replace(/<\/?h1>/gi, '').replace(/[.،!؟]+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/\s+/g, ' ').trim(); }; return f(v) === f(SHOP.h1.home); }, hint: iso(CC.t('q1h')) },
+      { id: 'q1', q: iso(CC.t('q1')), answers: [SHOP.h1.home], check: function (v) { var f = function (s) { return String(s).replace(/<\/?h1>/gi, '').replace(/[.،!؟]+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/\s+/g, ' ').trim(); }; return f(v) === f(SHOP.h1.home); }, hint: iso(CC.t('q1h')), hidden: true },
       { id: 'q2', q: iso(CC.t('q2')), answers: [SHOP.img.home, 'nova-pro'], hint: iso(CC.t('q2h')), hidden: true },
       { id: 'q3', q: iso(CC.t('q3')), answers: [SHOP.dev, SHOP.manager, 'nawaf'], check: function (v) { var s = String(v).trim().replace(/^(إلى|الى)\s+/, ''); return s === SHOP.dev || s === SHOP.manager || /^nawaf( ahm[ae]d)?$/i.test(s); }, hint: iso(CC.t('q3h')), hidden: true },
       { id: 'q4', q: iso(CC.t('q4')), answers: [SHOP.pass], check: function (v) { return String(v).replace(/\s+/g, '').toLowerCase() === SHOP.pass.toLowerCase(); }, hint: iso(CC.t('q4h')), hidden: true }
@@ -5134,6 +5135,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       } else if (phase === 'qs') {
         L.step(3, 'done');
         if (self) { await CC.popup(CC.t('p7_h'), CC.t('p7')); if (!ok()) return; }
+        ['q1', 'q2', 'q3', 'q4'].forEach(function (id) { CC.Q.reveal(id); });     /* all four questions appear together, now (Moaz 2026-12-13) */
         L.task(CC.t(qKey()));
         if (CC.Q.allDone()) CC.Q.onAll();
       }
@@ -5174,10 +5176,9 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
         if (ok()) L.task(CC.t('t_done'));                                /* the end step (and the panel's celebration) only after «متابعة» on the card (Moaz 2026-11-13) */
       });
     };
-    /* the questions come one at a time, in order (Moaz 2026-12-13, EH2 lab 1 only): the next one appears when the one before is answered, and the step names it */
+    /* the questions all appear at once after the last instruction (Moaz 2026-12-13, EH2 lab 1 only); the step names the first one not yet answered, in order */
     function qKey() { var ids = ['q1', 'q2', 'q3', 'q4']; for (var i = 0; i < ids.length; i++) if (!CC.Q.done[ids[i]]) return 't_q' + (i + 1); return 't_q'; }
     CC.Q.onCorrect = function (id) {
-      var next = { q1: 'q2', q2: 'q3', q3: 'q4' }[id]; if (next) CC.Q.reveal(next);
       if (!phaseIs('qs')) return;
       if (CC.Q.allDone()) CC.Q.onAll(); else L.task(CC.t(qKey()));
     };   /* (onAll also fires from the panel; this covers answers given before the last step) */
@@ -6545,6 +6546,7 @@ window.CC_MISSION = {"stages":[{"label":"الكود البرمجي للصفحة"
      our «data-1x1» marker (a lab-hidden row has «qhidden» but no marker), so we never reveal a question the lab is keeping
      hidden for its own flow, and we only ever hide a question that is currently visible. */
   setInterval(function () {
+    if (window.__ccAllQ) return;     /* a lab that wants every question visible at once (EH2 lab 1, Moaz 2026-12-13) sets this */
     var rows = [].slice.call(document.querySelectorAll('.qrow[data-id]'));
     var activePassed = false;
     rows.forEach(function (r) {
