@@ -5197,7 +5197,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       if (!ok() || !cue) return;
       var lap = document.querySelector('#laptop');
       if (CC.comment && lap && !lap.classList.contains('cc-web-shut') && P.spot()) {
-        setTimeout(function () { if (ok() && cue) CC.comment(CC.t('c_start'), true, { at: function () { var s = P.spot(); return s && s.getBoundingClientRect(); } }); }, 600);
+        setTimeout(function showSign() { if (!ok() || !cue) return; if (CC.stepTyping && CC.stepTyping()) { setTimeout(showSign, 150); return; } CC.comment(CC.t('c_start'), true, { at: function () { var s = P.spot(); return s && s.getBoundingClientRect(); } }); }, 600);     /* the sign waits until the instruction has finished typing (Moaz 2026-12-13, EH2 lab 1) */
         return;
       }
       setTimeout(startCues, 150);
