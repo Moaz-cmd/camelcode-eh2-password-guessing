@@ -5195,6 +5195,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     q1: 'ما هو اسم صاحب الحساب رقم 1002؟', q1h: '• افتح **المتصفح** [[web]] بالضغط عليه في أسفل شاشة الحاسوب.\n• في آخر رابط الموقع، غيّر رقم الحساب إلى 1002، ثم اضغط `Enter`.\n• انظر إلى «صاحب الحساب» في بطاقة الرصيد.\n• اكتب الاسم هنا للإجابة عن السؤال.',
     q2: 'كم الرصيد المتاح في الحساب رقم 1012؟', q2h: '• افتح **المتصفح** [[web]] بالضغط عليه في أسفل شاشة الحاسوب.\n• في آخر رابط الموقع، غيّر رقم الحساب إلى 1012، ثم اضغط `Enter`.\n• انظر إلى «الرصيد المتاح» في أعلى الصفحة.\n• اكتب الرصيد هنا للإجابة عن السؤال.',
     q3: 'كم حساباً وجدت أداة عدّاد بين 1000 و2000؟', q3h: '• افتح **شاشة الأوامر** [[term]].\n• انظر إلى السطر الأخير في نتيجة أداة عدّاد.\n• اكتب عدد الحسابات هنا للإجابة عن السؤال.',
+    q4: 'مهمة: حوّل مبلغ مالي من أحد الحسابات التي وجدتها إلى حسابك (1001).', q4h: '• افتح **المتصفح** [[web]] بالضغط عليه في أسفل شاشة الحاسوب.\n• اكتب في رابط الموقع رقم أحد الحسابات التي وجدتها، مثل 1002، ثم اضغط `Enter`.\n• في قسم «تحويل الأموال»، اكتب رقم حسابك 1001 في «إلى رقم الحساب».\n• اكتب 2000 في «المبلغ».\n• اضغط «تحويل».',     /* a task (Moaz 2026-11-27): done when any transfer from another account reaches 1001 */
     q_task_open: 'لم تُنجز بعد', q_task_ok: 'تمت المهمة',
     /* tokens explained under the command */
     tk_addad: 'اسم الأداة', tk_page: 'عنوان صفحة الحساب بدون الرقم الذي في آخره', tk_from: 'رقم البداية', tk_to: 'رقم النهاية', tk_clear: 'امسح الشاشة',
@@ -5312,11 +5313,13 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       { id: 'q1', q: iso(CC.t('q1')), answers: [BANK.q.owner1002, BANK.acc[1002].first], check: function (v) { var t = norm(v).replace(/[أإآ]/g, 'ا').toLowerCase(); return t === 'احمد يوسف' || t === 'احمد' || /^ahm[ae]d( y[ou]{1,2}s{1,2}[eiu]f)?$/.test(t); }, hint: iso(CC.t('q1h')) },
       { id: 'q2', q: iso(CC.t('q2')), answers: money(BANK.q.bal), check: function (v) { return CC.numMatch(v, BANK.q.bal) || CC.numMatch(v, BANK.acc[1012].bal); }, hint: iso(CC.t('q2h')) },
       { id: 'q3', q: iso(CC.t('q3')), answers: [String(FOUND)], check: function (v) { return CC.numMatch(v, FOUND) || digits(v).replace(/[^0-9]/g, '') === String(FOUND); }, hint: iso(CC.t('q3h')) },
+      /* the transfer task (Moaz 2026-11-27): appears once question 3 is answered; finished by the lab when money from another account reaches 1001 */
+      { id: 'q4', task: true, q: iso(CC.t('q4')), hint: iso(CC.t('q4h')), gate: false, hidden: true }
     ]);
 
     /* the three questions and the transfer task are the end of the lab: the moment all four are done it finishes */
     CC.Q.onAll = function () {
-      if (st.finishing || !['q1', 'q2', 'q3'].every(function (k) { return CC.Q.done[k]; })) return;
+      if (st.finishing || !['q1', 'q2', 'q3', 'q4'].every(function (k) { return CC.Q.done[k]; })) return;
       st.finishing = true;
       CC.sleep(900, g).then(function (k) {
         if (!k) { st.finishing = false; return; }
@@ -5583,9 +5586,14 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     /* 6. open the accounts the tool found, and answer the questions */
     L.el.classList.remove('off', 'glow'); idleQ(false);
     st.phase = 'questions'; CC.free = true; L.task(CC.t('t_q')); L.expl(''); L.enable(true);
+    var stolenT = function () { var m = BANK.moves.filter(function (x) { return x.from !== ME && x.to === ME; }); return m.length ? m[m.length - 1] : null; };
     if (!(await waitFor(function () { return !!CC.Q.done.q3; }))) return;
     if (!(await CC.sleep(700, g))) return;
 
+    /* 7. the transfer task (comment 7, Moaz 2026-11-27): it appears after question 3 with no instruction of its own (Moaz 2026-12-13); any transfer from another account into 1001 finishes it */
+    CC.Q.reveal('q4');
+    if (!(await waitFor(function () { return !!stolenT(); }))) return;
+    CC.Q.complete('q4');
     if (!['q1', 'q2'].every(function (k) { return CC.Q.done[k]; })) L.task(CC.t('t_q'));     /* questions 1 and 2 may still be open */
   }
 
