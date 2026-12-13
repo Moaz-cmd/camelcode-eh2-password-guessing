@@ -5293,7 +5293,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   async function press(sel, gen, ms) {
     var k = $('.ph-kb', S.root), b = k.querySelector((k.classList.contains('s') ? '.ph-kl.sym ' : '.ph-kl.let ') + sel);
     if (b) { b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); }
-    return nap(ms || 190, gen);
+    return nap(ms || 300, gen);     /* Saleh types a little slower (Moaz 2026-12-13): was 190 */
   }
   async function typeIn(doc, sel, text, gen) {
     var inp = doc.querySelector(sel); if (!inp) return true;
@@ -5301,11 +5301,11 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     for (var i = 0; i < text.length; i++) {
       var ch = text.charAt(i), low = ch.toLowerCase();
       var sym = KB_L.join('').indexOf(low) < 0 && ' ,.'.indexOf(ch) < 0, now = $('.ph-kb', S.root).classList.contains('s');
-      if (sym !== now) { if (!(await press(sym ? '.sym' : '.abc', gen, 230))) return false; layer(sym); }
+      if (sym !== now) { if (!(await press(sym ? '.sym' : '.abc', gen, 340))) return false; layer(sym); }
       if (!(await press('[data-k="' + (ch === '"' ? '&quot;' : low.replace(/\\/g, '\\\\')) + '"]', gen))) return false;
       inp.value = text.slice(0, i + 1);
     }
-    if ($('.ph-kb', S.root).classList.contains('s')) { if (!(await press('.abc', gen, 200))) return false; layer(false); }
+    if ($('.ph-kb', S.root).classList.contains('s')) { if (!(await press('.abc', gen, 300))) return false; layer(false); }
     return true;
   }
 
