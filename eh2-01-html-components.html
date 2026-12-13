@@ -5062,6 +5062,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     var st = { phase: 'open', busy: false, ending: false }, curPath = '/home', cue = true;
     CC.free = false;
 
+    window.__ccQAfterTyping = true;     /* the questions panel slides open only once the last instruction has finished typing (Moaz 2026-12-13, EH2 lab 1 only) */
     window.__ccAllQ = true;     /* all four questions are visible together, not one by one (Moaz 2026-12-13, EH2 lab 1 only) */
     CC.Q.init([
       { id: 'q1', q: iso(CC.t('q1')), answers: [SHOP.h1.home], check: function (v) { var f = function (s) { return String(s).replace(/<\/?h1>/gi, '').replace(/[.،!؟]+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/\s+/g, ' ').trim(); }; return f(v) === f(SHOP.h1.home); }, hint: iso(CC.t('q1h')) },
@@ -6904,8 +6905,8 @@ window.CC_MISSION = {"stages":[{"label":"الكود البرمجي للصفحة"
     }
     h.addEventListener('mouseenter', function(){ setOpen(true); });   /* hover opens and keeps it open; click the tab to close (Farhan 2026-11-10) */
     qp.addEventListener('mouseenter', function(){ setOpen(true); });
-    var toQ = function () { if (CC.panelTab) CC.panelTab('q'); setOpen(true); };
-    if (curT) new MutationObserver(function () { var t = curT.textContent; if (t.indexOf(CC.t('q_h')) !== -1 || /أجب عن/.test(t)) toQ(); }).observe(curT, { childList: true, subtree: true, characterData: true });   /* open the panel only when the step says «أجب عن (السؤال)», not a bare «أجب عليها» about the tool's own prompts (Moaz 2026-11-21) */
+    var qWait = null; var toQ = function () { if (CC.panelTab) CC.panelTab('q'); setOpen(true); };
+    if (curT) new MutationObserver(function () { var t = curT.textContent; if (t.indexOf(CC.t('q_h')) !== -1 || /أجب عن/.test(t)) { if (window.__ccQAfterTyping) { clearTimeout(qWait); qWait = setTimeout(function wait() { if (CC.stepTyping && CC.stepTyping()) { qWait = setTimeout(wait, 150); return; } toQ(); }, 150); } else toQ(); } }).observe(curT, { childList: true, subtree: true, characterData: true });   /* open the panel only when the step says «أجب عن (السؤال)», not a bare «أجب عليها» about the tool's own prompts (Moaz 2026-11-21) */
     /* a new question scrolls into view inside the panel (Moaz 2026-11-12): after the panel has opened, its top sits 13px below the panel's top */
     var scrollT = null;
     function scrollToRow(r) {
@@ -7892,7 +7893,7 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
       while the symbols <!-- and --> stay where code puts them. */
 (function () {
   'use strict';
-  var FOCUS = { h1: 1, img: 1 }, lastDoc = null, wasLocked = false;
+  var FOCUS = { h1: 1, img: 1 }, lastDoc = null, wasLocked = false, lockKey = null;
   function q(s) { return document.querySelector(s); }
   function code() { return q('#laptop .br-code'); }
   function glowRow() { var c = code(), r = c && c.querySelector('.ln.glow'); return r && FOCUS[r.getAttribute('data-m')] ? r : null; }
@@ -7947,9 +7948,9 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
     if (row) {
       wasLocked = true;
       if (c) [].forEach.call(c.querySelectorAll('.ln.hv, .ln.hv2'), function (r) { r.classList.remove('hv', 'hv2'); });
-      if (d && d.body && !d.querySelector('.cc-hl')) row.dispatchEvent(new MouseEvent('mouseenter'));     /* the lab's own link: this line's element lights up on the page */
+      var key = row.getAttribute('data-m') + ':' + row.getAttribute('data-i'); if (d && d.body && (lockKey !== key || !d.querySelector('.cc-hl'))) { lockKey = key; row.dispatchEvent(new MouseEvent('mouseenter')); }     /* the lab's own link: this line's element lights up on the page */
     } else if (wasLocked) {
-      wasLocked = false;
+      wasLocked = false; lockKey = null;
       var any = c && c.querySelector('.ln'); if (any) any.dispatchEvent(new MouseEvent('mouseleave'));     /* the step is over: the page highlight is released */
     }
   }, 200);
