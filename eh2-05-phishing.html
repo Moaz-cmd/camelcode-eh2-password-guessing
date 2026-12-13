@@ -5927,16 +5927,16 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       /* a field is done only when the student has finished typing in it: the whole suggested text, or he left the field, or 2 s without a key
          (Moaz 2026-11-24: the subject step used to end after 3 letters, while he was still typing) */
       var settled = function (x, full) { return x.value.trim() === full || document.activeElement !== x || Date.now() - (MAIL.typedAt || 0) > 2000; };
-      var suOk = function () { var x = fld('.ml-subj'); return st.sent || (!!x && x.value.trim().length >= 3 && settled(x, H_SUBJ)); };
-      var boOk = function () { var x = fld('.ml-body'); return st.sent || (!!x && x.value.trim().length >= 10 && settled(x, H_BODY)); };
+      var suOk = function () { var x = fld('.ml-subj'); return st.sent || (!!x && x.value.trim().length >= 3); };     /* any subject: the student goes on with «متابعة», not by typing a fixed sentence (Moaz 2026-12-13) */
+      var boOk = function () { var x = fld('.ml-body'); return st.sent || (!!x && x.value.trim().length >= 10); };     /* any text: «متابعة», not a fixed sentence (Moaz 2026-12-13) */
       var lkOk = function () { return st.sent || !!MAIL.link; };
       var insOpen = function () { var x = fld('.ml-ins'); return !!x && !x.hidden; };
       if (!toOk()) { copyBtn = { text: SALEH, label: 'نسخ البريد', field: '.ml-to' }; L.task(CC.t('t_to')); hints.push(fieldHint(fld('.ml-to'), SALEH)); guideFld('.ml-to', function () { var x = fld('.ml-to'); return !!x && (document.activeElement === x || !!x.value); }); if (!(await until(toOk))) return;
         copyBtn = null; CC.guide.hide(); if (!st.sent && !(await CC.stepWait(g))) return; }     /* the address is right: «متابعة» before the subject (Moaz 2026-11-24) */
       CC.guide.hide();
-      if (!suOk()) { L.task(CC.t('t_subj')); hints.push(fieldHint(fld('.ml-subj'), H_SUBJ)); guideFld('.ml-subj', function () { var x = fld('.ml-subj'); return !!x && (document.activeElement === x || !!x.value); }); if (!(await until(suOk))) return; }
+      if (!suOk()) { L.task(CC.t('t_subj')); hints.push(fieldHint(fld('.ml-subj'), H_SUBJ)); guideFld('.ml-subj', function () { var x = fld('.ml-subj'); return !!x && (document.activeElement === x || !!x.value); }); if (!(await until(suOk))) return; CC.guide.hide(); if (!st.sent && !(await CC.stepWait(g))) return; }
       CC.guide.hide();
-      if (!boOk() && !MAIL.link) { L.task(CC.t('t_body')); hints.push(fieldHint(fld('.ml-body'), H_BODY)); guideFld('.ml-body', function () { var x = fld('.ml-body'); return !!x && (document.activeElement === x || !!x.value); }); if (!(await until(function () { return boOk() || lkOk(); }))) return; }
+      if (!boOk() && !MAIL.link) { L.task(CC.t('t_body')); hints.push(fieldHint(fld('.ml-body'), H_BODY)); guideFld('.ml-body', function () { var x = fld('.ml-body'); return !!x && (document.activeElement === x || !!x.value); }); if (!(await until(function () { return boOk() || lkOk(); }))) return; CC.guide.hide(); if (!st.sent && !MAIL.link && !(await CC.stepWait(g))) return; }
       CC.guide.hide();
       /* the link on its own line: «إدراج رابط», paste, «إدراج» (Farhan's comment 7, Moaz 2026-11-28) */
       if (!lkOk()) {
