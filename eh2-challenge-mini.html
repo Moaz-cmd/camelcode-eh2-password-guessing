@@ -5864,7 +5864,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
         if (want >= 2) CC.Q.reveal('q5');     /* the password question shows as soon as every information question is answered (Moaz 2026-11-28) */
         L.task(CC.t(want === 2 ? 't_goal2' : 't_goal3')); L.expl('');
       }
-      if (st.loggedIn) CC.Q.reveal('q6');
+      if (CC.Q.done.q5) CC.Q.reveal('q6');   /* the last question (number 7 on the panel) appears once the password question is answered (Moaz 2026-12-13) */
     }
     /* the instruction always follows the real state (Moaz 2026-11-25: it must never lag behind what the student has already done), so it is also
        re-checked every half second, not only when an event happens */
