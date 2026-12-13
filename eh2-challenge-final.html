@@ -7956,6 +7956,17 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
 .cs .cs-err.fx-cb-host .hlp{direction:rtl;text-align:right;padding:2px 0 4px}
 .cs .cs-err.fx-cb-host .hlp .hl-t{color:#fbbf24;font-weight:800;margin:0 8px 12px;font-size:calc(var(--t,13px) * .95)!important}
 
+/* the note taker (Moaz 2026-12-13, EH2 final challenge): a blank notebook above the instruction. It is only a notepad: nothing is checked and it never changes the lab. */
+.cc-notes{flex:none;margin:12px 14px 0;border-radius:var(--r-m);background:#fff;color:var(--navy);box-shadow:0 14px 30px -14px rgba(0,0,0,.55);overflow:hidden;order:0}
+.cc-notes-h{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;border:0;background:#FFF1D2;color:var(--navy);font:800 calc(var(--t) * .95) var(--f-ui,inherit);cursor:pointer;text-align:start}
+.cc-notes-h svg{width:20px;height:20px;flex:none}
+.cc-notes-h span{flex:1}
+.cc-notes-h i{font-style:normal;transition:transform .2s}
+.cc-notes.shut .cc-notes-h i{transform:rotate(180deg)}
+.cc-notes-b{padding:12px 14px 14px}
+.cc-notes.shut .cc-notes-b{display:none}
+.cc-notes-b textarea{box-sizing:border-box;display:block;width:100%;min-height:110px;resize:vertical;padding:8px 10px;border:1.5px solid #C9D5E6;border-radius:8px;font:600 calc(var(--t) * .95) var(--f-ui,inherit);line-height:1.5;color:var(--navy);background:#fff;outline:none}
+.cc-notes-b textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(252,173,15,.25)}
 </style>
 <script id="cc-touches-js">
 /* Farhan's shared add-on for every lab (see os.css). Hover-peek was removed 2026-12-04: an app's window comes to the
@@ -9084,6 +9095,31 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
   }, true);
 })();
 
+/* the note taker (Moaz 2026-12-13, EH2 final challenge): one blank notebook above the instruction; the student writes whatever he wants.
+   It stays until the lab restarts. Nothing here is checked and nothing here guides him. */
+(function () {
+  var CC = window.CC; if (!CC) return;
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg>';
+  var box = null;
+  function build(feed) {
+    var cur = feed.querySelector('.cc-cur'); if (!cur) return false;
+    box = document.createElement('section'); box.className = 'cc-notes'; box.setAttribute('aria-label', 'دفتر الملاحظات');
+    box.innerHTML = '<button type="button" class="cc-notes-h" aria-expanded="true">' + ICON + '<span>دفتر الملاحظات</span><i aria-hidden="true">▾</i></button><div class="cc-notes-b"><textarea rows="6" autocomplete="off" spellcheck="false" aria-label="دفتر الملاحظات"></textarea></div>';
+    feed.insertBefore(box, cur);
+    var h = box.querySelector('.cc-notes-h');
+    h.onclick = function () { var s = box.classList.toggle('shut'); h.setAttribute('aria-expanded', s ? 'false' : 'true'); };
+    box.querySelector('textarea').addEventListener('keydown', function (e) { e.stopPropagation(); });
+    return true;
+  }
+  function clear() { if (box) box.querySelector('textarea').value = ''; }
+  var tries = 0, iv = setInterval(function () {
+    var feed = document.querySelector('.cc-feed');
+    if (feed && build(feed)) {
+      clearInterval(iv);
+      if (typeof CC.restart === 'function') { var r = CC.restart; CC.restart = function () { clear(); return r.apply(this, arguments); }; }   /* a restart or mode switch starts with an empty notebook */
+    } else if (++tries > 100) clearInterval(iv);
+  }, 100);
+})();
 </script>
 <!--/cc-touches-->
 </body>
