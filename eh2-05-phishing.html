@@ -4860,7 +4860,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
    (labs/eh2/04-account-pages/site.js: its icons and CSS are copied unchanged). This lab's own parts: a public login page (/login, username and
    password, no code step: Moaz 2026-11-24), the account of the CamelCode store manager «صالح سعيد التميمي» (/home), a transfer page with his
    beneficiaries (/transfer) and the receipt (/done). The fake copy of /login that the tool sinnara makes is drawn from the same code on the victim's
-   phone (CC.bank.loginHtml, CC.bank.css) at https://bank-verify.example/login, a reserved .example address. The same copy opens in the hacker's
+   phone (CC.bank.loginHtml, CC.bank.css) at https://bank-security-alert.example/login, a reserved .example address. The same copy opens in the hacker's
    browser when the student opens the link from the terminal (CC.site.hosts, Farhan's comment 2, Moaz 2026-11-28).
    Everything is static (fixed dates, no counters). Every form works (no dead field). No copyright line and no «secure» badge (DESIGN.md section 39). */
 (function () {
@@ -4870,7 +4870,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   var BANK = CC.bank = {
     name: 'البنك الإلكتروني',
     host: 'bank.example',
-    fake: 'bank-verify.example',                       /* the address of the copy: short, like the bank's but another site (Farhan's comment 2, Moaz 2026-11-28) */
+    fake: 'bank-security-alert.example',                       /* the address of the copy: the bank's name plus a warning word, another site (Farhan's comment 2, Moaz 2026-11-28) */
     email: 'support@bank.example', phone: '+974 0000 0000',
     user: 'saltamimi', pass: 'desert#falcon2291',     /* lowercase (Moaz 2026-11-24) */  /* strong, not common, unrelated to his OSINT details (Moaz 2026-11-24) */
     acc: { name: 'صالح سعيد التميمي', first: 'صالح', num: '2047 5513', bal: 48350, card: '6614', since: '2012', branch: 'الفرع الرئيسي',     /* balance pending */
@@ -5144,7 +5144,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       return null;
     }
   };
-  /* the fake copy at bank-verify.example, opened in the hacker's browser from the link in the terminal (Farhan's comment 2, Moaz 2026-11-28):
+  /* the fake copy at bank-security-alert.example, opened in the hacker's browser from the link in the terminal (Farhan's comment 2, Moaz 2026-11-28):
      the bank's own login page; sending it only answers with the «technical error» (the lab is about what the victim types, not the hacker) */
   CC.site.hosts[BANK.fake] = {
     css: CSS, notFound: PLAIN_NF, notFoundTitle: BANK.name, redirects: { '/': '/login' },
@@ -5159,7 +5159,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 /* EH2 lab 5: Saleh's PHONE (the victim), shown beside the hacker's laptop only while he reads the email (Farhan's comment 8, Moaz 2026-11-28:
    a phone, so the hacker's laptop keeps its size; the opening must look real). It replaces the laptop of 2026-11-24.
    1. His home screen (apps, a dock). 2. A notification of the new email slides down; his finger taps it. 3. The mail app opens on the email the
-   student wrote: the text, then the link on its own line, blue. 4. He taps the link: the browser opens https://bank-verify.example/login, the
+   student wrote: the text, then the link on its own line, blue. 4. He taps the link: the browser opens https://bank-security-alert.example/login, the
    fake copy drawn from the bank's own page code (CC.bank.loginHtml + CC.bank.css) at a phone's width. 5. He taps «اسم المستخدم»: the keyboard
    slides up and types his username key by key, then his password (dots; «?123» for digits and «#»). 6. The keyboard goes down, he taps
    «تسجيل الدخول», and the copy answers «حدث خطأ تقني». Then the phone leaves. Everything is fictional; the time on the phone is fixed. */
@@ -5360,7 +5360,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
 /* Lab EH2-05: التصيد الاحتيالي (Phishing) (13-17), rebuilt 2026-11-24, Farhan's review 2026-11-28 (Moaz). With the CamelCode security team's permission, the student tests
    whether «صالح سعيد التميمي», the manager of the CamelCode store (the OSINT and password generator labs), notices a fake email.
    1. The browser opens on the bank's login page (bank.example/login, site.js: the EH2 lab 4 bank).
-   2. The tool sinnara (`sinnara bank.example/login`, one argument) copies that page and prints the link https://bank-verify.example/login
+   2. The tool sinnara (`sinnara bank.example/login`, one argument) copies that page and prints the link https://bank-security-alert.example/login
       (blue and clickable: «فتح الرابط في المتصفح» shows the copy in a new tab). Its output is in Arabic, values in English.
    3. The email app «البريد» on the hacker's laptop: the student types Saleh's address, a subject and the text himself (faint typing hints),
       pretending to be the bank («حسابك تعرّض للاختراق، غيّر كلمة السر فوراً»), puts the link on its own line with «إدراج رابط», and presses «إرسال».
@@ -5378,7 +5378,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     return s.replace(/(?:-{1,2}|~|<)?[A-Za-z0-9](?:[A-Za-z0-9 ._\-\/~+<>@#']*[A-Za-z0-9_\/~>])?/g, function (m) { return '⁦' + m.replace(/ /g, ' ') + '⁩'; });
   }
 
-  var LOGIN = BANK.host + '/login', FAKE = BANK.fake + '/login', FAKE_URL = 'https://' + FAKE, EX = 'sinnara ' + LOGIN;
+  var LOGIN = BANK.host + '/login', FAKE = BANK.fake + '/login', FAKE_URL = FAKE, EX = 'sinnara ' + LOGIN;
   /* the sender: the display name says «البنك الإلكتروني», the address gives it away: a free mail service, numbers, not bank.example
      (Farhan's comment 5, Moaz 2026-11-28: it must look suspicious). Saleh's address is saltamimi in every EH2 lab (Moaz 2026-11-28). */
   var SALEH = 'saltamimi@camelcode.shop', FROM_N = BANK.name, FROM_A = 'bank.security.team77@mail.example';
@@ -5509,7 +5509,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       '<label class="ml-r"><span>' + CC.S.ar.ml_subj + '</span><input class="ml-subj" autocomplete="off" spellcheck="false"></label>' +
       '<textarea class="ml-body" spellcheck="false" aria-label="' + CC.S.ar.ml_body + '"></textarea>' +
       '<div class="ml-lk" hidden><a class="ml-a" dir="ltr"></a><button type="button" class="ml-lk-x" aria-label="' + CC.S.ar.ml_lk_x + '" title="' + CC.S.ar.ml_lk_x + '">✕</button></div>' +
-      '<div class="ml-ins" hidden><span>' + CC.S.ar.ml_lk_l + '</span><input class="ml-url" dir="ltr" placeholder="https://" autocomplete="off" spellcheck="false"><button type="button" class="ml-ok">' + CC.S.ar.ml_lk_ok + '</button></div>' +
+      '<div class="ml-ins" hidden><span>' + CC.S.ar.ml_lk_l + '</span><input class="ml-url" dir="ltr" placeholder="" autocomplete="off" spellcheck="false"><button type="button" class="ml-ok">' + CC.S.ar.ml_lk_ok + '</button></div>' +
       '<div class="ml-foot"><button type="button" class="ml-lkb">' + LKIC + '<span>' + CC.S.ar.ml_lk + '</span></button><span class="ml-err" role="alert"></span><button type="button" class="ml-send">' + CC.S.ar.ml_send + '</button></div></div>',
     init: function (w) { MAIL.win = w; if (MAIL.bind) MAIL.bind(w); }
   }];
@@ -6022,7 +6022,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
   try { localStorage.setItem(key, JSON.stringify(now)); } catch (e) {}
   src = src.replace(new RegExp(R.join('|'), 'g'), function (m) { return map.hasOwnProperty(m) ? map[m] : m; });
   var s = document.createElement('script'); s.textContent = src; document.body.appendChild(s); s.parentNode.removeChild(s);
-})([{"rx":"since: '2012', branch: 'الفرع الرئيسي'|bank-verify\\.example|desert#falcon2291","sets":[["bank-verify.example"],["bank-secure.example"],["bank-online.example"],["bank-login.example"]]},{"rx":"(?!)","sets":[["desert#falcon2291"],["ocean#tiger4406"],["storm#eagle7318"],["cedar#lion5082"]]},{"rx":"(?!)","sets":[["since: '2012', branch: 'الفرع الرئيسي'"],["since: '2009', branch: 'الفرع الرئيسي'"],["since: '2015', branch: 'الفرع الرئيسي'"],["since: '2017', branch: 'الفرع الرئيسي'"]]}], "05-phishing");
+})([{"rx":"since: '2012', branch: 'الفرع الرئيسي'|bank-security-alert\\.example|desert#falcon2291","sets":[["bank-security-alert.example"],["bank-alert-center.example"],["bank-account-alert.example"],["bank-security-team.example"]]},{"rx":"(?!)","sets":[["desert#falcon2291"],["ocean#tiger4406"],["storm#eagle7318"],["cedar#lion5082"]]},{"rx":"(?!)","sets":[["since: '2012', branch: 'الفرع الرئيسي'"],["since: '2009', branch: 'الفرع الرئيسي'"],["since: '2015', branch: 'الفرع الرئيسي'"],["since: '2017', branch: 'الفرع الرئيسي'"]]}], "05-phishing");
 </script>
 <script id="cc-addon">
 window.CC_MISSION = {"stages":[{"label":"الصفحة المزيفة","keys":["t_look","t_sinnara","t_link"]},{"label":"الرسالة","keys":["t_mail","t_to","t_subj","t_body","t_ins","t_send"]},{"label":"الضحية","keys":["t_watch","t_caught","t_ans1"]},{"label":"حساب البنك","keys":["t_login","t_transfer","t_q"]}],"doneKey":"t_done","doneLabel":"أكملت جميع المهام","ordinals":[],"coach":[],"openBrowser":"سنصنع **صفحة تسجيل دخول مزيفة** تشبه صفحة **البنك الإلكتروني**، ونرسل رابطها إلى **صالح** مدير **متجر كاملكود**، لنتحكم بحسابه في البنك. افتح **المتصفح** [[web]] في أسفل شاشة الحاسوب لترى صفحة **تسجيل الدخول** في البنك.","openBrowserTip":"افتح المتصفح لتصل إلى موقع البنك","openTerminal":"افتح **شاشة الأوامر** [[term]] في أسفل شاشة الحاسوب، لنشغّل **أداة صنّارة**."};
