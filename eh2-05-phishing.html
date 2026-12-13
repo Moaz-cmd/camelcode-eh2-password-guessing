@@ -5363,7 +5363,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
    2. The tool sinnara (`sinnara bank.example/login`, one argument) copies that page and prints the link https://bank-security-alert.example/login
       (blue and clickable: «فتح الرابط في المتصفح» shows the copy in a new tab). Its output is in Arabic, values in English.
    3. The email app «البريد» on the hacker's laptop: the student types Saleh's address, a subject and the text himself (faint typing hints),
-      pretending to be the bank («حسابك تعرّض للاختراق، غيّر كلمة السر فوراً»), puts the link on its own line with «إدراج رابط», and presses «إرسال».
+      pretending to be the bank («حسابك تعرّض للاختراق، غيّر كلمة السر فوراً»), copies the link from the terminal, pastes it into the text (Ctrl+V), and presses «إرسال».
    4. Saleh's phone appears beside the hacker's laptop (victim.js): a notification, he taps it, reads the email, taps the link, types his username
       and password on the phone's keyboard, and gets «حدث خطأ تقني». sinnara prints the details at once and saves them in account.txt on the Desktop.
    5. The student signs in to the real bank with them (no code step) and transfers money to one of Saleh's beneficiaries.
@@ -5399,14 +5399,12 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     vl_mail: 'البريد', vl_to: 'إلى:', vl_now: 'الآن', vl_inbox: 'البريد الوارد', vl_back: 'رجوع',
     /* the mail app on the hacker's laptop */
     ml_name: 'البريد', ml_from: 'من:', ml_to: 'إلى:', ml_subj: 'الموضوع:', ml_body: 'نص الرسالة', ml_send: 'إرسال', ml_sent: 'تم إرسال الرسالة إلى',
-    ml_lk: 'إدراج رابط', ml_lk_l: 'الرابط:', ml_lk_ok: 'إدراج', ml_lk_x: 'حذف الرابط',
-    ml_e_badlink: 'هذا ليس رابط الصفحة المزيفة. الرابط الصحيح هو ' + FAKE_URL,
     ln_open: 'فتح الرابط في المتصفح', ln_copy: 'نسخ الرابط', ln_done: 'تم النسخ',
     ml_e_to: 'اكتب البريد الإلكتروني لصالح في خانة «إلى».',
     ml_e_who: 'هذا ليس البريد الإلكتروني لصالح التميمي. بريده هو ' + SALEH,
     ml_e_subj: 'اكتب موضوع الرسالة.',
     ml_e_body: 'اكتب نص الرسالة أولاً.',
-    ml_e_link: 'أضف رابط الصفحة المزيفة ' + FAKE_URL + ' بزر «إدراج رابط»، حتى يضغط عليه صالح.',
+    ml_e_link: 'ألصق رابط الصفحة المزيفة ' + FAKE_URL + ' في نص الرسالة، حتى يضغط عليه صالح.',
     ml_e_tool: 'شغّل أداة صنّارة أولاً، لتصنع الصفحة المزيفة ورابطها.',
     /* questions panel */
     q_h: 'أسئلة التحدي', q_prog: '{n} من {t}', q_ph: 'اكتب إجابتك هنا', q_send: 'تحقق', q_hint: 'تلميح',
@@ -5425,7 +5423,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     t_to: 'اضغط على خانة **إلى**، واكتب البريد الإلكتروني لصالح: `' + SALEH + '`.',
     t_subj: 'اكتب عنوان الإيميل في خانة **الموضوع**، مثل: «' + H_SUBJ + '».',     /* Moaz 2026-11-24 */
     t_body: 'اكتب **نص الرسالة** في المساحة الكبيرة تحت الموضوع، وتظاهر أنك البنك، وأخبر صالح أن حسابه تعرّض للاختراق وأن عليه تغيير كلمة السر فوراً.',     /* Moaz 2026-11-24 */
-    t_ins: 'أضف الرابط الذي صنعته أداة صنّارة في سطر مستقل تحت النص: اضغط زر **إدراج رابط** أسفل الرسالة، ثم اضغط «نسخ الرابط» بجانب `' + FAKE_URL + '` والصقه في خانة الرابط (Ctrl+V)، ثم اضغط إدراج.',     /* Farhan's comment 7 (Moaz 2026-11-28) */
+    t_ins: 'أضف الرابط الذي صنعته أداة صنّارة في نص الرسالة: اضغط «نسخ الرابط» بجانب `' + FAKE_URL + '`، ثم اضغط داخل نص الرسالة تحت كلامك والصق الرابط (Ctrl+V).',
     t_send: 'اقرأ رسالتك مرة أخرى وتأكد من صياغتها، ثم اضغط زر **إرسال**.',     /* Moaz 2026-11-24 */
     t_watch: 'انظر إلى **هاتف صالح** بجانب حاسوبك: وصلته رسالتك!\nشاهد ماذا يفعل، وانظر إلى شاشة الأوامر [[term]] في نفس الوقت.',
     t_caught: 'لاحظ: ظهرت معلومات حساب البنك الخاص بصالح في نتيجة أداة صنّارة بعد أن كتبها في الصفحة المزيفة، وحفظت الأداة معلومات الحساب في الملف `account.txt` على سطح المكتب. أما صالح فظهرت له رسالة خطأ تقني لخداعه، فلم ينتبه لشيء!',     /* Moaz 2026-11-24 */
@@ -5508,9 +5506,7 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       '<label class="ml-r"><span>' + CC.S.ar.ml_to + '</span><input class="ml-to" dir="ltr" autocomplete="off" spellcheck="false"></label>' +
       '<label class="ml-r"><span>' + CC.S.ar.ml_subj + '</span><input class="ml-subj" autocomplete="off" spellcheck="false"></label>' +
       '<textarea class="ml-body" spellcheck="false" aria-label="' + CC.S.ar.ml_body + '"></textarea>' +
-      '<div class="ml-lk" hidden><a class="ml-a" dir="ltr"></a><button type="button" class="ml-lk-x" aria-label="' + CC.S.ar.ml_lk_x + '" title="' + CC.S.ar.ml_lk_x + '">✕</button></div>' +
-      '<div class="ml-ins" hidden><span>' + CC.S.ar.ml_lk_l + '</span><input class="ml-url" dir="ltr" placeholder="" autocomplete="off" spellcheck="false"><button type="button" class="ml-ok">' + CC.S.ar.ml_lk_ok + '</button></div>' +
-      '<div class="ml-foot"><button type="button" class="ml-lkb">' + LKIC + '<span>' + CC.S.ar.ml_lk + '</span></button><span class="ml-err" role="alert"></span><button type="button" class="ml-send">' + CC.S.ar.ml_send + '</button></div></div>',
+      '<div class="ml-foot"><span class="ml-err" role="alert"></span><button type="button" class="ml-send">' + CC.S.ar.ml_send + '</button></div></div>',
     init: function (w) { MAIL.win = w; if (MAIL.bind) MAIL.bind(w); }
   }];
 
@@ -5591,7 +5587,6 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
         b.classList.add('ok'); b.innerHTML = LINK_OK + '<span>تم النسخ</span>';
         setTimeout(function () { if (b.isConnected) { b.classList.remove('ok'); b.innerHTML = LINK_IC + '<span>' + want.label + '</span>'; } }, 1500);
         setTimeout(function () {
-          var ins = document.querySelector('.cc-win-mail .ml-ins'); if (want.field === '.ml-url' && ins && !MAIL.link) ins.hidden = false;     /* the link box opens, ready to paste */
           var box = document.querySelector('.cc-win-mail ' + want.field); if (box && !box.readOnly) box.focus();
         }, 150);   /* after the copy (its fallback selects a hidden box for a moment) */
       });
@@ -5702,23 +5697,8 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
     }
     MAIL.bind = function (w) {
       var to = w.querySelector('.ml-to'), su = w.querySelector('.ml-subj'), bo = w.querySelector('.ml-body');
-      var ur = w.querySelector('.ml-url'), ins = w.querySelector('.ml-ins'), lk = w.querySelector('.ml-lk');
-      [to, su, bo, ur].forEach(function (x) { x.addEventListener('keydown', function (e) { e.stopPropagation(); }); x.addEventListener('input', function () { MAIL.typedAt = Date.now(); var e = fld('.ml-err'); if (e) e.textContent = ''; }); });
-      /* «إدراج رابط» (Farhan's comment 7, Moaz 2026-11-28): the link sits on its own line under the text, blue like a link, never typed inside the Arabic */
-      function showLink() { lk.hidden = !MAIL.link; w.querySelector('.ml-a').textContent = MAIL.link; if (MAIL.link) ins.hidden = true; }
-      function insert() {
-        var v = clean(ur.value).trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
-        if (!v) { ur.focus(); return; }
-        if (!st.link) return mailErr(CC.t('ml_e_tool'));
-        if (v !== FAKE && v !== BANK.fake) return mailErr(CC.t('ml_e_badlink'));
-        MAIL.link = FAKE_URL; ur.value = ''; showLink();
-      }
-      w.querySelector('.ml-lkb').onclick = function () { if (st.sent) return; ins.hidden = false; setTimeout(function () { ur.focus(); }, 30); };
-      w.querySelector('.ml-ok').onclick = insert;
-      ur.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); insert(); } });
-      w.querySelector('.ml-lk-x').onclick = function () { if (st.sent) return; MAIL.link = ''; showLink(); };
-      showLink();
-      if (st.sent) { to.value = SALEH; su.value = MAIL.subj || ''; bo.value = MAIL.body || ''; sentState(w); return; }
+      [to, su, bo].forEach(function (x) { x.addEventListener('keydown', function (e) { e.stopPropagation(); }); x.addEventListener('input', function () { MAIL.typedAt = Date.now(); var e = fld('.ml-err'); if (e) e.textContent = ''; }); });
+      if (st.sent) { to.value = SALEH; su.value = MAIL.subj || ''; bo.value = MAIL.body ? MAIL.body + '\n' + MAIL.link : ''; sentState(w); return; }
       w.querySelector('.ml-send').onclick = function () {
         if (st.sent) return;
         var a = clean(to.value).trim().toLowerCase(), s = su.value.trim(), b = clean(bo.value).trim();
@@ -5726,12 +5706,13 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
         if (a !== SALEH) return mailErr(CC.t('ml_e_who'));
         if (!s) return mailErr(CC.t('ml_e_subj'));
         if (!st.link) return mailErr(CC.t('ml_e_tool'));
-        /* a link pasted into the text itself still counts: it moves to its own line (and never shows twice) */
+        /* the link is pasted into the text itself (Ctrl+V): it moves to its own line under the text, blue like a link, and never shows twice */
         var inBody = new RegExp('(?:https?://)?(?:www\\.)?' + BANK.fake.replace(/\./g, '\\.') + '(?:/login)?/?', 'ig');
-        if (inBody.test(b)) { inBody.lastIndex = 0; bo.value = b.replace(inBody, '').replace(/[ \t]+\n/g, '\n').trim(); b = bo.value.trim(); if (!MAIL.link) { MAIL.link = FAKE_URL; showLink(); } }
+        var hasLk = inBody.test(b); inBody.lastIndex = 0;
+        if (hasLk) { b = b.replace(inBody, '').replace(/[ \t]+\n/g, '\n').trim(); MAIL.link = FAKE_URL; }
         if (!b) return mailErr(CC.t('ml_e_body'));
-        if (!MAIL.link) return mailErr(CC.t('ml_e_link'));
-        MAIL.subj = su.value.trim(); MAIL.body = b;
+        if (!hasLk) return mailErr(CC.t('ml_e_link'));
+        MAIL.subj = su.value.trim(); MAIL.body = b; bo.value = b + '\n' + FAKE_URL;
         send();
       };
     };
@@ -5739,7 +5720,6 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       w.classList.add('ml-done');
       w.querySelectorAll('input,textarea').forEach(function (x) { x.readOnly = true; });
       var b = w.querySelector('.ml-send'); b.disabled = true;
-      w.querySelectorAll('.ml-lkb,.ml-lk-x,.ml-ok').forEach(function (x) { x.disabled = true; });
       w.querySelector('.ml-err').textContent = CC.t('ml_sent') + ' ' + SALEH;
     }
     /* the mail window outlives a restart or mode switch: a new run empties it (no old link row, every field writable again) */
@@ -5747,8 +5727,8 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
       var w0 = MAIL.win; w0.classList.remove('ml-done');
       w0.querySelectorAll('input,textarea').forEach(function (x) { x.value = ''; x.readOnly = false; });
       w0.querySelectorAll('button').forEach(function (x) { x.disabled = false; });
-      var lk0 = w0.querySelector('.ml-lk'), in0 = w0.querySelector('.ml-ins'), er0 = w0.querySelector('.ml-err');
-      if (lk0) lk0.hidden = true; if (in0) in0.hidden = true; if (er0) er0.textContent = '';
+      var er0 = w0.querySelector('.ml-err');
+      if (er0) er0.textContent = '';
       MAIL.bind(w0);
     }
 
@@ -5928,24 +5908,26 @@ body.cc-q-noanim .wrap,body.cc-q-noanim .cc-qhandle,body.cc-q-noanim .cc-qhandle
          (Moaz 2026-11-24: the subject step used to end after 3 letters, while he was still typing) */
       var settled = function (x, full) { return x.value.trim() === full || document.activeElement !== x || Date.now() - (MAIL.typedAt || 0) > 2000; };
       var suOk = function () { var x = fld('.ml-subj'); return st.sent || (!!x && x.value.trim().length >= 3); };     /* any subject: the student goes on with «متابعة», not by typing a fixed sentence (Moaz 2026-12-13) */
-      var boOk = function () { var x = fld('.ml-body'); return st.sent || (!!x && x.value.trim().length >= 10); };     /* any text: «متابعة», not a fixed sentence (Moaz 2026-12-13) */
-      var lkOk = function () { return st.sent || !!MAIL.link; };
-      var insOpen = function () { var x = fld('.ml-ins'); return !!x && !x.hidden; };
+      var lkRx = new RegExp('(?:https?://)?(?:www\\.)?' + BANK.fake.replace(/\./g, '\\.') + '(?:/login)?/?', 'ig');
+      var boOk = function () { var x = fld('.ml-body'); return st.sent || (!!x && x.value.replace(lkRx, '').trim().length >= 10); };     /* the pasted link does not count as the text */
+      var lkOk = function () { var x = fld('.ml-body'); lkRx.lastIndex = 0; return st.sent || (!!x && lkRx.test(x.value)); };
       if (!toOk()) { copyBtn = { text: SALEH, label: 'نسخ البريد', field: '.ml-to' }; L.task(CC.t('t_to')); hints.push(fieldHint(fld('.ml-to'), SALEH)); guideFld('.ml-to', function () { var x = fld('.ml-to'); return !!x && (document.activeElement === x || !!x.value); }); if (!(await until(toOk))) return;
         copyBtn = null; CC.guide.hide(); if (!st.sent && !(await CC.stepWait(g))) return; }     /* the address is right: «متابعة» before the subject (Moaz 2026-11-24) */
       CC.guide.hide();
       if (!suOk()) { L.task(CC.t('t_subj')); hints.push(fieldHint(fld('.ml-subj'), H_SUBJ)); guideFld('.ml-subj', function () { var x = fld('.ml-subj'); return !!x && (document.activeElement === x || !!x.value); }); if (!(await until(suOk))) return; CC.guide.hide(); if (!st.sent && !(await CC.stepWait(g))) return; }
       CC.guide.hide();
-      if (!boOk() && !MAIL.link) { L.task(CC.t('t_body')); hints.push(fieldHint(fld('.ml-body'), H_BODY)); guideFld('.ml-body', function () { var x = fld('.ml-body'); return !!x && (document.activeElement === x || !!x.value); }); if (!(await until(function () { return boOk() || lkOk(); }))) return; CC.guide.hide(); if (!st.sent && !MAIL.link && !(await CC.stepWait(g))) return; }
+      if (!boOk() && !lkOk()) { L.task(CC.t('t_body')); hints.push(fieldHint(fld('.ml-body'), H_BODY)); guideFld('.ml-body', function () { var x = fld('.ml-body'); return !!x && (document.activeElement === x || !!x.value); }); if (!(await until(function () { return boOk() || lkOk(); }))) return; CC.guide.hide(); if (!st.sent && !lkOk() && !(await CC.stepWait(g))) return; }
       CC.guide.hide();
-      /* the link on its own line: «إدراج رابط», paste, «إدراج» (Farhan's comment 7, Moaz 2026-11-28) */
+      /* the link: «نسخ الرابط», then Ctrl+V inside the text; the email locks and only «إرسال» is left (Moaz 2026-12-13) */
       if (!lkOk()) {
-        copyBtn = { text: FAKE_URL, label: 'نسخ الرابط', field: '.ml-url' }; L.task(CC.t('t_ins'));
-        CC.guide.show(function () { return mailOpen() ? (insOpen() ? fld('.ml-url') : fld('.ml-lkb')) : null; }, { force: true, until: lkOk, center: true });
+        copyBtn = { text: FAKE_URL, label: 'نسخ الرابط', field: '.ml-body' }; L.task(CC.t('t_ins'));
+        CC.guide.show(function () { return mailOpen() ? fld('.ml-body') : null; }, { force: true, until: lkOk, center: true });
         if (!(await until(lkOk))) return;
       }
       copyBtn = null;
       CC.guide.hide();
+      /* the link is in the message: the email is locked and only «إرسال» is left (Moaz 2026-12-13) */
+      ['.ml-to', '.ml-subj', '.ml-body'].forEach(function (q) { var x = fld(q); if (x) x.readOnly = true; });
       if (!st.sent) {
         L.task(CC.t('t_send'));
         guideFld('.ml-send', function () { return st.sent; });
@@ -8118,22 +8100,8 @@ body.cc-web .laptop:not(.cc-web-shut):not(.cc-closed) .br.cc-embedded,body.cc-we
 @keyframes mlopen{0%{transform:scale(.97)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.cc-win.cc-win-mail,.cc-win.cc-win-mail.cc-back{animation:none}}
 
-/* ---- «إدراج رابط» in the mail app (Farhan's comment 7, Moaz 2026-11-28): the link on its own line under the text, blue like a link ---- */
+/* ---- the link is pasted into the mail text; there is no «إدراج رابط» button any more (Moaz 2026-12-13) ---- */
 .ml-body{height:13cqw}
-.ml-lk{display:flex;align-items:center;gap:1cqw;padding:.2cqw 1.6cqw 1cqw;background:#fff}
-.ml-lk[hidden],.ml-ins[hidden]{display:none}
-.ml-a{color:#1A5FD0;text-decoration:underline;font-weight:600;unicode-bidi:isolate;direction:ltr;cursor:default;word-break:break-all}
-.ml-lk-x{flex:none;border:0;background:#EEF1F4;color:#4B5563;border-radius:50%;width:2.2cqw;height:2.2cqw;font-size:1.1cqw;line-height:1;cursor:pointer;display:grid;place-items:center}
-.ml-lk-x:disabled{display:none}
-.ml-ins{display:flex;align-items:center;gap:1cqw;padding:.8cqw 1.6cqw;background:#F7FAFF;border-top:1px solid #E6EBEC}
-.ml-ins>span{flex:none;color:#667589;font-weight:700}
-.ml-url{flex:1;min-width:0;border:1px solid #C9D5E6;border-radius:.6cqw;outline:none;font:inherit;font-size:1.4cqw;padding:.4cqw .8cqw;background:#fff;color:#111;text-align:left}
-.ml-url:focus{border-color:#2F6FD6;box-shadow:0 0 0 2px rgba(47,111,214,.18)}
-.ml-ok{flex:none;border:0;border-radius:.6cqw;padding:.45cqw 1.6cqw;background:#0E1F39;color:#fff;font:inherit;font-weight:800;cursor:pointer}
-.ml-lkb{flex:none;display:inline-flex;align-items:center;gap:.6cqw;border:1px solid #C9D5E6;border-radius:.8cqw;padding:.5cqw 1.2cqw;background:#fff;color:#1A5FD0;font:inherit;font-weight:700;cursor:pointer}
-.ml-lkb svg{width:1.6cqw;height:1.6cqw}
-.ml-lkb:hover:not(:disabled){background:#F2F7FF}
-.ml-lkb:disabled{color:#9AA8AA;cursor:default}
 .ml-foot .ml-err{flex:1;text-align:center}
 
 /* ---- sinnara's link in the terminal (Farhan's comment 2): blue, underlined, a click opens a small menu ---- */
